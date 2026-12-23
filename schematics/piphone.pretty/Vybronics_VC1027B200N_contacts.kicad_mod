@@ -1,0 +1,80 @@
+(footprint "Vybronics_VC1027B200N_contacts"
+	(version 20260206)
+	(generator "copperpour")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Vybronics VC1027B200N spring-contact coin motor contact pads from datasheet Electric Contact Area: 5.4 mm overall width, 3.0 mm height, three pads (+ outer tied pin1, center - pin2), R0.5 corners; gold-plated pads recommended")
+	(property "Reference" "REF**"
+		(at 0 -6.25 0)
+		(layer "F.SilkS")
+		(uuid "9efcd779-56ef-4b20-9312-6f063bfcf3b1")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Vybronics_VC1027B200N_contacts"
+		(at 0 6.25 0)
+		(layer "F.Fab")
+		(uuid "2b1c6899-cff1-420a-b5be-d84be9749e5a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "1407983c-d62a-41ae-a390-bf2520396869")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "edc0ef1f-292e-4d65-933e-31493f6cbe79")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_circle (center 0 0) (end 5.11 0) (stroke (width 0.12) (type solid)) (fill none) (layer "F.SilkS"))
+	(fp_circle (center -5.51 0) (end -5.36 0) (stroke (width 0.1) (type solid)) (fill solid) (layer "F.SilkS"))
+	(fp_rect (start -5.25 -5.25) (end 7.45 5.25) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))
+	(fp_circle (center 0 0) (end 5 0) (stroke (width 0.1) (type solid)) (fill none) (layer "F.Fab"))
+	(fp_poly (pts (xy 4.5 -1.4) (xy 7.2 -1.4) (xy 7.2 1.4) (xy 4.5 1.4)) (stroke (width 0.1) (type solid)) (fill none) (layer "F.Fab"))
+	(pad "1" smd roundrect
+		(at -2.05 0)
+		(size 1.3 3)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.3846)
+		(uuid "59499c13-6741-4be6-8649-0a0ca44945d8")
+	)
+	(pad "1" smd roundrect
+		(at 2.05 0)
+		(size 1.3 3)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.3846)
+		(uuid "eeaae9a0-2b61-4c41-bad8-7bd0084be7ec")
+	)
+	(pad "2" smd roundrect
+		(at 0 0)
+		(size 1.8 3)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.2778)
+		(uuid "20f36609-8cfb-4f5c-8e9e-c937bf902f55")
+	)
+	(embedded_fonts no)
+)

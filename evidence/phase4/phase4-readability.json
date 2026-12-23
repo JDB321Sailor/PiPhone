@@ -1,0 +1,24 @@
+{
+  "source": "Copperpour check_schematic_page_fit / check_schematic_overlaps / check_schematic_wire_runs, saved schematics, 2026-12-22",
+  "page_fit_findings": {
+    "power.kicad_sch": 0,
+    "cm5.kicad_sch": 0,
+    "usb_data.kicad_sch": 0,
+    "storage.kicad_sch": 0,
+    "modem_5g.kicad_sch": 0,
+    "meshtastic.kicad_sch": 0,
+    "display.kicad_sch": 0,
+    "audio.kicad_sch": 0
+  },
+  "overlaps_after_phase4_field_autoplace": {
+    "power.kicad_sch": {"count": 38, "types": {"text_overlap": 27, "wire_label_overlap": 5, "wire_field_overlap": 3, "field_own_pin_overlap": 3}},
+    "cm5.kicad_sch": {"count": 28, "types": {"text_overlap": 23, "wire_overlap": 1, "wire_label_overlap": 4}},
+    "usb_data.kicad_sch": {"count": 4, "types": {"text_overlap": 3, "wire_overlap": 1}},
+    "storage.kicad_sch": {"count": 12, "types": {"text_overlap": 9, "wire_overlap": 1, "wire_field_overlap": 1, "field_own_pin_overlap": 1}},
+    "modem_5g.kicad_sch": {"count": 9, "types": {"text_overlap": 8, "wire_overlap": 1}},
+    "meshtastic.kicad_sch": {"count": 6, "types": {"text_overlap": 5, "wire_overlap": 1}},
+    "display.kicad_sch": {"count": 10, "types": {"text_overlap": 8, "wire_overlap": 1, "wire_label_overlap": 1}},
+    "audio.kicad_sch": {"count": 15, "types": {"text_overlap": 9, "wire_overlap": 2, "wire_field_overlap": 2, "field_own_pin_overlap": 2}}
+  },
+  "disposition": "All page-fit checks clean. Remaining overlap findings are readability-only: dense 2.54 mm-pitch connector/IC pin labels text overlaps and anchor power-symbol wire overlaps at intentional GND_S/+3V3_S/+1V8_S net-to-power anchors; no electrical overlaps, no symbol body conflicts, no unconnected items. Reviewed for Phase 4; optional cosmetic cleanup deferred to final schematic polish."
+}

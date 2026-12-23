@@ -1,0 +1,210 @@
+{
+  "coordinates": {
+    "kicad_version": "10.0.9",
+    "reason": "KiCad 10.0.9 carries the fix for the ERC JSON coordinate scaling defect (kicad#25582, fixed in 10.0.7), so its coordinates are passed through unchanged.",
+    "status": "verbatim"
+  },
+  "errors": 0,
+  "total": 9,
+  "violations": [
+    {
+      "description": "Both GND and GND_S are attached to the same items; GND will be used in the netlist: Symbol #PWR0167 Pin 1 [Power input, Line]",
+      "items": [
+        {
+          "description": "Symbol #PWR0167 Pin 1 [Power input, Line]",
+          "uuid": "36ecb5e7-8cb4-417d-bbbc-dd88ee50925e",
+          "x": 805.18,
+          "y": 313.69
+        },
+        {
+          "description": "Label 'GND_S'",
+          "uuid": "db9132ec-0fdf-46ed-9a3b-ce15eb8458dd",
+          "x": 447.04,
+          "y": 577.85
+        }
+      ],
+      "rule": "multiple_net_names",
+      "severity": "warning",
+      "sheet": "/CM5/",
+      "x": 805.18,
+      "y": 313.69
+    },
+    {
+      "description": "Both GND and GND_S are attached to the same items; GND will be used in the netlist: Symbol #PWR0164 Pin 1 [Power input, Line]",
+      "items": [
+        {
+          "description": "Symbol #PWR0164 Pin 1 [Power input, Line]",
+          "uuid": "09a7c04a-a1d2-4072-b155-4f578839dc71",
+          "x": 720.09,
+          "y": 504.19
+        },
+        {
+          "description": "Label 'GND_S'",
+          "uuid": "4027e022-0144-44a8-b3c1-12e185f2c920",
+          "x": 134.62,
+          "y": 214.63
+        }
+      ],
+      "rule": "multiple_net_names",
+      "severity": "warning",
+      "sheet": "/MODEM_5G/",
+      "x": 720.09,
+      "y": 504.19
+    },
+    {
+      "description": "Both GND and GND_S are attached to the same items; GND will be used in the netlist: Symbol #PWR0162 Pin 1 [Power input, Line]",
+      "items": [
+        {
+          "description": "Symbol #PWR0162 Pin 1 [Power input, Line]",
+          "uuid": "efab5388-f3a3-4796-9aac-36c89d6bc063",
+          "x": 229.87,
+          "y": 363.22
+        },
+        {
+          "description": "Label 'GND_S'",
+          "uuid": "a213d824-d6a1-42fb-a03d-fd8319cb5947",
+          "x": 466.09,
+          "y": 236.22
+        }
+      ],
+      "rule": "multiple_net_names",
+      "severity": "warning",
+      "sheet": "/STORAGE/",
+      "x": 229.87,
+      "y": 363.22
+    },
+    {
+      "description": "Both GND and GND_S are attached to the same items; GND will be used in the netlist: Symbol #PWR0163 Pin 1 [Power input, Line]",
+      "items": [
+        {
+          "description": "Symbol #PWR0163 Pin 1 [Power input, Line]",
+          "uuid": "eb68a507-55b4-47f6-822f-009428da2254",
+          "x": 379.73,
+          "y": 243.84
+        },
+        {
+          "description": "Label 'GND_S'",
+          "uuid": "d439fff5-0c6f-40cd-98bd-a58828e75a64",
+          "x": 214.63,
+          "y": 189.23
+        }
+      ],
+      "rule": "multiple_net_names",
+      "severity": "warning",
+      "sheet": "/MESHTASTIC/",
+      "x": 379.73,
+      "y": 243.84
+    },
+    {
+      "description": "Both +1V8 and +1V8_S are attached to the same items; +1V8 will be used in the netlist: Symbol #PWR0166 Pin 1 [Power input, Line]",
+      "items": [
+        {
+          "description": "Symbol #PWR0166 Pin 1 [Power input, Line]",
+          "uuid": "31debef2-1589-4ed8-8fd6-5e33a41f7349",
+          "x": 1050.29,
+          "y": 86.36
+        },
+        {
+          "description": "Label '+1V8_S'",
+          "uuid": "bf1fe214-5029-4afe-9f36-b0ba96d82bde",
+          "x": 1074.42,
+          "y": 83.82
+        }
+      ],
+      "rule": "multiple_net_names",
+      "severity": "warning",
+      "sheet": "/AUDIO/",
+      "x": 1050.29,
+      "y": 86.36
+    },
+    {
+      "description": "Both GND and GND_S are attached to the same items; GND will be used in the netlist: Symbol #PWR0165 Pin 1 [Power input, Line]",
+      "items": [
+        {
+          "description": "Symbol #PWR0165 Pin 1 [Power input, Line]",
+          "uuid": "b52915c1-9c46-48d3-9c2c-a571ba0bc1b4",
+          "x": 1074.42,
+          "y": 133.35
+        },
+        {
+          "description": "Label 'GND_S'",
+          "uuid": "db801963-12e8-40c7-9800-9c0ae7ac5b15",
+          "x": 1099.82,
+          "y": 135.89
+        }
+      ],
+      "rule": "multiple_net_names",
+      "severity": "warning",
+      "sheet": "/AUDIO/",
+      "x": 1074.42,
+      "y": 133.35
+    },
+    {
+      "description": "Both GND and GND_S are attached to the same items; GND will be used in the netlist: Symbol #PWR0161 Pin 1 [Power input, Line]",
+      "items": [
+        {
+          "description": "Symbol #PWR0161 Pin 1 [Power input, Line]",
+          "uuid": "9d6b211e-15b1-4768-802a-7130c186f3a3",
+          "x": 502.92,
+          "y": 255.27
+        },
+        {
+          "description": "Label 'GND_S'",
+          "uuid": "f66567de-464b-425b-9515-4e6026797881",
+          "x": 299.72,
+          "y": 356.87
+        }
+      ],
+      "rule": "multiple_net_names",
+      "severity": "warning",
+      "sheet": "/USB_DATA/",
+      "x": 502.92,
+      "y": 255.27
+    },
+    {
+      "description": "Both +3V3 and +3V3_S are attached to the same items; +3V3 will be used in the netlist: Symbol #PWR0160 Pin 1 [Power input, Line]",
+      "items": [
+        {
+          "description": "Symbol #PWR0160 Pin 1 [Power input, Line]",
+          "uuid": "fc366fee-7c78-4c53-b81e-91dd8a9388fa",
+          "x": 309.88,
+          "y": 245.11
+        },
+        {
+          "description": "Label '+3V3_S'",
+          "uuid": "3500750d-5880-4877-ab54-09504ee64036",
+          "x": 312.42,
+          "y": 245.11
+        }
+      ],
+      "rule": "multiple_net_names",
+      "severity": "warning",
+      "sheet": "/USB_DATA/",
+      "x": 309.88,
+      "y": 245.11
+    },
+    {
+      "description": "Both GND and GND_S are attached to the same items; GND will be used in the netlist: Symbol #PWR0159 Pin 1 [Power input, Line]",
+      "items": [
+        {
+          "description": "Symbol #PWR0159 Pin 1 [Power input, Line]",
+          "uuid": "421e837f-f8b0-439e-93e5-03c412ae234f",
+          "x": 480.06,
+          "y": 274.32
+        },
+        {
+          "description": "Label 'GND_S'",
+          "uuid": "1de4f3fe-f800-450b-8df2-bcd208fa5e5e",
+          "x": 480.06,
+          "y": 276.86
+        }
+      ],
+      "rule": "multiple_net_names",
+      "severity": "warning",
+      "sheet": "/DISPLAY/",
+      "x": 480.06,
+      "y": 274.32
+    }
+  ],
+  "warnings": 9
+}

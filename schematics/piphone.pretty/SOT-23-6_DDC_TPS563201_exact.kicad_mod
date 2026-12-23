@@ -1,0 +1,130 @@
+(footprint "SOT-23-6_DDC_TPS563201_exact"
+	(version 20260206)
+	(generator "copperpour")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "TI DDC0006A SOT-23-6 (thin) 1.1mm max height, example board layout 4214841/E")
+	(property "Reference" "REF**"
+		(at 0 -2.5 0)
+		(layer "F.SilkS")
+		(uuid "12062616-0035-47b1-a2a0-bff124f346ff")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "SOT-23-6_DDC_TPS563201_exact"
+		(at 0 2.5 0)
+		(layer "F.Fab")
+		(uuid "4472f133-2b21-4538-b6bb-49ce93c01471")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "35b88f69-e10d-4a84-9bfa-ff55a3554754")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "abfa90b1-3d84-4f62-b0d8-4f97804733e9")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_circle
+		(center -0.4 -0.95)
+		(end -0.25 -0.95)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "616c88ee-2c86-47e1-9775-2119ea37ebb6")
+	)
+	(fp_rect
+		(start -2.15 -1.5)
+		(end 2.15 1.5)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "797ab8b4-b3df-43bd-b7a7-416a492be1b9")
+	)
+	(fp_poly
+		(pts
+			(xy -1.9 -0.625) (xy -1.275 -1.25) (xy 1.9 -1.25) (xy 1.9 1.25) (xy -1.9 1.25)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "63b9f446-aef0-4925-aa7c-3f6cb4cf79ef")
+	)
+	(pad "1" smd roundrect
+		(at -1.35 -0.95)
+		(size 1.1 0.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.05)
+		(uuid "97ff3a76-fbe6-4450-947a-9fe807875132")
+	)
+	(pad "2" smd roundrect
+		(at -1.35 0)
+		(size 1.1 0.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.05)
+		(uuid "fe22aa90-2319-4881-97f2-d947db340a62")
+	)
+	(pad "3" smd roundrect
+		(at -1.35 0.95)
+		(size 1.1 0.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.05)
+		(uuid "9c6e2cfa-664e-421f-89db-2bfe7e589833")
+	)
+	(pad "4" smd roundrect
+		(at 1.35 0.95)
+		(size 1.1 0.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.05)
+		(uuid "c963ac7d-0eda-4f04-8bb9-b4ccc091059a")
+	)
+	(pad "5" smd roundrect
+		(at 1.35 0)
+		(size 1.1 0.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.05)
+		(uuid "2495128a-2ee3-42d0-86b4-203a82dfb546")
+	)
+	(pad "6" smd roundrect
+		(at 1.35 -0.95)
+		(size 1.1 0.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.05)
+		(uuid "c8346efa-1ad8-43e7-ba53-8773b9e474a3")
+	)
+	(embedded_fonts no)
+)

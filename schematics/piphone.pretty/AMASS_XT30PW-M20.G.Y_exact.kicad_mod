@@ -1,0 +1,118 @@
+(footprint "AMASS_XT30PW-M20.G.Y_exact"
+	(version 20260206)
+	(generator "copperpour")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "AMASS XT30PW-M20.G.Y right-angle PCB male, 2+ pin, per 2023V1 drawing")
+	(property "Reference" "REF**"
+		(at 0 -7.8 0)
+		(layer "F.SilkS")
+		(uuid "84962d10-4233-4a7f-b422-dce03b8cd527")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "AMASS_XT30PW-M20.G.Y_exact"
+		(at 0 8.5 0)
+		(layer "F.Fab")
+		(uuid "ac165acc-6138-4b7a-be5b-3d8f65832c97")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "8abbaa07-2679-44ff-9d7b-5c3eb49c0efe")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "2e7d9d31-0434-453b-a60c-82b427c87897")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -7.475 -6.8)
+		(end 7.475 7.5)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "B.CrtYd")
+		(uuid "66ca9a47-efa0-4b36-bf91-321b30047c74")
+	)
+	(fp_rect
+		(start -7.475 -6.8)
+		(end 7.475 7.5)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "35ff0fc2-0973-484a-8067-cfbd57a3b688")
+	)
+	(fp_poly
+		(pts
+			(xy -6.975 -6.3) (xy 6.975 -6.3) (xy 6.975 6) (xy 5.975 7) (xy -6.975 7)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "dbb6b31f-0540-4cc7-85cb-78999849adbb")
+	)
+	(pad "" np_thru_hole circle
+		(at -5.5 -2.5)
+		(size 1.1 1.1)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(uuid "d8e4e1fb-b191-4c37-80f2-197b88587440")
+	)
+	(pad "" np_thru_hole circle
+		(at 5.5 -2.5)
+		(size 1.1 1.1)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(uuid "07f8565c-00c6-49c8-8c91-2513401ce36d")
+	)
+	(pad "1" thru_hole circle
+		(at 2.5 2.5)
+		(size 2.5 2.5)
+		(drill 1.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "9796b94a-3c51-424b-b212-65adcd3f0984")
+	)
+	(pad "2" thru_hole circle
+		(at -2.5 2.5)
+		(size 2.5 2.5)
+		(drill 1.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "9976518b-86e9-4e67-9706-9f22bb80e351")
+	)
+	(embedded_fonts no)
+)

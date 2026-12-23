@@ -1,0 +1,124 @@
+(footprint "WSON-6_L1.5-W1.5-P0.50-TL"
+	(version 20260206)
+	(generator "copperpour")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "WSON-6_L1.5-W1.5-P0.50-TL [Source: JLCEDA/EasyEDA Official Library (https://easyeda.com / https://lceda.cn/)]")
+	(property "Reference" "REF**"
+		(at 0 -1.89 0)
+		(layer "F.SilkS")
+		(uuid "85deb3c8-5efa-4cba-8140-49079ca664b9")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "WSON-6_L1.5-W1.5-P0.50-TL"
+		(at 0 1.89 0)
+		(layer "F.Fab")
+		(uuid "0921f647-0bd5-4e47-9715-3586e331fe25")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "27c483bf-fa08-43ae-8079-15acb415f94b")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "677724ee-0212-424c-b368-320cbcd0246d")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line (start -1.042 0.889) (end 1.056 0.889) (stroke (width 0.201) (type solid)) (layer "F.SilkS"))
+	(fp_line (start -1.057 -0.915) (end 1.041 -0.915) (stroke (width 0.201) (type solid)) (layer "F.SilkS"))
+	(fp_circle (center -1.347 -0.508) (end -1.283 -0.508) (stroke (width 0.254) (type solid)) (fill none) (layer "F.SilkS"))
+	(fp_rect
+		(start -1.261 -0.89)
+		(end 1.261 0.89)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "78aef566-85c0-4acd-8b71-d21c6fc063eb")
+	)
+	(fp_poly
+		(pts
+			(xy -0.75 -0.375) (xy -0.375 -0.75) (xy 0.75 -0.75) (xy 0.75 0.75) (xy -0.75 0.75)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "ce148060-ec57-46c3-a255-05b8a0bca12b")
+	)
+	(fp_circle (center -1.016 -0.508) (end -0.889 -0.508) (stroke (width 0.254) (type solid)) (fill none) (layer "F.Fab"))
+	(fp_poly (pts (xy -0.75 -0.625) (xy -0.15 -0.625) (xy -0.15 -0.375) (xy -0.75 -0.375)) (stroke (width 0) (type solid)) (fill solid) (layer "User.4"))
+	(fp_poly (pts (xy 0.25 -0.125) (xy 0.75 -0.125) (xy 0.75 0.125) (xy 0.25 0.125)) (stroke (width 0) (type solid)) (fill solid) (layer "User.4"))
+	(fp_poly (pts (xy -0.75 -0.125) (xy -0.25 -0.125) (xy -0.25 0.125) (xy -0.75 0.125)) (stroke (width 0) (type solid)) (fill solid) (layer "User.4"))
+	(fp_poly (pts (xy -0.75 0.375) (xy -0.25 0.375) (xy -0.25 0.625) (xy -0.75 0.625)) (stroke (width 0) (type solid)) (fill solid) (layer "User.4"))
+	(fp_poly (pts (xy 0.25 0.375) (xy 0.75 0.375) (xy 0.75 0.625) (xy 0.25 0.625)) (stroke (width 0) (type solid)) (fill solid) (layer "User.4"))
+	(fp_poly (pts (xy 0.25 -0.625) (xy 0.75 -0.625) (xy 0.75 -0.375) (xy 0.25 -0.375)) (stroke (width 0) (type solid)) (fill solid) (layer "User.4"))
+	(fp_circle (center -0.761 -0.75) (end -0.731 -0.75) (stroke (width 0.06) (type solid)) (fill none) (layer "User.5"))
+	(pad "1" smd rect
+		(at -0.581 -0.5)
+		(size 0.84 0.28)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "95cbaa41-eaa4-4460-aa27-fe8c390854d0")
+	)
+	(pad "2" smd rect
+		(at -0.636 0)
+		(size 0.75 0.28)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "932811d6-98e0-4d87-adf5-f13fa598ba23")
+	)
+	(pad "3" smd rect
+		(at -0.636 0.5)
+		(size 0.75 0.28)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "d6759153-2913-41b3-aead-26f4fe4da44a")
+	)
+	(pad "4" smd rect
+		(at 0.636 0.5)
+		(size 0.75 0.28)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "4330b210-7fef-4329-9958-97ab5c88393b")
+	)
+	(pad "5" smd rect
+		(at 0.636 0)
+		(size 0.75 0.28)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "527e69fe-449b-46c4-8ac6-d005f96c111f")
+	)
+	(pad "6" smd rect
+		(at 0.636 -0.5)
+		(size 0.75 0.28)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "4d5d7995-0c52-4e04-9b8a-3f3a39180309")
+	)
+	(embedded_fonts no)
+)

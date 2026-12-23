@@ -1,0 +1,41 @@
+{
+  "sources": {
+    "schematic": "saved_schematic"
+  },
+  "schematic": "/home/jbame/Projects/kicad/piphone/piphone.kicad_sch",
+  "status": "complete",
+  "verdict": "NEEDS ATTENTION — review warnings before manufacturing",
+  "coverage": {
+    "audited_sheet_instances": 9,
+    "schematic_files": 9,
+    "symbol_instances": 512,
+    "resolved_symbols": 512,
+    "unresolved_symbols": 0,
+    "named_nets": 347,
+    "board": null,
+    "drc": null
+  },
+  "errors": 0,
+  "warnings": 5,
+  "info": 5,
+  "audits": {
+    "bom_health": {"completed": 9, "failed": 0, "findings": 0, "requested": 9, "status": "complete"},
+    "connections": {"completed": 9, "failed": 0, "findings": 5, "requested": 9, "status": "complete"},
+    "decoupling": {"completed": 9, "failed": 0, "findings": 0, "requested": 9, "status": "complete"},
+    "power_rails": {"completed": 9, "failed": 0, "findings": 5, "requested": 9, "status": "complete"}
+  },
+  "findings": [
+    {"audit": "connections", "severity": "warning", "component": "J3", "issue": "I2C SDA pin on J3 (net: DISPLAY_I2C_SDA) has no pull-up resistor", "disposition": "Heuristic cross-sheet false positive: R97 4.7 kOhm pull-up to CM5_3V3 on display sheet plus CM5 internal 1.8 kOhm pull-up; disposed as reviewed."},
+    {"audit": "connections", "severity": "warning", "component": "J3", "issue": "I2C SCL pin on J3 (net: DISPLAY_I2C_SCL) has no pull-up resistor", "disposition": "Heuristic cross-sheet false positive: R98 4.7 kOhm pull-up to CM5_3V3 on display sheet plus CM5 internal 1.8 kOhm pull-up; disposed as reviewed."},
+    {"audit": "connections", "severity": "warning", "component": "J4", "issue": "Reset pin 'PCIe_nRST' on J4 (net: PCIE_RST_N) has no pull-up resistor", "disposition": "CM5 pin 109 PCIe_nRST is a driven 3.3 V output; direct connection to M.2 PERST# matches official CM5IO reference; no external pull-up required."},
+    {"audit": "connections", "severity": "warning", "component": "J8", "issue": "Reset pin 'RST' on J8 (net: SIM_RST) has no pull-up resistor", "disposition": "SIM reset is driven by SIM8260G-M2 pin 30 through 22 Ohm R82; SIMCom V1.11 Fig. 32 reference uses only series resistor, no pull-up."},
+    {"audit": "connections", "severity": "warning", "component": "U26", "issue": "I2C SDA pin on U26 (net: I2C_SDA) has no pull-up resistor", "disposition": "Heuristic cross-sheet false positive: I2C_SDA has R25 4.7 kOhm (POWER) and R55 2.2 kOhm (CM5) pull-ups to 3.3 V; disposed as reviewed."}
+  ],
+  "info_findings": [
+    {"audit": "power_rails", "severity": "info", "rail": "+1V8", "issue": "Power rail '+1V8' has no test point", "disposition": "Test points are not required by requirements.md; bench access is via LDO/testable component pads; recorded for Phase 7."},
+    {"audit": "power_rails", "severity": "info", "rail": "+3V3", "issue": "Power rail '+3V3' has no test point", "disposition": "Optional bench-probe item; not a requirements conflict."},
+    {"audit": "power_rails", "severity": "info", "rail": "+5V_SYS", "issue": "Power rail '+5V_SYS' has no test point", "disposition": "Optional bench-probe item; not a requirements conflict."},
+    {"audit": "power_rails", "severity": "info", "rail": "3V3_CODEC", "issue": "Power rail '3V3_CODEC' has no test point", "disposition": "Optional bench-probe item; not a requirements conflict."},
+    {"audit": "power_rails", "severity": "info", "rail": "3V3_PERIPH", "issue": "Power rail '3V3_PERIPH' has no test point", "disposition": "Optional bench-probe item; not a requirements conflict."}
+  ]
+}

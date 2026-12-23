@@ -1,0 +1,148 @@
+(footprint "PowerPAK_SO-8_Dual_SI7288_exact"
+	(version 20260206)
+	(generator "copperpour")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Vishay SI7288DP PowerPAK SO-8 Dual power MOSFET, 40V dual N-channel")
+	(property "Reference" "REF**"
+		(at 0 -3.46 0)
+		(layer "F.SilkS")
+		(uuid "6857e7ad-ceb2-4cc2-bf6a-e5b996964f8d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "PowerPAK_SO-8_Dual_SI7288_exact"
+		(at 0 3.46 0)
+		(layer "F.Fab")
+		(uuid "ebe64fcd-ff55-40b4-8a6f-3b371293f110")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "4e4bb28c-488d-4656-b978-ea294ab40038")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "346af5df-f54b-4a35-9ed3-c57788ea3945")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_circle
+		(center -1.635 -1.905)
+		(end -1.485 -1.905)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "33af71a1-7f4c-4b52-9dab-9cf260441bbf")
+	)
+	(fp_rect
+		(start -3.555 -2.46)
+		(end 3.555 2.46)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "dceb0a2f-501b-401d-ac76-db2b3e0a652f")
+	)
+	(fp_poly
+		(pts
+			(xy -3.305 -1.21) (xy -2.305 -2.21) (xy 3.305 -2.21) (xy 3.305 2.21) (xy -3.305 2.21)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "3b2e99f8-8db5-4ba4-8d0f-ad0d920c291f")
+	)
+	(pad "1" smd rect
+		(at -2.67 -1.905)
+		(size 1.27 0.61)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "1fb3f7f0-932d-4890-84a7-4b792a91ff08")
+	)
+	(pad "2" smd rect
+		(at -2.67 -0.635)
+		(size 1.27 0.61)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "325e1df7-5d15-447c-9721-0bd066d33ff8")
+	)
+	(pad "3" smd rect
+		(at -2.67 0.635)
+		(size 1.27 0.61)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "7cc49d2d-c535-41ac-be70-3d86809ee943")
+	)
+	(pad "4" smd rect
+		(at -2.67 1.905)
+		(size 1.27 0.61)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "bf440636-db5a-4f4e-80aa-f4f886b64e5c")
+	)
+	(pad "5" smd rect
+		(at 0.69 1.13)
+		(size 3.81 1.65)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "1ed2e4d0-2080-43b3-aa22-abc7aac24864")
+	)
+	(pad "5" smd rect
+		(at 2.795 0.635)
+		(size 1.02 0.61)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "4bb08b0d-4ba7-47b7-bf2e-380eb55ecbc1")
+	)
+	(pad "6" smd rect
+		(at 2.795 1.905)
+		(size 1.02 0.61)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "b10397a6-2a9e-4fe8-b742-d13e110ba0f2")
+	)
+	(pad "7" smd rect
+		(at 0.69 -1.13)
+		(size 3.81 1.65)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "3df99665-921a-4fed-a0b3-58f076986e7a")
+	)
+	(pad "7" smd rect
+		(at 2.795 -1.905)
+		(size 1.02 0.61)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "579c5c0d-39ae-42e9-b39b-9a1d7b740e1a")
+	)
+	(pad "8" smd rect
+		(at 2.795 -0.635)
+		(size 1.02 0.61)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "b1f7c066-02ae-48dc-bae5-612dbb626b45")
+	)
+	(embedded_fonts no)
+)

@@ -1,0 +1,28 @@
+{
+  "coordinates": {
+    "kicad_version": "10.0.9",
+    "reason": "KiCad 10.0.9 carries the fix for the ERC JSON coordinate scaling defect (kicad#25582, fixed in 10.0.7), so its coordinates are passed through unchanged.",
+    "status": "verbatim"
+  },
+  "errors": 0,
+  "total": 1,
+  "violations": [
+    {
+      "description": "Label connected to only one pin: Global Label 'PWR_HOLD'",
+      "items": [
+        {
+          "description": "Global Label 'PWR_HOLD'",
+          "uuid": "447fd341-06a6-4bcd-a3f1-239b3b178ce5",
+          "x": 313.69,
+          "y": 684.53
+        }
+      ],
+      "rule": "isolated_pin_label",
+      "severity": "warning",
+      "sheet": "/",
+      "x": 313.69,
+      "y": 684.53
+    }
+  ],
+  "warnings": 1
+}

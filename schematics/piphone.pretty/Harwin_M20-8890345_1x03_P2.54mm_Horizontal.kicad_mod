@@ -1,0 +1,206 @@
+(footprint "Harwin_M20-8890345_1x03_P2.54mm_Horizontal"
+	(version 20260206)
+	(generator "copperpour")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Harwin M20-8890345 3-position 2.54mm horizontal SMT pin header")
+	(property "Reference" "REF**"
+		(at 0 -2.835 0)
+		(layer "F.SilkS")
+		(uuid "3c005dff-6fdd-4ef1-822e-43a3fdfeb94d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Harwin_M20-8890345_1x03_P2.54mm_Horizontal"
+		(at 0 2.835 0)
+		(layer "F.Fab")
+		(uuid "025c93ab-8304-481a-8654-2aec0e1328f1")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "715d9911-feec-4cb1-82cb-ffa9ebcc42ab")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "4f5bf670-7889-4f96-ae6b-2623461ecfc2")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -3.92 -1.36)
+		(end -3.92 1.36)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "0e019e5c-d4e7-462f-9eac-f2847fb3df3b")
+	)
+	(fp_line
+		(start -3.92 -1.36)
+		(end -3.31 -1.36)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "6d0c26c3-eef5-4cd5-8165-39026e18aac5")
+	)
+	(fp_line
+		(start -3.92 1.36)
+		(end -3.31 1.36)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "73d52456-4838-4f28-8867-cef02b61279d")
+	)
+	(fp_line
+		(start -1.77 -1.36)
+		(end -0.77 -1.36)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "259b2005-9764-420b-9a9e-712a5d917844")
+	)
+	(fp_line
+		(start -1.77 1.36)
+		(end -0.77 1.36)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "5179f910-f1c9-42ca-8667-9bfdd1a6fdae")
+	)
+	(fp_line
+		(start 0.77 -1.36)
+		(end 1.77 -1.36)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "e346d929-9455-4c45-9167-a304c35041fe")
+	)
+	(fp_line
+		(start 0.77 1.36)
+		(end 1.77 1.36)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "751cb539-1299-484a-8e30-3e3229f7b08a")
+	)
+	(fp_line
+		(start 3.31 -1.36)
+		(end 3.92 -1.36)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "af7b6ddb-6c9a-41de-931a-2a9bca22f7bc")
+	)
+	(fp_line
+		(start 3.31 1.36)
+		(end 3.92 1.36)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "eff44426-cfd3-4cce-9433-1e340143dd11")
+	)
+	(fp_line
+		(start 3.92 -1.36)
+		(end 3.92 1.36)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "615a6db5-b71e-4b06-899f-8804cbb2744f")
+	)
+	(fp_circle
+		(center -4.32 0)
+		(end -4.17 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "9f12a731-c314-479d-9662-4da895cd11d5")
+	)
+	(fp_rect
+		(start -4.06 -1.835)
+		(end 4.06 1.835)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "c0bf9b51-6cc8-43c2-9c76-a6e754c1408d")
+	)
+	(fp_poly
+		(pts
+			(xy -3.81 -0.625) (xy -3.185 -1.25) (xy 3.81 -1.25) (xy 3.81 1.25) (xy -3.81 1.25)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "4802225d-6fa1-4261-8319-c4ea8ed5cba5")
+	)
+	(pad "1" smd rect
+		(at -2.54 0)
+		(size 1.02 3.17)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "7c6abc42-b349-4688-9098-197a2c3e03bc")
+	)
+	(pad "2" smd rect
+		(at 0 0)
+		(size 1.02 3.17)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "484a6fb9-09ee-47c5-b7d6-047a9d1ce4d8")
+	)
+	(pad "3" smd rect
+		(at 2.54 0)
+		(size 1.02 3.17)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "5247c5a4-31cb-45a7-aab8-c25d9406b61e")
+	)
+	(embedded_fonts no)
+)
