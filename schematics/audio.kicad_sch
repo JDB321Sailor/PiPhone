@@ -5,9 +5,11 @@
 	(uuid "1714bdfd-d833-46a1-b324-604654949097")
 	(paper "A0")
 	(title_block
-		(title "PiPhone Carrier - AUDIO")
-		(date "2026-12-22")
-		(rev "Rev 0.16")
+		(title "PiPhone carrier PCB")
+		(date "2026-12-23")
+		(rev "0.20")
+		(company "PiPhone open hardware")
+		(comment 1 "Requirements Rev 1.5")
 	)
 	(lib_symbols
 		(symbol "piphone:TLV320AIC3204IRHBT"
@@ -7009,7 +7011,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
 			(at 960.12 90.17 0)
 			(hide yes)
 			(effects
@@ -7053,7 +7055,16 @@
 				)
 			)
 		)
-	)
+	
+		(property "DigiKey" "311-10.0KLRCT-ND"
+			(at 960.12 90.17 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:R")
 		(at 359.41 599.44 0)
@@ -7089,7 +7100,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
 			(at 359.41 599.44 0)
 			(hide yes)
 			(effects
@@ -7133,7 +7144,16 @@
 				)
 			)
 		)
-	)
+	
+		(property "DigiKey" "311-100KLRCT-ND"
+			(at 359.41 599.44 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:R")
 		(at 1009.65 519.43 0)
@@ -7169,7 +7189,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
 			(at 1009.65 519.43 0)
 			(hide yes)
 			(effects
@@ -7213,7 +7233,16 @@
 				)
 			)
 		)
-	)
+	
+		(property "DigiKey" "311-100KLRCT-ND"
+			(at 1009.65 519.43 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:R")
 		(at 750.57 549.91 0)
@@ -7249,7 +7278,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
 			(at 750.57 549.91 0)
 			(hide yes)
 			(effects
@@ -7293,7 +7322,16 @@
 				)
 			)
 		)
-	)
+	
+		(property "DigiKey" "311-100KLRCT-ND"
+			(at 750.57 549.91 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:R")
 		(at 774.7 549.91 0)
@@ -7329,7 +7367,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
 			(at 774.7 549.91 0)
 			(hide yes)
 			(effects
@@ -7373,7 +7411,16 @@
 				)
 			)
 		)
-	)
+	
+		(property "DigiKey" "311-1.00MLRCT-ND"
+			(at 774.7 549.91 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:R")
 		(at 800.1 549.91 0)
@@ -7409,7 +7456,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
 			(at 800.1 549.91 0)
 			(hide yes)
 			(effects
@@ -7453,7 +7500,16 @@
 				)
 			)
 		)
-	)
+	
+		(property "DigiKey" "311-2.20KLRCT-ND"
+			(at 800.1 549.91 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:R")
 		(at 500.38 160.02 0)
@@ -7489,7 +7545,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
 			(at 500.38 160.02 0)
 			(hide yes)
 			(effects
@@ -7533,7 +7589,16 @@
 				)
 			)
 		)
-	)
+	
+		(property "DigiKey" "311-100LRCT-ND"
+			(at 500.38 160.02 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:R")
 		(at 500.38 400.05 0)
@@ -7569,7 +7634,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
 			(at 500.38 400.05 0)
 			(hide yes)
 			(effects
@@ -7613,7 +7678,16 @@
 				)
 			)
 		)
-	)
+	
+		(property "DigiKey" "311-100LRCT-ND"
+			(at 500.38 400.05 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:C")
 		(at 999.49 90.17 0)
@@ -7651,7 +7725,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/KEM_C1006_X5R_SMD"
 			(at 999.49 90.17 0)
 			(hide yes)
 			(effects
@@ -7695,7 +7769,16 @@
 				)
 			)
 		)
-	)
+	
+		(property "DigiKey" "399-C0402C105K4PAC7411TR-ND"
+			(at 999.49 90.17 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:C")
 		(at 1024.89 90.17 0)
@@ -7733,7 +7816,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.murata.com/en-global/products/productdetail?partno=GRM155R71C104KA88%23"
 			(at 1024.89 90.17 0)
 			(hide yes)
 			(effects
@@ -7777,7 +7860,16 @@
 				)
 			)
 		)
-	)
+	
+		(property "DigiKey" "490-6328-1-ND"
+			(at 1024.89 90.17 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:C")
 		(at 1050.29 90.17 0)
@@ -7815,7 +7907,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/KEM_C1006_X5R_SMD"
 			(at 1050.29 90.17 0)
 			(hide yes)
 			(effects
@@ -7859,7 +7951,16 @@
 				)
 			)
 		)
-	)
+	
+		(property "DigiKey" "399-C0402C105K4PAC7411TR-ND"
+			(at 1050.29 90.17 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:C")
 		(at 1074.42 90.17 0)
@@ -7897,7 +7998,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.murata.com/en-global/products/productdetail?partno=GRM155R71C104KA88%23"
 			(at 1074.42 90.17 0)
 			(hide yes)
 			(effects
@@ -7941,7 +8042,16 @@
 				)
 			)
 		)
-	)
+	
+		(property "DigiKey" "490-6328-1-ND"
+			(at 1074.42 90.17 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:C")
 		(at 1099.82 90.17 0)
@@ -7979,7 +8089,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/KEM_C1006_X5R_SMD"
 			(at 1099.82 90.17 0)
 			(hide yes)
 			(effects
@@ -8023,7 +8133,16 @@
 				)
 			)
 		)
-	)
+	
+		(property "DigiKey" "399-C0402C105K4PAC7411TR-ND"
+			(at 1099.82 90.17 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:C")
 		(at 999.49 129.54 0)
@@ -8061,7 +8180,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.murata.com/en-global/products/productdetail?partno=GRM155R71C104KA88%23"
 			(at 999.49 129.54 0)
 			(hide yes)
 			(effects
@@ -8105,7 +8224,16 @@
 				)
 			)
 		)
-	)
+	
+		(property "DigiKey" "490-6328-1-ND"
+			(at 999.49 129.54 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:C")
 		(at 1024.89 129.54 0)
@@ -8143,7 +8271,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/KEM_C1006_X5R_SMD"
 			(at 1024.89 129.54 0)
 			(hide yes)
 			(effects
@@ -8187,7 +8315,16 @@
 				)
 			)
 		)
-	)
+	
+		(property "DigiKey" "399-C0402C105K4PAC7411TR-ND"
+			(at 1024.89 129.54 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:C")
 		(at 1050.29 129.54 0)
@@ -8225,7 +8362,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.murata.com/en-global/products/productdetail?partno=GRM155R71C104KA88%23"
 			(at 1050.29 129.54 0)
 			(hide yes)
 			(effects
@@ -8269,7 +8406,16 @@
 				)
 			)
 		)
-	)
+	
+		(property "DigiKey" "490-6328-1-ND"
+			(at 1050.29 129.54 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:C")
 		(at 1074.42 129.54 0)
@@ -8307,7 +8453,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.murata.com/en-global/products/productdetail?partno=GRM21BR61E106KA73L"
 			(at 1074.42 129.54 0)
 			(hide yes)
 			(effects
@@ -8351,7 +8497,16 @@
 				)
 			)
 		)
-	)
+	
+		(property "DigiKey" "490-5523-1-ND"
+			(at 1074.42 129.54 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:C")
 		(at 1099.82 129.54 0)
@@ -8389,7 +8544,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.murata.com/en-global/products/productdetail?partno=GRM155R71C104KA88%23"
 			(at 1099.82 129.54 0)
 			(hide yes)
 			(effects
@@ -8433,7 +8588,16 @@
 				)
 			)
 		)
-	)
+	
+		(property "DigiKey" "490-6328-1-ND"
+			(at 1099.82 129.54 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:C")
 		(at 359.41 199.39 0)
@@ -8471,7 +8635,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.murata.com/en-global/products/productdetail?partno=GRM155R71C104KA88%23"
 			(at 359.41 199.39 0)
 			(hide yes)
 			(effects
@@ -8515,7 +8679,16 @@
 				)
 			)
 		)
-	)
+	
+		(property "DigiKey" "490-6328-1-ND"
+			(at 359.41 199.39 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:C")
 		(at 359.41 359.41 0)
@@ -8553,7 +8726,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.murata.com/en-global/products/productdetail?partno=GRM155R71C104KA88%23"
 			(at 359.41 359.41 0)
 			(hide yes)
 			(effects
@@ -8597,7 +8770,16 @@
 				)
 			)
 		)
-	)
+	
+		(property "DigiKey" "490-6328-1-ND"
+			(at 359.41 359.41 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:C")
 		(at 359.41 519.43 0)
@@ -8635,7 +8817,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.murata.com/en-global/products/productdetail?partno=GRM155R71C104KA88%23"
 			(at 359.41 519.43 0)
 			(hide yes)
 			(effects
@@ -8679,7 +8861,16 @@
 				)
 			)
 		)
-	)
+	
+		(property "DigiKey" "490-6328-1-ND"
+			(at 359.41 519.43 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:C")
 		(at 960.12 519.43 0)
@@ -8717,7 +8908,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/KEM_C1006_X5R_SMD"
 			(at 960.12 519.43 0)
 			(hide yes)
 			(effects
@@ -8761,7 +8952,16 @@
 				)
 			)
 		)
-	)
+	
+		(property "DigiKey" "399-C0402C105K4PAC7411TR-ND"
+			(at 960.12 519.43 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:C")
 		(at 985.52 519.43 0)
@@ -8799,7 +8999,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.murata.com/en-global/products/productdetail?partno=GRM21BR61E106KA73L"
 			(at 985.52 519.43 0)
 			(hide yes)
 			(effects
@@ -8843,7 +9043,16 @@
 				)
 			)
 		)
-	)
+	
+		(property "DigiKey" "490-5523-1-ND"
+			(at 985.52 519.43 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:C")
 		(at 960.12 599.44 0)
@@ -8881,7 +9090,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.murata.com/en-global/products/productdetail?partno=GRM155R71C104KA88%23"
 			(at 960.12 599.44 0)
 			(hide yes)
 			(effects
@@ -8925,7 +9134,16 @@
 				)
 			)
 		)
-	)
+	
+		(property "DigiKey" "490-6328-1-ND"
+			(at 960.12 599.44 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:C")
 		(at 985.52 599.44 0)
@@ -8963,7 +9181,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.murata.com/en-global/products/productdetail?partno=GRM155R71C104KA88%23"
 			(at 985.52 599.44 0)
 			(hide yes)
 			(effects
@@ -9007,7 +9225,16 @@
 				)
 			)
 		)
-	)
+	
+		(property "DigiKey" "490-6328-1-ND"
+			(at 985.52 599.44 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:C")
 		(at 699.77 549.91 0)
@@ -9045,7 +9272,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://weblib.samsungsem.com/mlcc/mlcc-ec-data-sheet.do?partNumber=CL32A476KOJNNN"
 			(at 699.77 549.91 0)
 			(hide yes)
 			(effects
@@ -9089,7 +9316,16 @@
 				)
 			)
 		)
-	)
+	
+		(property "DigiKey" "1276-3376-1-ND"
+			(at 699.77 549.91 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:C")
 		(at 725.17 549.91 0)
@@ -9127,7 +9363,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://weblib.samsungsem.com/mlcc/mlcc-ec-data-sheet.do?partNumber=CL32A476KOJNNN"
 			(at 725.17 549.91 0)
 			(hide yes)
 			(effects
@@ -9171,7 +9407,16 @@
 				)
 			)
 		)
-	)
+	
+		(property "DigiKey" "1276-3376-1-ND"
+			(at 725.17 549.91 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:C")
 		(at 825.5 549.91 0)
@@ -9209,7 +9454,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.murata.com/en-global/products/productdetail?partno=GRM155R71C104KA88%23"
 			(at 825.5 549.91 0)
 			(hide yes)
 			(effects
@@ -9253,7 +9498,16 @@
 				)
 			)
 		)
-	)
+	
+		(property "DigiKey" "490-6328-1-ND"
+			(at 825.5 549.91 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:C")
 		(at 849.63 549.91 0)
@@ -9291,7 +9545,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.murata.com/en-global/products/productdetail?partno=GRM155R71C104KA88%23"
 			(at 849.63 549.91 0)
 			(hide yes)
 			(effects
@@ -9335,7 +9589,16 @@
 				)
 			)
 		)
-	)
+	
+		(property "DigiKey" "490-6328-1-ND"
+			(at 849.63 549.91 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:C")
 		(at 524.51 160.02 0)
@@ -9373,7 +9636,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.murata.com/en-global/products/productdetail?partno=GRM155R71C104KA88%23"
 			(at 524.51 160.02 0)
 			(hide yes)
 			(effects
@@ -9417,7 +9680,16 @@
 				)
 			)
 		)
-	)
+	
+		(property "DigiKey" "490-6328-1-ND"
+			(at 524.51 160.02 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:C")
 		(at 549.91 160.02 0)
@@ -9455,7 +9727,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.murata.com/en-global/products/productdetail?partno=GRM155R71C104KA88%23"
 			(at 549.91 160.02 0)
 			(hide yes)
 			(effects
@@ -9499,7 +9771,16 @@
 				)
 			)
 		)
-	)
+	
+		(property "DigiKey" "490-6328-1-ND"
+			(at 549.91 160.02 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:C")
 		(at 575.31 160.02 0)
@@ -9537,7 +9818,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.murata.com/en-global/products/productdetail?partno=GRM155R71C104KA88%23"
 			(at 575.31 160.02 0)
 			(hide yes)
 			(effects
@@ -9581,7 +9862,16 @@
 				)
 			)
 		)
-	)
+	
+		(property "DigiKey" "490-6328-1-ND"
+			(at 575.31 160.02 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:C")
 		(at 524.51 400.05 0)
@@ -9619,7 +9909,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.murata.com/en-global/products/productdetail?partno=GRM155R71C104KA88%23"
 			(at 524.51 400.05 0)
 			(hide yes)
 			(effects
@@ -9663,7 +9953,16 @@
 				)
 			)
 		)
-	)
+	
+		(property "DigiKey" "490-6328-1-ND"
+			(at 524.51 400.05 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:C")
 		(at 549.91 400.05 0)
@@ -9701,7 +10000,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.murata.com/en-global/products/productdetail?partno=GRM155R71C104KA88%23"
 			(at 549.91 400.05 0)
 			(hide yes)
 			(effects
@@ -9745,7 +10044,16 @@
 				)
 			)
 		)
-	)
+	
+		(property "DigiKey" "490-6328-1-ND"
+			(at 549.91 400.05 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:C")
 		(at 575.31 400.05 0)
@@ -9783,7 +10091,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.murata.com/en-global/products/productdetail?partno=GRM155R71C104KA88%23"
 			(at 575.31 400.05 0)
 			(hide yes)
 			(effects
@@ -9827,7 +10135,16 @@
 				)
 			)
 		)
-	)
+	
+		(property "DigiKey" "490-6328-1-ND"
+			(at 575.31 400.05 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "power:GND")
 		(at 1074.42 133.35 0)
@@ -10117,7 +10434,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.murata.com/en-global/products/productdetail?partno=GRM21BR61E106KA73L"
 			(at 1125.22 110.49 0)
 			(hide yes)
 			(effects
@@ -10161,5 +10478,14 @@
 				)
 			)
 		)
-	)
+	
+		(property "DigiKey" "490-5523-1-ND"
+			(at 1125.22 110.49 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 )

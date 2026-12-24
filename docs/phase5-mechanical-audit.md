@@ -52,7 +52,7 @@ uses four through-hole shield slots for insertion/removal retention.
 | **Left rail (x 0..18, y 102..171)** | Nano-SIM J8 at **(10.0, 113.0)** rot270 (card opening left, body x 0.31..15.46, y 106.02..118.02); microSD J6 at **(8.9, 153.0)** rot270 (opening left, body x 0.02..17.72, y 145.18..160.88). Both card slots are side-accessible from the left edge; the central rail gap y≈118..145 carries power routing up from the bottom strip to the power band. |
 | **Power band (above cutout, y ≈ 86..102)** | J2 at left cutout corner (29,95.5); main inductors L1 (48,93), L4 (66,93), L3 (79,92), L2 (90,92); U4 charger (43,80.8), U13 modem buck-boost (68,81), U8 +5V boost (99,92), U9 3.3 V buck (79,83.5); remaining power passives/ICs clustered around their anchors and under the RAK card shadow where low-profile; power flow converges into the power band and then upward into the card area. H8 at (108,94) is kept clear. |
 | **Card area (above cutout, y < 102)** | CM5 module body envelope **x 4..59, y 10..50** (55 × 40 mm landscape): J3 (29,13) and J4 (29,47), both rot 0, connector centres 34 mm apart matching the official CM5 connector geometry; under-module component heights ≤ 2.5 mm. M.2 Key B cellular modem J7 at **(77, 70)** rot180 with H2 latch at (77,19) rot180 and card shadow x 62..92, y 18..70. M.2 Key M 2230 SSD J5 at **(105, 48)** rot180 with H1 latch at (105,19) rot180 and card shadow x 94..116, y 18..48. Mini-PCIe RAK19713 J9 at **(55, 69.5)** rot270 with its card shadow x 4..55, y 54.5..84.5 and **dual latches H3 (8.9,59.45) and H9 (8.9,83.65)** rot180. All four card connections/card envelopes are above the battery cutout (y < 102). |
-| **Right edge (above cutout)** | Four E-Switch TL3340 side buttons at x=115.9, y=60 (SW3 volume-up), 71 (SW4 volume-down), 82 (SW1 lock/power), 93 (SW2 boot/recovery) — all rot90 with actuators facing the right edge; H8 at (108,94) remains clear; button pad edges ≥0.6 mm inside board edge. |
+| **Right edge (above cutout)** | Four E-Switch TL3340 right-angle side-actuated buttons at x=115.9, y=60 (SW3 volume-up), 71 (SW4 volume-down), 82 (SW1 lock/power), 93 (SW2 boot/recovery). **Phase 6 correction (2026-12-24):** the Phase 5 placement was rot90, which put the side actuator on the inward/left side; verified against footprint/STEP geometry and rotated to **-90° (270°)** so actuators/plungers face the right board edge (+X, x≈117.7, 0.3 mm inside edge x=118) for separate case side buttons. H8 at (108,94) remains clear; signal pads at x=116.8. |
 | **Top edge (y 0..7)** | Display FFC J10 at **(26, 4.4)** rot180 (opening at top edge, bottom-contact); display power header J11 at **(41, 2.1)** rot180 preserving 5 V / NC centre / GND; VCNL4040 U17 at **(49.2, 3.0)** at top edge with unobstructed optical apertures; BMP581 U18 at **(52.8, 3.0)** with vent/no-copper keep-out; BNO086 IMU U16 at **(59.5, 6.0)** outside module/card shadows and away from inductors/motor; earpiece SPK1 at **(100.5, 3.3)** near top edge. |
 | **Antenna cable exit corridors** | Modem card antenna end at y=18 routes upward through the component-free/copper-keepout corridor **x 62..92, y 0..14.5** to the top board edge. RAK card antenna end at x=4 routes left through the component-free/copper-keepout corridor **x 0..8, y 62..77** to the left board edge. Both corridors are rule-area copper keep-outs on F.Cu/In1.Cu/In2.Cu/B.Cu (no traces, vias, pads, or pours); no carrier RF connector is added, per requirements MOD-5/MSH-1 Rev 1.4. |
 | **CM5 wireless antenna** | CM5 module antenna end is at the left end of the module body (x=4, left board edge; wireless cutout in CM5 Figure 4 is 6.5 mm wide × 11 mm high at module x 0..6.5, y 10.5..21.5 from module top-left = board x 4..10.5, y 20.5..31.5). The left end x 0..18, y 10..50 has no components. An all-copper-layer rule area `CM5_ANTENNA_CUTOUT` at **x 4..12, y 18.5..33.5 (8 × 15 mm target)** removes ground planes/copper beneath the antenna per CM5 datasheet §4.1.2 (minimum 6.5 × 11 mm; no metal directly beneath; ≥10 mm keep-away around antenna where enclosure allows); the module U.FL is on the module itself (no carrier RF connector). |
@@ -75,7 +75,7 @@ Carrier PCB = 1.60 mm. All directly installed top-side components satisfy stack 
 | Inductors L2/L3 (XAL7030) | 3.10 | 4.70 | 5.30 | Power band |
 | USB-C J1 | 3.31 | 4.91 | 5.09 | Bottom-centre edge; shell THT slots |
 | Buttons SW1–SW4 | 3.40 | 5.00 | 5.00 | Right edge |
-| Vibrator M1 | 3.40 (conservative spring ref) | 5.00 | 5.00 | Chassis pocket/spring compression lowers installed height |
+| Vibrator M1 | 3.40 (conservative spring ref) | 5.00 | 5.00 | **Superseded by Phase 6 Rev 0.20:** Phase 6 adopted worst-case envelope 5.30 mm (nominal 4.50 mm), ENIG/no-paste manual install; see `docs/phase6-mechanical-fit-audit.md` and `exports/phase6/assembly/m1-retainer-specification.md` |
 | Speaker SPK2 / earpiece SPK1 | 3.00 | 4.60 | 5.40 | Bottom strip / top edge |
 | M.2 sockets J5/J7 (bare) | 3.00 | 4.60 | 5.40 | |
 | Largest passives (1210) | 2.80 | 4.40 | 5.60 | |
@@ -97,14 +97,17 @@ PLT-4.
 
 - **OPT-1 / VCNL4040 U17:** at top edge (49.2, 3.0), 2.0 × 4.0 mm body; apertures face outward
   at top edge with no overlying component; local 22 Ω/0.1 µF/2.2 µF components clustered nearby.
-- **BAR-1 / BMP581 U18:** at top edge (52.8, 3.0), 2 × 2 mm; a 1.8 × 1.8 mm all-copper-layer
-  rule area `BMP581_UNDER_SENSOR` at x 51.9..53.7, y 2.1..3.9 prevents traces/vias/pours
-  directly beneath the sensor; vent path to ambient is unobstructed.
+- **BAR-1 / BMP581 U18:** at top edge (52.8, 3.0), 2 × 2 mm; the Phase 5 1.8 × 1.8 mm rule area
+  was **superseded in Phase 6 Rev 0.20** by full-body all-copper-layer pour keepout
+  `BMP581_UNDER_SENSOR_POUR` (x 51.78..53.82, y 1.98..4.02) plus `BMP581_UNDER_SENSOR_CORE`,
+  removing the prior under-sensor via/interior 3V3/SCL routing; only pad landings and radial
+  fanout tracks remain. Vent path to ambient remains a Phase 7 enclosure check
+  (`docs/phase6-mechanical-fit-audit.md`).
 - **IMU-1 / BNO086 U16:** at (59.5, 6.0), away from the M1 vibration motor, power inductors
   (L1–L4 at y ≥ 86), and battery/current paths; rigid F.Cu placement, axes aligned with board
   X/Y/Z; no ferrous/magnetic parts placed adjacent.
 - **HAP-1 / M1 + DRV2605 U33:** M1 top-side spring-contact pads at (42,180) with no PCB cutout;
-  DRV2605 driver placed nearby near the bottom/audio control cluster; height 5.00 mm stack.
+  DRV2605 driver placed nearby near the bottom/audio control cluster; height 5.00 mm stack (Phase 6 supersedes to 5.30 mm worst-case envelope (nominal 4.50 mm) and adds ENIG/no-paste/retainer specification).
 - **Antenna keep-outs:** three rule areas implemented on all copper layers:
   `MODEM_ANT_CABLE_EXIT` (x 62..92, y 0..14.5), `RAK_ANT_CABLE_EXIT` (x 0..8, y 62..77), and
   `BMP581_UNDER_SENSOR`; microSD footprint embedded keep-outs were converted to five board

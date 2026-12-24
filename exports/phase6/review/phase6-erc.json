@@ -1,0 +1,291 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-24T00:38:45",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.9",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/32da647a-f6ed-4e38-a0a8-7831ce802102",
+            "violations": []
+        },
+        {
+            "path": "/POWER/",
+            "uuid_path": "/32da647a-f6ed-4e38-a0a8-7831ce802102/ecde9515-52fb-4e43-9092-9113d656824d",
+            "violations": []
+        },
+        {
+            "path": "/CM5/",
+            "uuid_path": "/32da647a-f6ed-4e38-a0a8-7831ce802102/b3702639-4404-4714-b88b-1ffb8cf5e7f6",
+            "violations": [
+                {
+                    "description": "Both GND and GND_S are attached to the same items; GND will be used in the netlist",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR0167 Pin 1 [Power input, Line]",
+                            "pos": {
+                                "x": 805.18,
+                                "y": 313.69
+                            },
+                            "uuid": "7528dd44-f13d-4b9b-8389-5e9b8b3f9548"
+                        },
+                        {
+                            "description": "Label 'GND_S'",
+                            "pos": {
+                                "x": 534.67,
+                                "y": 245.11
+                            },
+                            "uuid": "bbd076e6-ea09-4f4b-9996-282be4cb5ca2"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "multiple_net_names"
+                }
+            ]
+        },
+        {
+            "path": "/MODEM_5G/",
+            "uuid_path": "/32da647a-f6ed-4e38-a0a8-7831ce802102/40b9e352-189f-40e5-ab3d-c941bb82ec37",
+            "violations": [
+                {
+                    "description": "Both GND and GND_S are attached to the same items; GND will be used in the netlist",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR0164 Pin 1 [Power input, Line]",
+                            "pos": {
+                                "x": 720.09,
+                                "y": 504.19
+                            },
+                            "uuid": "3143e4c8-e0ad-4e6f-9606-7c25ec729a7f"
+                        },
+                        {
+                            "description": "Label 'GND_S'",
+                            "pos": {
+                                "x": 544.83,
+                                "y": 306.07
+                            },
+                            "uuid": "7be92104-12fa-458c-abf2-4797aa80c1a0"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "multiple_net_names"
+                }
+            ]
+        },
+        {
+            "path": "/STORAGE/",
+            "uuid_path": "/32da647a-f6ed-4e38-a0a8-7831ce802102/86543db1-4653-4e80-86b2-941898ad2eb0",
+            "violations": [
+                {
+                    "description": "Both GND and GND_S are attached to the same items; GND will be used in the netlist",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR0162 Pin 1 [Power input, Line]",
+                            "pos": {
+                                "x": 229.87,
+                                "y": 363.22
+                            },
+                            "uuid": "87fd1f5b-d262-4d17-80e1-91792e4f3422"
+                        },
+                        {
+                            "description": "Label 'GND_S'",
+                            "pos": {
+                                "x": 154.94,
+                                "y": 240.03
+                            },
+                            "uuid": "3b78af7a-6925-4870-a342-9e2c5827f2a2"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "multiple_net_names"
+                }
+            ]
+        },
+        {
+            "path": "/MESHTASTIC/",
+            "uuid_path": "/32da647a-f6ed-4e38-a0a8-7831ce802102/de4cb3f8-4447-4652-bb3a-304fcdf37682",
+            "violations": [
+                {
+                    "description": "Both GND and GND_S are attached to the same items; GND will be used in the netlist",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR0163 Pin 1 [Power input, Line]",
+                            "pos": {
+                                "x": 379.73,
+                                "y": 243.84
+                            },
+                            "uuid": "b72f3016-3934-4a59-843c-b481066bca39"
+                        },
+                        {
+                            "description": "Label 'GND_S'",
+                            "pos": {
+                                "x": 214.63,
+                                "y": 242.57
+                            },
+                            "uuid": "f4e53417-4b63-44af-bd5c-fa7aa3955703"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "multiple_net_names"
+                }
+            ]
+        },
+        {
+            "path": "/AUDIO/",
+            "uuid_path": "/32da647a-f6ed-4e38-a0a8-7831ce802102/54dbc4a3-f349-4920-949a-68604e2125f2",
+            "violations": [
+                {
+                    "description": "Both GND and GND_S are attached to the same items; GND will be used in the netlist",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR0165 Pin 1 [Power input, Line]",
+                            "pos": {
+                                "x": 1074.42,
+                                "y": 133.35
+                            },
+                            "uuid": "c1e879cf-a5f1-4ad0-bc2c-4ba5f1d3cfba"
+                        },
+                        {
+                            "description": "Label 'GND_S'",
+                            "pos": {
+                                "x": 524.51,
+                                "y": 406.4
+                            },
+                            "uuid": "ffad3562-2a4c-4ea8-963f-e47c3b019496"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "multiple_net_names"
+                },
+                {
+                    "description": "Both +1V8 and +1V8_S are attached to the same items; +1V8 will be used in the netlist",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR0166 Pin 1 [Power input, Line]",
+                            "pos": {
+                                "x": 1050.29,
+                                "y": 86.36
+                            },
+                            "uuid": "d513e6f1-6e3c-410d-ace0-63d3e1f57237"
+                        },
+                        {
+                            "description": "Label '+1V8_S'",
+                            "pos": {
+                                "x": 999.49,
+                                "y": 123.19
+                            },
+                            "uuid": "4685e9f9-e307-4564-92dc-09580b2c3f1f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "multiple_net_names"
+                }
+            ]
+        },
+        {
+            "path": "/USB_DATA/",
+            "uuid_path": "/32da647a-f6ed-4e38-a0a8-7831ce802102/343acad8-80bc-4ab2-b80e-46f86fb38fbe",
+            "violations": [
+                {
+                    "description": "Both GND and GND_S are attached to the same items; GND will be used in the netlist",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR0161 Pin 1 [Power input, Line]",
+                            "pos": {
+                                "x": 502.92,
+                                "y": 255.27
+                            },
+                            "uuid": "50acc781-ad76-407f-a1dc-592d5a00c993"
+                        },
+                        {
+                            "description": "Label 'GND_S'",
+                            "pos": {
+                                "x": 287.02,
+                                "y": 255.27
+                            },
+                            "uuid": "94f70b2a-78d6-4d88-ae0e-05fb34d46b7b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "multiple_net_names"
+                },
+                {
+                    "description": "Both +3V3 and +3V3_S are attached to the same items; +3V3 will be used in the netlist",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR0160 Pin 1 [Power input, Line]",
+                            "pos": {
+                                "x": 309.88,
+                                "y": 245.11
+                            },
+                            "uuid": "9a2923ee-7a55-4add-95ab-cb2b5e81ad17"
+                        },
+                        {
+                            "description": "Label '+3V3_S'",
+                            "pos": {
+                                "x": 500.38,
+                                "y": 323.85
+                            },
+                            "uuid": "2c135e1a-04fc-4860-a2e0-ab492fcab0ee"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "multiple_net_names"
+                }
+            ]
+        },
+        {
+            "path": "/DISPLAY/",
+            "uuid_path": "/32da647a-f6ed-4e38-a0a8-7831ce802102/785376c2-1a5c-45ab-b1c0-029d2092c04c",
+            "violations": [
+                {
+                    "description": "Both GND and GND_S are attached to the same items; GND will be used in the netlist",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR0159 Pin 1 [Power input, Line]",
+                            "pos": {
+                                "x": 480.06,
+                                "y": 274.32
+                            },
+                            "uuid": "cb9536fd-846d-41a4-9111-8e403da95811"
+                        },
+                        {
+                            "description": "Label 'GND_S'",
+                            "pos": {
+                                "x": 265.43,
+                                "y": 212.09
+                            },
+                            "uuid": "bd8f0059-4aa3-4088-9f1e-85f7b670b283"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "multiple_net_names"
+                }
+            ]
+        }
+    ],
+    "source": "piphone.kicad_sch"
+}

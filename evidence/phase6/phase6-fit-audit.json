@@ -1,0 +1,1744 @@
+{
+  "board_revision": "Rev 0.20 (Phase 6)",
+  "board_sha256": "69378b487b6cfe0deeeb993fa6f1f8f5ca701cc3e6a2d552f02dc944c04a29de",
+  "board_summary": {
+    "footprint_count": 403,
+    "named_net_count": 470,
+    "track_segment_count": 5840,
+    "via_count": 942,
+    "ipc_2581_note": "bare test points and board-only H4-H8 mounting holes are populate=false DOCUMENT items; filter populate=false for assembly"
+  },
+  "usb_host_role": {
+    "topology": "U35 ADG1436YRUZ: D1/D2=connector USB_CC1/2, S1A/S2A=R99/R100 22k Rp to USB_VBUS, S1B/S2B NC; U2 CC/CCDB remains on connector CC and is Hi-Z during U2 RESET per STUSB4500 DS12499 Rev8 2.2.1",
+    "hardware_interlock": "Q12/Q13 source-attach lockout drives HOST_GATE_DRV low when PD_ATTACH_N low; HOST_GATE_DRV drives Q4 gate, U3 EN, U35 IN1/IN2, Q14 gate(USB_OTG_ID) and U2 RESET; R51=1k pullup from raw USB_HOST_EN with R5/R52 pulldowns; raw USB_HOST_EN only J3.44/R12/R51.1/TP30",
+    "limitation": "Hardware detects source attached before host mode; cannot detect source plugged in after host mode because U2 CC is HiZ and only Rp presented. Firmware must deassert USB_HOST_EN and return to sink before connecting a charger/source; Phase 7 bench verification required.",
+    "verification": "design/DRC only; host/device/backfeed/CC Hi-Z bench testing unavailable Phase 7"
+  },
+  "scope_boundary": {
+    "carrier_project": "PiPhone carrier PCB only: schematic/PCB layout, off-board antenna selection/layout interface, cable-routing/keepout handoff, manufacturing package",
+    "case_project": "PiPhone case design and fabrication plan is a separate function and separate project; the carrier package records interface coordinates/keepouts only and does not design or fabricate the case"
+  },
+  "switch_orientation": {
+    "part": "E-Switch TL3340AF160QG right-angle side-actuated SMT tactile switch (4 pcs SW1-SW4)",
+    "prior_state": "Saved board had SW1-SW4 at rotation 90 deg; actuator/plunger faced -X (inward/left), away from the right board edge; renders also depicted top-facing pushbuttons, not side actuators",
+    "corrected_state": "SW1-SW4 rotated to rotation -90 deg (270 deg, same origin x=115.9, y=60/71/82/93); side actuator/plunger faces +X toward right board edge (x=118); signal pad 2 moved to x=116.8; actuator/body front near x=117.7 leaving 0.3 mm to board edge for separate case side buttons",
+    "selection_verification": "Datasheet P021301 Rev B / STEP geometry: right-angle side-actuated body 4.25 x 3.3 x 3.4 mm; actuator protrudes from local -Y end which maps to +X right board edge at rotation -90 deg",
+    "routing": "F.Cu signal stubs extended from vias near x=113.7-113.8 to new pad-2 centers x=116.8 for /POWER/BTN_SW, /CM5/BOOT_N, /CM5/VOL_UP_N, /CM5/VOL_DOWN_N; GND pads reconnected by refilled GND zones; DRC 0 errors/0 unconnected",
+    "rendering": "Production front/back, installed front/back, antennas-flat-beside-board, testpoint map regenerated; SW1-SW4 drawn as side-actuated bodies with actuator barrels pointing right edge",
+    "verification": "footprint rotation/pad geometry and DRC readback; physical side-button actuation/case fit is Phase 7 unavailable (case is separate project)"
+  },
+  "requirements_revision": "Rev 1.5",
+  "board_file": "piphone.kicad_pcb",
+  "board_outline_mm": [
+    118,
+    189
+  ],
+  "board_thickness_mm": 1.6,
+  "copper_layers": 4,
+  "cutout_rect_mm": {
+    "x1": 18,
+    "y1": 102,
+    "x2": 118,
+    "y2": 171
+  },
+  "approved_notches": {
+    "top_modem": {
+      "center": [
+        77.0,
+        0.0
+      ],
+      "radius": 3.0,
+      "mouth": [
+        74.0,
+        80.0
+      ],
+      "depth": 3.0
+    },
+    "left_raklora": {
+      "center": [
+        0.0,
+        69.5
+      ],
+      "radius": 3.0,
+      "mouth": [
+        66.5,
+        72.5
+      ],
+      "depth": 3.0
+    }
+  },
+  "mounting_holes": [
+    {
+      "ref": "H4",
+      "x": 5,
+      "y": 5,
+      "drill_mm": 3.2
+    },
+    {
+      "ref": "H5",
+      "x": 113,
+      "y": 5,
+      "drill_mm": 3.2
+    },
+    {
+      "ref": "H6",
+      "x": 5,
+      "y": 184,
+      "drill_mm": 3.2
+    },
+    {
+      "ref": "H7",
+      "x": 113,
+      "y": 184,
+      "drill_mm": 3.2
+    },
+    {
+      "ref": "H8",
+      "x": 108,
+      "y": 94,
+      "drill_mm": 3.2
+    }
+  ],
+  "footprint_count_total": 403,
+  "schematic_test_point_count": 56,
+  "envelopes": {
+    "CM5": {
+      "rect": [
+        4,
+        10,
+        59,
+        50
+      ],
+      "note": "55 x 40 mm module body on J3/J4"
+    },
+    "SIM8260G_M2_modem": {
+      "rect": [
+        62,
+        18,
+        92,
+        70
+      ],
+      "note": "M.2 3052 B-key card 52 x 30 mm in J7"
+    },
+    "Kingston_M2_2230_SSD": {
+      "rect": [
+        94,
+        18,
+        116,
+        48
+      ],
+      "note": "M.2 2230 Key M card 30 x 22 mm in J5"
+    },
+    "RAK19713": {
+      "rect": [
+        4,
+        54.5,
+        55,
+        84.5
+      ],
+      "note": "mini-PCIe card 51 x 30 mm in J9"
+    },
+    "Battery_PL896474H": {
+      "rect": [
+        38,
+        104,
+        116,
+        169
+      ],
+      "note": "78 x 65 x 9.5 mm body in cutout"
+    },
+    "XT30_J2": {
+      "rect": [
+        22.025,
+        88.5,
+        35.975,
+        101.8
+      ],
+      "note": "top-side connector at cutout edge"
+    }
+  },
+  "fit_checks": {
+    "CM5": {
+      "rect": [
+        4,
+        10,
+        59,
+        50
+      ],
+      "inside_board": true,
+      "status": "PASS"
+    },
+    "SIM8260G_M2_modem": {
+      "rect": [
+        62,
+        18,
+        92,
+        70
+      ],
+      "inside_board": true,
+      "status": "PASS"
+    },
+    "Kingston_M2_2230_SSD": {
+      "rect": [
+        94,
+        18,
+        116,
+        48
+      ],
+      "inside_board": true,
+      "status": "PASS"
+    },
+    "RAK19713": {
+      "rect": [
+        4,
+        54.5,
+        55,
+        84.5
+      ],
+      "inside_board": true,
+      "status": "PASS"
+    },
+    "Battery_PL896474H": {
+      "rect": [
+        38,
+        104,
+        116,
+        169
+      ],
+      "inside_board": true,
+      "inside_battery_cutout": true,
+      "left_connector_corridor_mm": [
+        18,
+        38
+      ],
+      "status": "PASS"
+    },
+    "XT30_J2": {
+      "rect": [
+        22.025,
+        88.5,
+        35.975,
+        101.8
+      ],
+      "inside_board": true,
+      "status": "PASS"
+    }
+  },
+  "under_device_checks": {
+    "CM5": {
+      "shadow_rect": [
+        4,
+        10,
+        59,
+        50
+      ],
+      "allowed_height_above_pcb_mm": 2.5,
+      "method": "actual footprint courtyard bounding-box overlap (not center-only); interface parts excluded",
+      "excluded_mounting_parts": [
+        "J3",
+        "J4"
+      ],
+      "component_count_under_shadow": 70,
+      "max_component_height_above_pcb_mm": 2.0,
+      "violations": [],
+      "tallest_under_shadow": [
+        {
+          "ref": "U15",
+          "x": 48.98,
+          "y": 47.45,
+          "height_above_pcb_mm": 2.0,
+          "bbox_mm": [
+            43.63,
+            42.75,
+            54.33,
+            52.15
+          ]
+        },
+        {
+          "ref": "U3",
+          "x": 44.01,
+          "y": 39.65,
+          "height_above_pcb_mm": 1.45,
+          "bbox_mm": [
+            42.06,
+            37.95,
+            45.96,
+            41.35
+          ]
+        },
+        {
+          "ref": "Q14",
+          "x": 32.48,
+          "y": 34.86,
+          "height_above_pcb_mm": 1.45,
+          "bbox_mm": [
+            30.55,
+            33.16,
+            34.41,
+            36.56
+          ]
+        },
+        {
+          "ref": "C80",
+          "x": 29.0,
+          "y": 30.0,
+          "height_above_pcb_mm": 0.9,
+          "bbox_mm": [
+            27.52,
+            29.27,
+            30.48,
+            30.73
+          ]
+        },
+        {
+          "ref": "C91",
+          "x": 29.0,
+          "y": 26.5,
+          "height_above_pcb_mm": 0.9,
+          "bbox_mm": [
+            27.52,
+            25.77,
+            30.48,
+            27.23
+          ]
+        },
+        {
+          "ref": "U14",
+          "x": 57.88,
+          "y": 49.63,
+          "height_above_pcb_mm": 0.8,
+          "bbox_mm": [
+            56.63,
+            48.18,
+            59.13,
+            51.08
+          ]
+        },
+        {
+          "ref": "R12",
+          "x": 39.64,
+          "y": 38.59,
+          "height_above_pcb_mm": 0.55,
+          "bbox_mm": [
+            39.17,
+            37.66,
+            40.11,
+            39.52
+          ]
+        },
+        {
+          "ref": "C77",
+          "x": 33.0,
+          "y": 30.0,
+          "height_above_pcb_mm": 0.55,
+          "bbox_mm": [
+            32.54,
+            29.09,
+            33.46,
+            30.91
+          ]
+        }
+      ],
+      "status": "PASS"
+    },
+    "SIM8260G_M2_modem": {
+      "shadow_rect": [
+        62,
+        18,
+        92,
+        70
+      ],
+      "allowed_height_above_pcb_mm": 2.5,
+      "method": "actual footprint courtyard bounding-box overlap (not center-only); interface parts excluded",
+      "excluded_mounting_parts": [
+        "H2",
+        "J7"
+      ],
+      "component_count_under_shadow": 45,
+      "max_component_height_above_pcb_mm": 1.45,
+      "violations": [],
+      "tallest_under_shadow": [
+        {
+          "ref": "U22",
+          "x": 71.75,
+          "y": 58.88,
+          "height_above_pcb_mm": 1.45,
+          "bbox_mm": [
+            69.7,
+            57.18,
+            73.8,
+            60.58
+          ]
+        },
+        {
+          "ref": "Q16",
+          "x": 72.47,
+          "y": 53.33,
+          "height_above_pcb_mm": 1.45,
+          "bbox_mm": [
+            70.54,
+            51.63,
+            74.4,
+            55.03
+          ]
+        },
+        {
+          "ref": "U25",
+          "x": 64.6,
+          "y": 59.23,
+          "height_above_pcb_mm": 1.45,
+          "bbox_mm": [
+            62.55,
+            57.53,
+            66.65,
+            60.93
+          ]
+        },
+        {
+          "ref": "C48",
+          "x": 85.0,
+          "y": 62.0,
+          "height_above_pcb_mm": 1.35,
+          "bbox_mm": [
+            83.3,
+            61.02,
+            86.7,
+            62.98
+          ]
+        },
+        {
+          "ref": "C9",
+          "x": 83.0,
+          "y": 59.0,
+          "height_above_pcb_mm": 1.35,
+          "bbox_mm": [
+            81.3,
+            58.02,
+            84.7,
+            59.98
+          ]
+        },
+        {
+          "ref": "C49",
+          "x": 80.0,
+          "y": 59.0,
+          "height_above_pcb_mm": 1.35,
+          "bbox_mm": [
+            79.02,
+            57.3,
+            80.98,
+            60.7
+          ]
+        },
+        {
+          "ref": "C36",
+          "x": 72.0,
+          "y": 62.0,
+          "height_above_pcb_mm": 1.35,
+          "bbox_mm": [
+            70.3,
+            61.02,
+            73.7,
+            62.98
+          ]
+        },
+        {
+          "ref": "C50",
+          "x": 90.0,
+          "y": 65.0,
+          "height_above_pcb_mm": 1.35,
+          "bbox_mm": [
+            89.02,
+            63.3,
+            90.98,
+            66.7
+          ]
+        }
+      ],
+      "status": "PASS"
+    },
+    "Kingston_M2_2230_SSD": {
+      "shadow_rect": [
+        94,
+        18,
+        116,
+        48
+      ],
+      "allowed_height_above_pcb_mm": 2.5,
+      "method": "actual footprint courtyard bounding-box overlap (not center-only); interface parts excluded",
+      "excluded_mounting_parts": [
+        "H1",
+        "J5"
+      ],
+      "component_count_under_shadow": 1,
+      "max_component_height_above_pcb_mm": 0.0,
+      "violations": [],
+      "tallest_under_shadow": [
+        {
+          "ref": "TP10",
+          "x": 94.0,
+          "y": 34.5,
+          "height_above_pcb_mm": 0.0,
+          "bbox_mm": [
+            92.75,
+            33.25,
+            95.25,
+            35.75
+          ]
+        }
+      ],
+      "status": "PASS"
+    },
+    "RAK19713": {
+      "shadow_rect": [
+        4,
+        54.5,
+        55,
+        84.5
+      ],
+      "allowed_height_above_pcb_mm": 3.2,
+      "method": "actual footprint courtyard bounding-box overlap (not center-only); interface parts excluded",
+      "excluded_mounting_parts": [
+        "H3",
+        "H9",
+        "J9"
+      ],
+      "component_count_under_shadow": 59,
+      "max_component_height_above_pcb_mm": 2.8,
+      "violations": [],
+      "tallest_under_shadow": [
+        {
+          "ref": "C64",
+          "x": 28.0,
+          "y": 80.0,
+          "height_above_pcb_mm": 2.8,
+          "bbox_mm": [
+            26.4,
+            77.7,
+            29.6,
+            82.3
+          ]
+        },
+        {
+          "ref": "C71",
+          "x": 27.0,
+          "y": 75.0,
+          "height_above_pcb_mm": 2.8,
+          "bbox_mm": [
+            24.7,
+            73.4,
+            29.3,
+            76.6
+          ]
+        },
+        {
+          "ref": "C5",
+          "x": 31.0,
+          "y": 85.0,
+          "height_above_pcb_mm": 2.8,
+          "bbox_mm": [
+            29.4,
+            82.7,
+            32.6,
+            87.3
+          ]
+        },
+        {
+          "ref": "C124",
+          "x": 29.0,
+          "y": 66.5,
+          "height_above_pcb_mm": 2.8,
+          "bbox_mm": [
+            26.7,
+            64.9,
+            31.3,
+            68.1
+          ]
+        },
+        {
+          "ref": "C72",
+          "x": 41.0,
+          "y": 57.0,
+          "height_above_pcb_mm": 2.8,
+          "bbox_mm": [
+            38.7,
+            55.4,
+            43.3,
+            58.6
+          ]
+        },
+        {
+          "ref": "C6",
+          "x": 27.0,
+          "y": 85.0,
+          "height_above_pcb_mm": 2.8,
+          "bbox_mm": [
+            25.4,
+            82.7,
+            28.6,
+            87.3
+          ]
+        },
+        {
+          "ref": "Q2",
+          "x": 46.0,
+          "y": 74.0,
+          "height_above_pcb_mm": 1.75,
+          "bbox_mm": [
+            43.3,
+            70.3,
+            48.7,
+            77.7
+          ]
+        },
+        {
+          "ref": "Q3",
+          "x": 38.35,
+          "y": 72.7,
+          "height_above_pcb_mm": 1.75,
+          "bbox_mm": [
+            35.65,
+            69.0,
+            41.05,
+            76.4
+          ]
+        }
+      ],
+      "status": "PASS"
+    }
+  },
+  "test_points": [
+    {
+      "ref": "TP1",
+      "net": "BAT_PACK_P",
+      "x_mm": 39.5,
+      "y_mm": 63.5,
+      "pad_diameter_mm": 1.0,
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "category": "power/PD rail"
+    },
+    {
+      "ref": "TP2",
+      "net": "BAT_PACK_N",
+      "x_mm": 37.5,
+      "y_mm": 97.0,
+      "pad_diameter_mm": 1.0,
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "category": "power/PD rail"
+    },
+    {
+      "ref": "TP3",
+      "net": "VSYS",
+      "x_mm": 92.0,
+      "y_mm": 58.5,
+      "pad_diameter_mm": 1.5,
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "category": "power/PD rail"
+    },
+    {
+      "ref": "TP4",
+      "net": "USB_VBUS",
+      "x_mm": 3.0,
+      "y_mm": 167.5,
+      "pad_diameter_mm": 1.5,
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "category": "power/PD rail"
+    },
+    {
+      "ref": "TP5",
+      "net": "CHG_VBUS",
+      "x_mm": 15.0,
+      "y_mm": 84.5,
+      "pad_diameter_mm": 1.5,
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "category": "power/PD rail"
+    },
+    {
+      "ref": "TP6",
+      "net": "/POWER/CHG_PMID",
+      "x_mm": 88.0,
+      "y_mm": 56.5,
+      "pad_diameter_mm": 1.5,
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "category": "power/PD rail"
+    },
+    {
+      "ref": "TP7",
+      "net": "+5V_SYS",
+      "x_mm": 99.5,
+      "y_mm": 58.5,
+      "pad_diameter_mm": 1.5,
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "category": "power/PD rail"
+    },
+    {
+      "ref": "TP8",
+      "net": "+3V3",
+      "x_mm": 59.0,
+      "y_mm": 39.5,
+      "pad_diameter_mm": 1.5,
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "category": "power/PD rail"
+    },
+    {
+      "ref": "TP9",
+      "net": "CM5_3V3",
+      "x_mm": 62.0,
+      "y_mm": 29.0,
+      "pad_diameter_mm": 1.5,
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "category": "power/PD rail"
+    },
+    {
+      "ref": "TP10",
+      "net": "3V3_PERIPH",
+      "x_mm": 94.0,
+      "y_mm": 34.5,
+      "pad_diameter_mm": 1.5,
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "category": "power/PD rail"
+    },
+    {
+      "ref": "TP11",
+      "net": "3V3_CODEC",
+      "x_mm": 2.5,
+      "y_mm": 99.5,
+      "pad_diameter_mm": 1.5,
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "category": "power/PD rail"
+    },
+    {
+      "ref": "TP12",
+      "net": "+1V8",
+      "x_mm": 6.5,
+      "y_mm": 95.5,
+      "pad_diameter_mm": 1.5,
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "category": "power/PD rail"
+    },
+    {
+      "ref": "TP13",
+      "net": "VBAT_MODEM",
+      "x_mm": 100.5,
+      "y_mm": 61.5,
+      "pad_diameter_mm": 1.5,
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "category": "power/PD rail"
+    },
+    {
+      "ref": "TP14",
+      "net": "MODEM_VIN",
+      "x_mm": 55.5,
+      "y_mm": 50.0,
+      "pad_diameter_mm": 1.0,
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "category": "power/PD rail"
+    },
+    {
+      "ref": "TP15",
+      "net": "GND",
+      "x_mm": 2.5,
+      "y_mm": 172.5,
+      "pad_diameter_mm": 1.5,
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "category": "power/PD/status"
+    },
+    {
+      "ref": "TP16",
+      "net": "GND",
+      "x_mm": 103.5,
+      "y_mm": 60.5,
+      "pad_diameter_mm": 1.5,
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "category": "power/PD/status"
+    },
+    {
+      "ref": "TP17",
+      "net": "PWR_HOLD",
+      "x_mm": 32.5,
+      "y_mm": 16.5,
+      "pad_diameter_mm": 1.0,
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "category": "power/PD/status"
+    },
+    {
+      "ref": "TP18",
+      "net": "PWR_BUTTON_N",
+      "x_mm": 13.5,
+      "y_mm": 10.0,
+      "pad_diameter_mm": 1.5,
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "category": "power/PD/status"
+    },
+    {
+      "ref": "TP19",
+      "net": "PWR_EN",
+      "x_mm": 91.0,
+      "y_mm": 86.5,
+      "pad_diameter_mm": 1.0,
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "category": "power/PD/status"
+    },
+    {
+      "ref": "TP20",
+      "net": "/POWER/LATCH_G",
+      "x_mm": 95.5,
+      "y_mm": 91.5,
+      "pad_diameter_mm": 1.0,
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "category": "power/PD/status"
+    },
+    {
+      "ref": "TP21",
+      "net": "/POWER/HOLD_B",
+      "x_mm": 41.5,
+      "y_mm": 46.5,
+      "pad_diameter_mm": 1.0,
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "category": "power/PD/status"
+    },
+    {
+      "ref": "TP22",
+      "net": "PD_ATTACH_N",
+      "x_mm": 53.0,
+      "y_mm": 41.0,
+      "pad_diameter_mm": 1.5,
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "category": "power/PD/status"
+    },
+    {
+      "ref": "TP23",
+      "net": "PD_ALERT_N",
+      "x_mm": 17.5,
+      "y_mm": 61.0,
+      "pad_diameter_mm": 1.5,
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "category": "power/PD/status"
+    },
+    {
+      "ref": "TP24",
+      "net": "PD_POWER_OK2_N",
+      "x_mm": 47.5,
+      "y_mm": 38.0,
+      "pad_diameter_mm": 1.5,
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "category": "power/PD/status"
+    },
+    {
+      "ref": "TP25",
+      "net": "PD_POWER_OK3_N",
+      "x_mm": 20.5,
+      "y_mm": 60.0,
+      "pad_diameter_mm": 1.5,
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "category": "power/PD/status"
+    },
+    {
+      "ref": "TP26",
+      "net": "CHG_STAT_N",
+      "x_mm": 47.0,
+      "y_mm": 41.5,
+      "pad_diameter_mm": 1.0,
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "category": "power/PD/status"
+    },
+    {
+      "ref": "TP27",
+      "net": "FUEL_ALRT_N",
+      "x_mm": 55.5,
+      "y_mm": 45.5,
+      "pad_diameter_mm": 1.0,
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "category": "power/PD/status"
+    },
+    {
+      "ref": "TP28",
+      "net": "TEMP_ALRT_N",
+      "x_mm": 33.5,
+      "y_mm": 62.5,
+      "pad_diameter_mm": 1.0,
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "category": "power/PD/status"
+    },
+    {
+      "ref": "TP29",
+      "net": "USB_HOST_FAULT_N",
+      "x_mm": 51.5,
+      "y_mm": 35.0,
+      "pad_diameter_mm": 1.5,
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "category": "power/PD/status"
+    },
+    {
+      "ref": "TP30",
+      "net": "USB_HOST_EN",
+      "x_mm": 37.0,
+      "y_mm": 36.0,
+      "pad_diameter_mm": 1.5,
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "category": "power/PD/status"
+    },
+    {
+      "ref": "TP31",
+      "net": "/CM5/BOOT_N",
+      "x_mm": 115.5,
+      "y_mm": 99.5,
+      "pad_diameter_mm": 1.5,
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "category": "CM5/display/audio/USB control"
+    },
+    {
+      "ref": "TP32",
+      "net": "/CM5/USB_OTG_ID",
+      "x_mm": 36.0,
+      "y_mm": 33.0,
+      "pad_diameter_mm": 1.5,
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "category": "CM5/display/audio/USB control"
+    },
+    {
+      "ref": "TP33",
+      "net": "/CM5/VOL_UP_N",
+      "x_mm": 106.5,
+      "y_mm": 61.0,
+      "pad_diameter_mm": 1.5,
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "category": "CM5/display/audio/USB control"
+    },
+    {
+      "ref": "TP34",
+      "net": "/CM5/VOL_DOWN_N",
+      "x_mm": 109.0,
+      "y_mm": 65.5,
+      "pad_diameter_mm": 1.5,
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "category": "CM5/display/audio/USB control"
+    },
+    {
+      "ref": "TP35",
+      "net": "/CM5/MCP_INT",
+      "x_mm": 36.0,
+      "y_mm": 22.5,
+      "pad_diameter_mm": 1.5,
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "category": "CM5/display/audio/USB control"
+    },
+    {
+      "ref": "TP36",
+      "net": "/CM5/BNO_INT",
+      "x_mm": 45.0,
+      "y_mm": 20.5,
+      "pad_diameter_mm": 1.5,
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "category": "CM5/display/audio/USB control"
+    },
+    {
+      "ref": "TP37",
+      "net": "/CM5/BMP_INT",
+      "x_mm": 48.0,
+      "y_mm": 21.5,
+      "pad_diameter_mm": 1.5,
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "category": "CM5/display/audio/USB control"
+    },
+    {
+      "ref": "TP38",
+      "net": "/CM5/VCNL_INT",
+      "x_mm": 48.0,
+      "y_mm": 12.5,
+      "pad_diameter_mm": 1.5,
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "category": "CM5/display/audio/USB control"
+    },
+    {
+      "ref": "TP39",
+      "net": "/CM5/HAPTIC_EN",
+      "x_mm": 37.5,
+      "y_mm": 57.5,
+      "pad_diameter_mm": 1.0,
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "category": "CM5/display/audio/USB control"
+    },
+    {
+      "ref": "TP40",
+      "net": "CM5_UART4_TX",
+      "x_mm": 59.5,
+      "y_mm": 20.0,
+      "pad_diameter_mm": 1.5,
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "category": "CM5/display/audio/USB control"
+    },
+    {
+      "ref": "TP41",
+      "net": "CM5_UART4_RX",
+      "x_mm": 60.0,
+      "y_mm": 26.5,
+      "pad_diameter_mm": 1.5,
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "category": "CM5/display/audio/USB control"
+    },
+    {
+      "ref": "TP42",
+      "net": "CODEC_RESET_N",
+      "x_mm": 13.0,
+      "y_mm": 7.0,
+      "pad_diameter_mm": 1.5,
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "category": "CM5/display/audio/USB control"
+    },
+    {
+      "ref": "TP43",
+      "net": "SPK_EN",
+      "x_mm": 10.5,
+      "y_mm": 10.0,
+      "pad_diameter_mm": 1.5,
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "category": "CM5/display/audio/USB control"
+    },
+    {
+      "ref": "TP44",
+      "net": "JACK_DETECT",
+      "x_mm": 19.0,
+      "y_mm": 22.5,
+      "pad_diameter_mm": 1.5,
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "category": "CM5/display/audio/USB control"
+    },
+    {
+      "ref": "TP45",
+      "net": "USB_MUX_SEL",
+      "x_mm": 24.5,
+      "y_mm": 40.5,
+      "pad_diameter_mm": 1.5,
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "category": "CM5/display/audio/USB control"
+    },
+    {
+      "ref": "TP46",
+      "net": "/MODEM_5G/MODEM_1V8",
+      "x_mm": 80.5,
+      "y_mm": 55.0,
+      "pad_diameter_mm": 1.5,
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "category": "modem control/status"
+    },
+    {
+      "ref": "TP47",
+      "net": "MODEM_PWR_EN",
+      "x_mm": 60.5,
+      "y_mm": 48.0,
+      "pad_diameter_mm": 1.5,
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "category": "modem control/status"
+    },
+    {
+      "ref": "TP48",
+      "net": "MODEM_RESET_CTRL",
+      "x_mm": 60.0,
+      "y_mm": 36.5,
+      "pad_diameter_mm": 1.5,
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "category": "modem control/status"
+    },
+    {
+      "ref": "TP49",
+      "net": "MODEM_WOWWAN_N",
+      "x_mm": 59.0,
+      "y_mm": 29.5,
+      "pad_diameter_mm": 1.5,
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "category": "modem control/status"
+    },
+    {
+      "ref": "TP50",
+      "net": "MODEM_FULL_CARD_POWER_OFF",
+      "x_mm": 48.5,
+      "y_mm": 53.5,
+      "pad_diameter_mm": 1.0,
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "category": "modem control/status"
+    },
+    {
+      "ref": "TP51",
+      "net": "RAK_RESET_N",
+      "x_mm": 48.5,
+      "y_mm": 57.0,
+      "pad_diameter_mm": 1.0,
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "category": "Meshtastic/LoRa"
+    },
+    {
+      "ref": "TP52",
+      "net": "RAK_UART_RX",
+      "x_mm": 61.0,
+      "y_mm": 15.5,
+      "pad_diameter_mm": 1.5,
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "category": "Meshtastic/LoRa"
+    },
+    {
+      "ref": "TP53",
+      "net": "RAK_UART_TX",
+      "x_mm": 59.5,
+      "y_mm": 23.5,
+      "pad_diameter_mm": 1.5,
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "category": "Meshtastic/LoRa"
+    },
+    {
+      "ref": "TP54",
+      "net": "/STORAGE/SD_CD_N",
+      "x_mm": 15.5,
+      "y_mm": 138.5,
+      "pad_diameter_mm": 1.5,
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "category": "storage/card detect"
+    },
+    {
+      "ref": "TP55",
+      "net": "/CM5/{slash}CM5{slash}CC1",
+      "x_mm": 17.0,
+      "y_mm": 16.2,
+      "pad_diameter_mm": 1.0,
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "category": "CM5 USB-C CC1 diagnostic (isolated)"
+    },
+    {
+      "ref": "TP56",
+      "net": "/CM5/{slash}CM5{slash}CC2",
+      "x_mm": 17.0,
+      "y_mm": 18.6,
+      "pad_diameter_mm": 1.0,
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "category": "CM5 USB-C CC2 diagnostic (isolated)"
+    }
+  ],
+  "notch_keepout_checks": {
+    "MODEM_ANT_CABLE_EXIT": {
+      "rect": [
+        62,
+        0,
+        92,
+        14.5
+      ],
+      "track_count": 0,
+      "via_count": 0,
+      "pad_count": 0,
+      "pad_examples": [],
+      "status": "PASS"
+    },
+    "RAK_ANT_CABLE_EXIT": {
+      "rect": [
+        0,
+        62,
+        8,
+        77
+      ],
+      "track_count": 0,
+      "via_count": 0,
+      "pad_count": 0,
+      "pad_examples": [],
+      "status": "PASS"
+    },
+    "CM5_ANTENNA_CUTOUT": {
+      "rect": [
+        4,
+        18.5,
+        12,
+        33.5
+      ],
+      "track_count": 0,
+      "via_count": 0,
+      "pad_count": 0,
+      "pad_examples": [],
+      "status": "PASS"
+    },
+    "top_modem_notch_bbox": {
+      "rect": [
+        74,
+        0,
+        80,
+        3
+      ],
+      "track_count": 0,
+      "via_count": 0,
+      "pad_count": 0,
+      "status": "PASS"
+    },
+    "left_raklora_notch_bbox": {
+      "rect": [
+        0,
+        66.5,
+        3,
+        72.5
+      ],
+      "track_count": 0,
+      "via_count": 0,
+      "pad_count": 0,
+      "status": "PASS"
+    }
+  },
+  "height_summary": {
+    "carrier_pcb_mm": 1.6,
+    "governing_installed_stack_mm": 9.8,
+    "governing_item": "RAK19713 in mini-PCIe socket incl. low-profile 2.0 mm U.FL plug (1.6 + 4.0 + 4.2)",
+    "other_high_stacks_mm": {
+      "XT30_J2": 9.75,
+      "CM5": 9.04,
+      "modem_plus_MHF4L": 8.6,
+      "miniPCIe_latches_H3_H9": 8.6,
+      "M2_latches_H1_H2": 7.3,
+      "display_FFC_J10": 3.6,
+      "display_power_J11": 4.1,
+      "M1_nominal_installed": 4.5,
+      "M1_worst_case": 5.3,
+      "test_points_pcb_only": 1.6
+    },
+    "xt30_mating_plug": "AMASS XT30U-F factory plug envelope 12.4 x 10.2 x 5.6 mm high; mated pair length 20.1 +/-0.5 mm; within J2 8.15 mm vertical envelope and left cutout corridor; physical fit Phase 7 unavailable",
+    "battery_body_mm": 9.5,
+    "display_case_body_depth_mm": 14.92,
+    "hard_limit_mm": 10.0
+  },
+  "envelope_overlap_pairs": [],
+  "envelope_gaps_mm": {
+    "CM5_to_modem_x": 3,
+    "CM5_to_RAK_y": 4.5,
+    "modem_to_SSD_x": 2,
+    "RAK_to_battery_y": 19.5,
+    "modem_to_battery_y": 34,
+    "SSD_to_battery_y": 56,
+    "XT30_to_battery_left_corridor_x_overlap": false
+  },
+  "component_centers_outside_board": [],
+  "component_centers_inside_battery_cutout": [],
+  "antennas": {
+    "revision": "Rev 0.20 2026-12-24 user correction: antennas may lie over battery cutout region; all five MNT-1 screw holes must be avoided; vertical columns chosen for cellular",
+    "cellular": {
+      "qty": 3,
+      "mpn": "TE L000848-09",
+      "body_mm": [
+        90.0,
+        20.0,
+        0.15
+      ],
+      "connector": "MHF4L",
+      "cable_mm": 150.0,
+      "cable_od_mm": 1.13,
+      "frequency_mhz": [
+        617,
+        5000
+      ],
+      "efficiency_pct_bands": [
+        50.0,
+        51.5,
+        49.0,
+        58.5,
+        63.6,
+        74.1,
+        59.3
+      ],
+      "avg_gain_dbi_bands": [
+        -3.0,
+        -2.92,
+        -3.1,
+        -2.33,
+        -2.0,
+        -1.31,
+        -2.31
+      ],
+      "vswr_max_bands": [
+        2.9,
+        2.8,
+        2.8,
+        1.9,
+        1.9,
+        2.3,
+        2.0
+      ]
+    },
+    "cellular_gnss_combo": {
+      "qty": 1,
+      "mpn": "Abracon AANI-FB-0179-4",
+      "body_mm": [
+        119.0,
+        19.0,
+        0.2
+      ],
+      "connector": "MHF4/IPEX-4",
+      "cable_mm": 150.0,
+      "cable_od_mm": 1.13,
+      "cellular_frequency_mhz": [
+        [
+          698,
+          960
+        ],
+        [
+          1710,
+          2690
+        ],
+        [
+          3300,
+          5925
+        ]
+      ],
+      "gnss_frequency_mhz": [
+        1565,
+        1612
+      ],
+      "vswr_max": [
+        3.2,
+        1.5,
+        2.5,
+        2.5,
+        3.3
+      ],
+      "peak_gain_dbi": [
+        2.6,
+        0.9,
+        4.6,
+        5.7,
+        3.7
+      ],
+      "max_efficiency_pct": [
+        73,
+        30,
+        70,
+        71,
+        56
+      ],
+      "avg_efficiency_pct": [
+        56,
+        28.5,
+        60,
+        56,
+        41
+      ],
+      "stock_note": "Abracon lineup in-stock-soon; public distributor stock unavailable/order-time check under EXC-11; feed-exit/plug-height confirm at receipt"
+    },
+    "lora": {
+      "qty": 1,
+      "mpn": "Siretta ECHO36B/0.25M/IPEX/S/S/26",
+      "body_mm": [
+        110.0,
+        21.0,
+        0.2
+      ],
+      "connector": "U.FL/MHF1 low-profile 2.0 mm max (U.FL-LP(V)-040HF class); incoming verify",
+      "cable_mm": 250.0,
+      "cable_od_mm": 0.81,
+      "frequency_mhz": [
+        [
+          863,
+          870
+        ],
+        [
+          902,
+          928
+        ]
+      ],
+      "efficiency_pct": [
+        75.51,
+        68.45
+      ],
+      "vswr_max": [
+        1.72,
+        2.12
+      ]
+    },
+    "layout_rects_mm": [
+      {
+        "name": "ANT0",
+        "rect": [
+          38,
+          87,
+          58,
+          177
+        ],
+        "feed": [
+          48,
+          87
+        ],
+        "orientation": "vertical; top-end feed"
+      },
+      {
+        "name": "ANT1",
+        "rect": [
+          60,
+          87,
+          80,
+          177
+        ],
+        "feed": [
+          70,
+          87
+        ],
+        "orientation": "vertical; top-end feed"
+      },
+      {
+        "name": "ANT2",
+        "rect": [
+          82,
+          87,
+          102,
+          177
+        ],
+        "feed": [
+          92,
+          87
+        ],
+        "orientation": "vertical; top-end feed"
+      },
+      {
+        "name": "ANT3",
+        "rect": [
+          0,
+          21,
+          119,
+          40
+        ],
+        "feed": [
+          118.5,
+          30.5
+        ],
+        "orientation": "horizontal top row; right-end feed assumed (confirm drawing at receipt)"
+      },
+      {
+        "name": "LoRa",
+        "rect": [
+          0,
+          59.9,
+          110,
+          80.9
+        ],
+        "feed": [
+          0,
+          70.4
+        ],
+        "orientation": "horizontal mid band; left-end feed at left R3 notch"
+      }
+    ],
+    "display_footprint_mm": [
+      120,
+      189.5
+    ],
+    "mounting": "non-conductive case recess beneath PCB (negative Z datum); >=0.1 mm insulating film or air gap to PCB back; case recess depth >=1.2 mm over trimmed through-hole leads/screws; PCB not altered for antenna thickness; antennas may lie over battery cutout region per user direction 2026-12-24; case design/fabrication is a separate project",
+    "height_note": "antenna thickness below PCB bottom datum does not impact DIM-2 top-side 10.00 mm carrier stack (user direction 2026-12-23)",
+    "gnss": {
+      "mapping": "SIMCom V1.11 Table 55/56 maps SIM8260G-M2 V1.03/V2.01 GNSS L1 (1565-1610 MHz) onto shared modem ANT3; no separate GNSS connector",
+      "carrier_route": "modem ANT3 to Abracon AANI-FB-0179-4 5G/4G+GNSS combo covering GNSS L1/G1 1565-1612 MHz",
+      "limitation": "L1-capable antenna selected; installed GNSS/RF performance and AANI stock/plug-height/feed-exit confirmation remain unavailable/Phase 7"
+    },
+    "cable_reach": {
+      "cellular_route_estimate_mm": {
+        "ANT0": {
+          "connector": [
+            66.5,
+            20.5
+          ],
+          "feed": [
+            48,
+            87
+          ],
+          "front_to_notch_mm": 21.27,
+          "wrap_allowance_mm": 4.0,
+          "backside_mm": 89.81,
+          "total_mm": 115.08,
+          "margin_vs_150_mm": 34.92
+        },
+        "ANT1": {
+          "connector": [
+            72.3,
+            20.5
+          ],
+          "feed": [
+            70,
+            87
+          ],
+          "front_to_notch_mm": 19.09,
+          "wrap_allowance_mm": 4.0,
+          "backside_mm": 85.29,
+          "total_mm": 108.38,
+          "margin_vs_150_mm": 41.62
+        },
+        "ANT2": {
+          "connector": [
+            81.7,
+            20.5
+          ],
+          "feed": [
+            92,
+            87
+          ],
+          "front_to_notch_mm": 19.09,
+          "wrap_allowance_mm": 4.0,
+          "backside_mm": 86.31,
+          "total_mm": 109.4,
+          "margin_vs_150_mm": 40.6
+        },
+        "ANT3": {
+          "connector": [
+            87.5,
+            20.5
+          ],
+          "feed": [
+            118.5,
+            30.5
+          ],
+          "front_to_notch_mm": 21.27,
+          "wrap_allowance_mm": 4.0,
+          "backside_mm": 50.34,
+          "total_mm": 75.61,
+          "margin_vs_150_mm": 74.39
+        },
+        "note": "Conservative estimate using straight connector-to-top-notch(77,2) plus 4 mm edge-wrap allowance plus straight notch-to-feed; all antenna bodies/feeds chosen for large cable margin; actual cable dressing/bundle clearance remains Phase 7 physical check"
+      },
+      "lora": {
+        "connector": [
+          6.2,
+          69.5
+        ],
+        "feed": [
+          0,
+          70.4
+        ],
+        "route_estimate_mm": 11.0,
+        "cable_mm": 250.0,
+        "margin_mm": 239.0,
+        "note": "directly aligned with left R3 notch; excess coiled with >=9 mm bend radius in case recess"
+      },
+      "feed_assumption": "AANI ANT3 right-end feed (118.5,30.5) assumed; confirm drawing at receipt",
+      "lora_feed": [
+        0,
+        70.4
+      ],
+      "bundle_notch_check": "Phase 7 physical check unavailable"
+    },
+    "status": "layout/mechanical provision PASS: all five MNT-1 screw holes clear (>=5 mm centre-to-body required; min 6.0 mm at H8/ANT2), no antenna-antenna or antenna-battery-cutout restriction per user direction, all J1/J2/J12 through-hole connector bodies clear; residual LoRa body overlaps two J7 NPTH socket locating-peg holes (x67,87 y68.5) documented for case-recess clearing; RF bench/VSWR/efficiency, installed GNSS L1 performance, AANI feed/plug confirmation and Siretta low-profile plug-height confirmation unavailable",
+    "layout_checks": [
+      {
+        "name": "ANT0",
+        "inside_display_footprint": true,
+        "mounting_hole_center_distances_mm": {
+          "H4": 88.39,
+          "H5": 98.74,
+          "H6": 33.73,
+          "H7": 55.44,
+          "H8": 50.0
+        },
+        "all_five_mounting_holes_clear_5mm": true,
+        "overlaps_battery_body_region_permitted": true,
+        "overlaps_antennas": [],
+        "connector_body_overlaps": [],
+        "other_drilled_hole_overlaps": [],
+        "near_drilled_holes_under_0p5mm": [],
+        "status": "PASS",
+        "residual_note": null
+      },
+      {
+        "name": "ANT1",
+        "inside_display_footprint": true,
+        "mounting_hole_center_distances_mm": {
+          "H4": 98.74,
+          "H5": 88.39,
+          "H6": 55.44,
+          "H7": 33.73,
+          "H8": 28.0
+        },
+        "all_five_mounting_holes_clear_5mm": true,
+        "overlaps_battery_body_region_permitted": true,
+        "overlaps_antennas": [],
+        "connector_body_overlaps": [],
+        "other_drilled_hole_overlaps": [],
+        "near_drilled_holes_under_0p5mm": [],
+        "status": "PASS",
+        "residual_note": null
+      },
+      {
+        "name": "ANT2",
+        "inside_display_footprint": true,
+        "mounting_hole_center_distances_mm": {
+          "H4": 112.49,
+          "H5": 82.73,
+          "H6": 77.32,
+          "H7": 13.04,
+          "H8": 6.0
+        },
+        "all_five_mounting_holes_clear_5mm": true,
+        "overlaps_battery_body_region_permitted": true,
+        "overlaps_antennas": [],
+        "connector_body_overlaps": [],
+        "other_drilled_hole_overlaps": [],
+        "near_drilled_holes_under_0p5mm": [],
+        "status": "PASS",
+        "residual_note": null
+      },
+      {
+        "name": "ANT3",
+        "inside_display_footprint": true,
+        "mounting_hole_center_distances_mm": {
+          "H4": 16.0,
+          "H5": 16.0,
+          "H6": 144.0,
+          "H7": 144.0,
+          "H8": 54.0
+        },
+        "all_five_mounting_holes_clear_5mm": true,
+        "overlaps_battery_body_region_permitted": false,
+        "overlaps_antennas": [],
+        "connector_body_overlaps": [],
+        "other_drilled_hole_overlaps": [],
+        "near_drilled_holes_under_0p5mm": [],
+        "status": "PASS",
+        "residual_note": null
+      },
+      {
+        "name": "LoRa",
+        "inside_display_footprint": true,
+        "mounting_hole_center_distances_mm": {
+          "H4": 54.9,
+          "H5": 54.98,
+          "H6": 103.1,
+          "H7": 103.14,
+          "H8": 13.1
+        },
+        "all_five_mounting_holes_clear_5mm": true,
+        "overlaps_battery_body_region_permitted": false,
+        "overlaps_antennas": [],
+        "connector_body_overlaps": [],
+        "other_drilled_hole_overlaps": [
+          {
+            "ref": "J7",
+            "pad": "",
+            "x": 87.0,
+            "y": 68.5,
+            "drill_mm": 1.1
+          },
+          {
+            "ref": "J7",
+            "pad": "",
+            "x": 67.0,
+            "y": 68.5,
+            "drill_mm": 1.6
+          }
+        ],
+        "near_drilled_holes_under_0p5mm": [
+          {
+            "ref": "H3",
+            "pad": "",
+            "x": 8.9,
+            "y": 59.45,
+            "drill_mm": 0.7,
+            "edge_gap_mm": 0.1
+          },
+          {
+            "ref": "H9",
+            "pad": "",
+            "x": 5.9,
+            "y": 81.60000000000001,
+            "drill_mm": 1.35,
+            "edge_gap_mm": 0.03
+          }
+        ],
+        "status": "PASS_WITH_DOCUMENTED_RESIDUAL",
+        "residual_note": "Body overlaps non-MNT NPTH J7 socket locating-peg holes and/or passes near H3/H9 latch holes without overlapping; documented residual for case recess >=1.2 mm/insulation and Phase 7 physical fit; NOT one of the five mandatory MNT-1 screw holes"
+      }
+    ],
+    "layout_status": "PASS_WITH_DOCUMENTED_RESIDUAL",
+    "mounting_hole_check_method": "body rectangle to hole centre distance >= 5.0 mm for all H4-H8 (covers MNT-1 3.2 mm hole edge + M3 screw-head/courtyard clearance); antennas may overlap battery cutout/battery body per user direction 2026-12-24"
+  },
+  "revision_metadata": {
+    "board_title": "PiPhone carrier PCB",
+    "revision": "0.20",
+    "date": "2026-12-23",
+    "applied_to": "verified: board title block, all 9 schematic files (hierarchy), all 11 Gerber X2 ProjectId, Gerber job Revision 0.20, IPC-2581 BomHeader revision 0.20"
+  },
+  "test_point_shadow_counts": {
+    "inclusive_count": 34,
+    "strict_interior_count": 25,
+    "inclusive_refs": [
+      "TP1",
+      "TP3",
+      "TP5",
+      "TP6",
+      "TP8",
+      "TP9",
+      "TP10",
+      "TP14",
+      "TP17",
+      "TP18",
+      "TP21",
+      "TP22",
+      "TP23",
+      "TP24",
+      "TP25",
+      "TP26",
+      "TP27",
+      "TP28",
+      "TP29",
+      "TP30",
+      "TP32",
+      "TP35",
+      "TP36",
+      "TP37",
+      "TP38",
+      "TP39",
+      "TP43",
+      "TP44",
+      "TP45",
+      "TP46",
+      "TP49",
+      "TP51",
+      "TP55",
+      "TP56"
+    ],
+    "strict_interior_refs": [
+      "TP1",
+      "TP6",
+      "TP17",
+      "TP21",
+      "TP22",
+      "TP23",
+      "TP24",
+      "TP25",
+      "TP26",
+      "TP27",
+      "TP28",
+      "TP29",
+      "TP30",
+      "TP32",
+      "TP35",
+      "TP36",
+      "TP37",
+      "TP38",
+      "TP39",
+      "TP44",
+      "TP45",
+      "TP46",
+      "TP51",
+      "TP55",
+      "TP56"
+    ],
+    "convention": "inclusive uses x1<=x<=x2, y1<=y<=y2; strict uses x1<x<x2, y1<y<y2"
+  },
+  "final_drc": {
+    "violations_total": 413,
+    "errors": 0,
+    "warnings": 413,
+    "unconnected_items": 0,
+    "schematic_parity_extra_footprints": 5,
+    "note": "board-only H4-H8 extra-footprint parity warnings; 413 board warnings + 5 parity warnings = 418",
+    "by_rule": {
+      "silk_overlap": 199,
+      "silk_over_copper": 199,
+      "silk_edge_clearance": 15
+    }
+  },
+  "final_erc": {
+    "errors": 0,
+    "warnings": 9,
+    "by_type": {
+      "multiple_net_names": 9
+    },
+    "note": "all 9 warnings benign multiple_net_names rail aliases"
+  }
+}

@@ -4,6 +4,13 @@
 	(generator_version "10.0")
 	(uuid 32da647a-f6ed-4e38-a0a8-7831ce802102)
 	(paper "A4")
+	(title_block
+		(title "PiPhone carrier PCB")
+		(date "2026-12-23")
+		(rev "0.20")
+		(company "PiPhone open hardware")
+		(comment 1 "Requirements Rev 1.5")
+	)
 	(lib_symbols)
 	(sheet
     (at 30 30)

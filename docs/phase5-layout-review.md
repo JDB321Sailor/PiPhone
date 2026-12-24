@@ -60,15 +60,16 @@ microstrip calculation (Hammerstad-Jensen single-line Z0 with coupled-line facto
 impedance verification/order stackup calculation remains fabricator/Phase 6 manufacturing-release
 item). Routes use the project netclasses on all layers with GND reference pours on F.Cu/In1/In2/
 B.Cu. USB_DP In1 was locally rerouted under U19 to clear a new GND stitching via while preserving
-0.20 mm width and layer. Length matching and a fabricator field-solver confirmation are tracked as
-Phase 6 release checks (not claimed as verified measurements here). USB-C is USB 2.0 only per
+0.20 mm width and layer. Length matching and a fabricator field-solver confirmation were tracked as
+Phase 6 release checks; **Phase 6 Rev 0.20 records them as still open/unavailable** (measured
+saved-board skews and no field-solver confirmation in `docs/phase6-manufacturing-review.md` §7), not verified measurements. USB-C is USB 2.0 only per
 USB-2/EXC-8; direct SDIO is not used.
 
 ## 3. Keep-outs and mechanical cross-check
 
 - Rule areas implemented on the live board: `MODEM_ANT_CABLE_EXIT` (x 62..92, y 0..14.5),
   `RAK_ANT_CABLE_EXIT` (x 0..8, y 62..77), `BMP581_UNDER_SENSOR_CORE` (x 52.35..53.25,
-  y 2.45..3.55) and `BMP581_UNDER_SENSOR_POUR` (x 51.9..53.7, y 2.1..3.9) all-copper-layer
+  y 2.45..3.55) and `BMP581_UNDER_SENSOR_POUR` (Phase 6 final x 51.78..53.82, y 1.98..4.02; Phase 5 record 51.9..53.7/2.1..3.9) all-copper-layer
   rule areas, `MICROSD_KEEPOUT_1..5` F.Cu rule areas (transformed J6 standard-footprint keepouts),
   and `CM5_ANTENNA_CUTOUT` at x 4..12, y 18.5..33.5 (8 × 15 mm all-copper-layer keepout beneath
   the CM5 left-end PCB antenna, exceeding the CM5 datasheet 6.5 × 11 mm minimum).
@@ -237,7 +238,7 @@ release cleanup item.
 | EXC-6/DIM-2/DIM-3 ≤10 mm installed stack; battery ≤10 mm separate; display separate | PASS governing 9.80 mm RAK19713, 9.75 mm XT30, 9.04 mm CM5; battery body 9.50 mm separate; display 14.92 mm excluded case check | `phase5-mechanical-audit.md` §4, `rough-layout.md` §4/§7.3 |
 | MNT-1 four corner + one above cutout holes | PASS H4 (5,5), H5 (113,5), H6 (5,184), H7 (113,184), H8 (108,94), φ3.2 NPTH | `evidence/phase5/phase5-placement-audit.json`, `phase5-mechanical-audit.md` §1 |
 | PLT-3/PLT-4 top-side connections; THT leads only permitted | PASS all 338 schematic footprints on F.Cu; THT J2/USB-C shield slots/latches only, cutout-edge exception | placement audit all `F.Cu`, `phase5-mechanical-audit.md` §1/§3 |
-| Zoning and side access (USB-C/audio bottom, SD/SIM left, buttons right, cards above battery, power upward) | PASS final placement table; cutout clear; button actuators face right edge; card envelopes above cutout | `phase5-mechanical-audit.md` §3, `rough-layout.md` §7.1 |
+| Zoning and side access (USB-C/audio bottom, SD/SIM left, buttons right, cards above battery, power upward) | PASS final placement table; cutout clear; card envelopes above cutout. **Phase 6 correction (2026-12-24):** Phase 5 rot90 switches had side actuators pointing inward/left; rotated to -90° (270°) in Copperpour so right-angle side actuators face right edge; renders updated. | `phase5-mechanical-audit.md` §3, `phase6-mechanical-fit-audit.md`, `rough-layout.md` §7.1 |
 | MOD-5/MSH-1 antenna cable routing to PCB edge, keep-outs, no carrier RF connector | PASS expected onboard card RF connectors; copper/component-free `MODEM_ANT_CABLE_EXIT` and `RAK_ANT_CABLE_EXIT` rule areas to board edges; CM5 antenna cutout; BMP581 keepouts | §3, `phase5-mechanical-audit.md` §5, zone readback |
 | CM5-8 no carrier LEDs; status/sensor routed to CM5 | PASS no LED loaded; all status/sensor nets from frozen schematic routed/ERC-verified; board status via CM5 | BOM/netlist, schematic freeze, `phase5-mechanical-audit.md` §5 |
 | PWR-1/6/7/9/11 high-current paths and rails | PASS as designed: 5 A battery return/PROT_MID 2.7 mm parallel copper; battery positive 1.2 mm + 0.5 mm parallel routes + corridors; USB-C 1.0–1.5 mm parallel routes + 1.2 mm network; +5V_SYS 1.2+2.0 mm; modem rails 1.0 mm; CHG_PMID 91.5 mm² pours; calculations §5.3; residual fine-pitch/thermal measurements tracked Phase 7 | §5, net statistics, Copperpour readback |

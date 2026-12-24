@@ -9,33 +9,84 @@ pocket-sized phone platform.
 
 The design is guided by hard requirements in [`requirements.md`](requirements.md), including a
 **≤10.00 mm installed height limit**, a single right-open battery cutout, top-side connection
-points, and full carrier-side battery protection. The original build specification has been
+points, and full carrier-side battery protection. **Scope boundary:** this repository is the
+**carrier PCB project**; PiPhone **case design and fabrication are a separate function and
+separate project**, with only antenna/cable/button interface coordinates and keepouts handed off
+from this package. The original build specification has been
 verified line-by-line and consolidated into the project documentation; see
 [`docs/build-specifications-traceability.md`](docs/build-specifications-traceability.md).
 
-![PiPhone carrier PCB — 3D top view](images/piphone-3d-top.png)
+![PiPhone carrier PCB — production front render](images/piphone-production-front.png)
 
-![PiPhone carrier PCB — 3D bottom view](images/piphone-3d-bottom.png)
+![PiPhone carrier PCB — installed-device front render](images/piphone-installed-front.png)
+
+![PiPhone carrier PCB — production back render](images/piphone-production-back.png)
+
+![PiPhone carrier PCB — installed-device back render with flat antennas](images/piphone-installed-back.png)
+
+![Selected flat antennas laid out beside the assembled carrier PCB](images/piphone-antennas-flat-beside-board.png)
 
 ## Current status at a glance
 
 - **Phase 5 complete — G5 satisfied 2026-12-22 at design record Rev 0.18; repository cleanup and
-  documentation at Rev 0.19 (2026-12-23)** (Phase 6 independent audit not yet started; no parts
-  ordered and no fabrication performed).
-- **Board:** 118 × 189 mm, 1.6 mm, four copper layers (F.Cu/In1.Cu/In2.Cu/B.Cu), 343 footprints
-  (338 schematic components + 5 MNT-1 mounting holes), 462 nets, 5,696 track segments, 930 vias,
-  21 zones, one continuous 100 × 69 mm battery cutout.
-- **Verification:** final DRC **0 errors / 0 unconnected**; final ERC **0 errors / 9 reviewed
-  benign rail-alias warnings**; governing installed stack **9.80 mm** (RAK19713) and XT30
-  **9.75 mm**; battery body 9.50 mm separate.
+  documentation at Rev 0.19; Phase 6 manufacturing hardening and package prepared at design record
+  Rev 0.20 (2026-12-23; 2026-12-24 user antenna/switch/render/scope correction)** with
+  `requirements.md` Rev 1.5. The fresh independent read-only audit of the 2026-12-24 corrected
+  snapshot returned ACCEPTED for design/package readiness (no Critical/Major findings; minor
+  doc/evidence clarifications applied); G6 still requires explicit user release approval and
+  Phase 7 remains unavailable. Audit status and G6 disposition are recorded in
+  [`docs/phase6-manufacturing-review.md`](docs/phase6-manufacturing-review.md) §9–§10; no parts
+  ordered and no fabrication performed.
+- **Board:** 118 × 189 mm, 1.6 mm, four copper layers (F.Cu/In1.Cu/In2.Cu/B.Cu), ENIG finish,
+  impedance-controlled stackup; **403 footprints** (338 original schematic components including
+  mechanical latch H9 + 4 new USB-C CC role-switch parts U35/R99/R100/C160 + **56** Phase 6
+  bring-up test points + 5 MNT-1 mounting holes), **470 nets**, **5,840 track segments**, **942
+  vias**, 21 zones, title-block revision 0.20, one continuous 100 × 69 mm battery cutout, plus **two approved R3 antenna
+  cable-relief edge notches** (top at x=77 mm for modem cables, left at y=69.5 mm for LoRa cable;
+  DIM-4 exception approved in `requirements.md` Rev 1.5). Final saved board SHA-256
+  `69378b487b6cfe0deeeb993fa6f1f8f5ca701cc3e6a2d552f02dc944c04a29de`.
+- **Verification:** final project-rule DRC **0 errors / 0 unconnected** (418 warning-only items:
+  413 board silkscreen warnings + 5 board-only mounting-hole parity warnings, dispositioned in
+  `docs/phase6-manufacturing-review.md`); final ERC **0 errors / 9 reviewed benign rail-alias
+  warnings**; governing top-side installed stack **9.80 mm** (RAK19713 with low-profile 2.0 mm U.FL
+  plug) and XT30 **9.75 mm**; battery body 9.50 mm separate; installed-device and under-device fit
+  checks pass at design level; all five MNT-1 mounting screw holes are clear of antenna bodies
+  (min 6.0 mm at H8/ANT2) and the four right-angle side-actuated switches face the right board
+  edge. The fresh independent read-only audit of the 2026-12-24 revised snapshot returned ACCEPTED
+  for design/package readiness; G6 still requires explicit user release approval. Phase 7
+  hardware testing and sourcing/fabricator/M6/GNSS/RF evidence remain unavailable.
 - **Highlights:** CM5 4/8 GB eMMC/Lite support; SIM8260G-M2 cellular modem; RAK19713 Meshtastic
   card; M.2 2230 storage; official 7-inch Touch Display 2 DSI/touch + power interface; USB-C PD
-  sink/charger/host power path; carrier-side battery protection; top-side XT30 at the battery
-  cutout edge; reinforced high-current battery/USB/+5 V/modem copper and thermal provisions.
-- **Evidence and exports:** see [`docs/phase5-layout-review.md`](docs/phase5-layout-review.md),
+  sink/charger and **hardware host-mode CC role switch** (U35 ADG1436YRUZ, 22 kΩ Rp R99/R100,
+  Q12/Q13 source-attach interlock gating U2 reset/U35 IN/U3 EN/Q14 `USB_OTG_ID` on `HOST_GATE_DRV`,
+  R51 1 kΩ, ADG1436 truth-table acceptance, source-after-host firmware policy, CM5 CC diagnostics
+  TP55/TP56); carrier-side battery protection; top-side XT30 at the battery
+  cutout edge; reinforced high-current battery/USB/+5 V/modem copper and thermal provisions;
+  **56 bring-up test points** covering battery/PD rails, CM5 operation signals, CC diagnostics and
+  device status/output/control signals ([test-point map](docs/testpoint-map.md)); selected flat
+  antennas (3× TE L000848-09 MHF4L 150 mm + 1× Abracon AANI-FB-0179-4 5G/4G + GNSS L1 combo MHF4
+  150 mm for shared ANT3 + 1× Siretta Echo 36B 0.81 mm low-profile U.FL 250 mm for LoRa) laid out
+  within the 120 × 189.5 mm display footprint in the non-conductive case recess beneath the PCB
+  (negative Z datum, ≥0.1 mm film/air gap; no PCB alteration for antenna thickness). Antennas may
+  lie over the battery cutout region and all five MNT-1 mounting screw holes are clear (min
+  6.0 mm at H8/ANT2); ANT0–ANT2 are vertical columns x38–58/60–80/82–102, y87–177, ANT3 top row
+  x0–119,y21–40, LoRa x0–110,y59.9–80.9. Cables pass through the edge notches (worst cellular
+  path ~115 mm, ≥34 mm margin; LoRa directly at left notch; GNSS installed RF verification
+  unavailable). **SW1–SW4 are right-angle side-actuated switches rotated -90° (270°) with their
+  actuators facing the right board edge** for separate case side buttons. Manufacturing package
+  adds paste Gerbers, fabrication drawing/notes, assembly notes, mandatory STUSB4500 NVM
+  provisioning procedure, M1 retainer spec, and separate-case interface/antenna installation
+  instructions.
+- **Evidence and exports:** Phase 6 manufacturing package in [`exports/phase6/`](exports/phase6/),
+  mechanical/TP evidence in [`evidence/phase6/phase6-fit-audit.json`](evidence/phase6/phase6-fit-audit.json),
+  verification and audit record in
+  [`docs/phase6-manufacturing-review.md`](docs/phase6-manufacturing-review.md),
+  [`docs/phase6-mechanical-fit-audit.md`](docs/phase6-mechanical-fit-audit.md),
+  [`docs/phase6-sourcing.md`](docs/phase6-sourcing.md), and
+  [`docs/testpoint-map.md`](docs/testpoint-map.md). Phase 5 records remain in
+  [`docs/phase5-layout-review.md`](docs/phase5-layout-review.md),
   [`docs/phase5-mechanical-audit.md`](docs/phase5-mechanical-audit.md),
-  [`evidence/phase5/phase5-placement-audit.json`](evidence/phase5/phase5-placement-audit.json),
-  and [`exports/phase5/`](exports/phase5/).
+  [`evidence/phase5/`](evidence/phase5/), and [`exports/phase5/`](exports/phase5/).
 
 ## Project folder structure
 
@@ -51,7 +102,13 @@ PiPhone/
 ├── license                           # Apache License 2.0 full text
 ├── piphone.kicad_pcb                 # Master final PCB design file (open directly in KiCad)
 ├── images/                           # Pictures used by the landing page
-│   ├── piphone-3d-top.png
+│   ├── piphone-production-front.png  # Phase 6 production front render
+│   ├── piphone-production-back.png   # Phase 6 production back render
+│   ├── piphone-installed-front.png   # Phase 6 installed-device front render
+│   ├── piphone-installed-back.png    # Phase 6 installed-device back + flat antennas
+│   ├── piphone-antennas-flat-beside-board.png
+│   ├── piphone-testpoint-map.png
+│   ├── piphone-3d-top.png            # Earlier Phase 5 3D render (retained)
 │   └── piphone-3d-bottom.png
 ├── docs/                             # Design records, reviews, roadmap, and traceability
 │   ├── decisions.md
@@ -61,6 +118,10 @@ PiPhone/
 │   ├── phase4-schematic-review.md
 │   ├── phase5-layout-review.md
 │   ├── phase5-mechanical-audit.md
+│   ├── phase6-manufacturing-review.md
+│   ├── phase6-mechanical-fit-audit.md
+│   ├── phase6-sourcing.md
+│   ├── testpoint-map.md
 │   └── build-specifications-traceability.md
 ├── schematics/                       # KiCad schematic project, sheets, and project libraries
 │   ├── piphone.kicad_pro             # Open this for the complete KiCad project
@@ -74,16 +135,27 @@ PiPhone/
 │   ├── fp-lib-table, sym-lib-table
 │   └── .history/                     # KiCad local history metadata
 ├── exports/
-│   └── phase5/                       # Final Phase 5 review/manufacturing outputs
-│       ├── 2d/                       # Front/back SVG plots
-│       ├── 3d/                       # STEP model and 3D renders
-│       ├── gerbers/                  # Gerbers + PTH/NPTH Excellon drill + job file
-│       └── review/                   # DRC/ERC JSON, BOM, netlist, placement CSV, copper PDF
+│   ├── phase5/                       # Phase 5 review/manufacturing outputs (frozen baseline)
+│   │   ├── 2d/                       # Front/back SVG plots
+│   │   ├── 3d/                       # STEP model and 3D renders
+│   │   ├── gerbers/                  # Gerbers + PTH/NPTH Excellon drill + job file
+│   │   └── review/                   # DRC/ERC JSON, BOM, netlist, placement CSV, copper PDF
+│   └── phase6/                       # Phase 6 manufacturing/release package
+│       ├── 2d/                       # Front/back SVG plots (with notches + 56 test points)
+│       ├── 3d/                       # STEP model
+│       ├── assembly/                 # Position CSV, test-point map CSV/PNG, fabrication/assembly/NVM/retainer/antenna notes + fab drawing
+│       ├── cad/                      # IPC-2581 XML + ODB++ archive
+│       ├── gerbers/                  # Copper/mask/paste/silkscreen/Edge Gerbers + drill + ENIG/impedance job file
+│       ├── renders/                  # Production/installed/antenna layout renders (side switches, MNT-1-clear antennas)
+│       ├── review/                   # 93-row BOM, netlists, DRC/ERC JSON, copper PDF
+│       ├── SOURCE_SHA256.txt         # Design-source hash scope
+│       └── MANIFEST.sha256           # Package/doc/evidence/source hash manifest
 └── evidence/
     ├── phase2/                       # Phase 2 ERC/netlist evidence
     ├── phase3/                       # Phase 3 ERC/netlist evidence
     ├── phase4/                       # Phase 4 ERC/BOM/netlist/review/readability evidence
-    └── phase5/                       # Phase 5 placement audit
+    ├── phase5/                       # Phase 5 placement audit
+    └── phase6/                       # Phase 6 mechanical/fit/test-point audit JSON
 ```
 
 ### Folder-structure rules
@@ -135,8 +207,8 @@ cd PiPhone
 No build step or external toolchain is required to open the design. The project uses KiCad 10+
 file formats and project-local libraries under `schematics/`; standard KiCad symbol and footprint
 libraries are resolved from the local KiCad installation. For review without KiCad, browse the
-3D renders in [`images/`](images/), the 2D/STEP outputs in [`exports/phase5/`](exports/phase5/),
-and the verification records in [`docs/`](docs/).
+Phase 6 production/installed renders in [`images/`](images/), the manufacturing package in
+[`exports/phase6/`](exports/phase6/), and the verification records in [`docs/`](docs/).
 
 - **To pull updates on an existing copy:** `git pull --ff-only` (or update your fork/branch as
   usual). Re-open the KiCad project after pulling if schematic/library files changed.
@@ -147,16 +219,20 @@ and the verification records in [`docs/`](docs/).
 
 ## How to view the current project state
 
-1. Look at the landing-page 3D renders above, or open [`images/`](images/) for the full-size
-   top/bottom views.
+1. Look at the landing-page production/installed renders above, or open [`images/`](images/) for
+   the full-size front/back, antenna layout, and test-point-map images.
 2. Open [`schematics/piphone.kicad_pro`](schematics/piphone.kicad_pro) in KiCad for the full
    design, or [`piphone.kicad_pcb`](piphone.kicad_pcb) for the final PCB alone.
 3. Read [`docs/roadmap.md`](docs/roadmap.md) for phase/gate status, and
    [`changelog.md`](changelog.md) for the complete revision history.
 4. Review final verification and design evidence in
+   [`docs/phase6-manufacturing-review.md`](docs/phase6-manufacturing-review.md),
+   [`docs/phase6-mechanical-fit-audit.md`](docs/phase6-mechanical-fit-audit.md),
+   [`docs/phase6-sourcing.md`](docs/phase6-sourcing.md),
+   [`exports/phase6/review/`](exports/phase6/review/), and the Phase 5 baseline records in
    [`docs/phase5-layout-review.md`](docs/phase5-layout-review.md),
    [`docs/phase5-mechanical-audit.md`](docs/phase5-mechanical-audit.md), and
-   [`exports/phase5/review/`](exports/phase5/review/).
+   [`exports/phase5/`](exports/phase5/).
 
 ## Contributing
 
@@ -234,9 +310,12 @@ Use GitHub Issues for bugs, documentation gaps, and proposed enhancements:
 
 ## Status note
 
-This repository currently records a completed Phase 5 design at Rev 0.18 (2026-12-22). Phase 6
-independent audit and manufacturing release are still pending; no parts have been ordered and no
-fabrication has been performed.
+This repository currently records design record Rev 0.20 / requirements Rev 1.5 (2026-12-23;
+2026-12-24 user antenna/switch/render/scope corrections). The fresh independent read-only audit of
+the corrected snapshot returned ACCEPTED for design/package readiness; explicit user release
+approval, SEL-4 BOM-time checks, and Phase 7 hardware verification remain required. No parts have
+been ordered and no fabrication has been performed. PiPhone case design and fabrication are a
+separate project.
 
 ## License
 

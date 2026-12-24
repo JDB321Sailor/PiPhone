@@ -5,9 +5,11 @@
 	(uuid "8a4fe0f7-befa-4738-94e2-6275543f1fe1")
 	(paper "A1")
 	(title_block
-		(title "PiPhone Carrier - STORAGE")
-		(date "2026-12-22")
-		(rev "Rev 0.16")
+		(title "PiPhone carrier PCB")
+		(date "2026-12-23")
+		(rev "0.20")
+		(company "PiPhone open hardware")
+		(comment 1 "Requirements Rev 1.5")
 	)
 	(lib_symbols
 		(symbol "piphone:ATTEND_123A-30M00"
@@ -3417,6 +3419,129 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Connector:TestPoint"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.762)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "TP"
+				(at 0 6.858 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TestPoint"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "test point"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "test point tp"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Pin* Test*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TestPoint_0_1"
+				(circle
+					(center 0 3.302)
+					(radius 0.762)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "TestPoint_1_1"
+				(pin passive line
+					(at 0 0 90)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(junction
 		(at 229.87 363.22)
@@ -4709,6 +4834,16 @@
 		)
 		(uuid "bdad09c5-8c96-470c-8bb4-a80125b91862")
 	)
+	(wire
+		(pts
+			(xy 203.2 500.38) (xy 205.74 500.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5af27ffe-982d-4d6a-82e3-ad453fa72372")
+	)
 	(label "GND_S"
 		(at 410.21 346.71 0)
 		(effects
@@ -5458,6 +5593,16 @@
 			(justify left bottom)
 		)
 		(uuid "22311e41-fd69-4206-82ff-b571dfdcc334")
+	)
+	(label "SD_CD_N"
+		(at 205.74 500.38 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e74c651b-bbb5-4c12-a558-c4905c2a6162")
 	)
 	(global_label "3V3_PERIPH"
 		(shape input)
@@ -6343,7 +6488,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
 			(at 359.41 379.73 0)
 			(hide yes)
 			(effects
@@ -6361,15 +6506,6 @@
 				)
 			)
 		)
-		(instances
-			(project "piphone"
-				(path "/32da647a-f6ed-4e38-a0a8-7831ce802102/86543db1-4653-4e80-86b2-941898ad2eb0"
-					(reference "R72")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "MPN" "RC0402FR-0710KL"
 			(at 359.41 379.73 0)
 			(hide yes)
@@ -6380,6 +6516,24 @@
 			)
 		)
 		(property "Manufacturer" "YAGEO"
+			(at 359.41 379.73 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "piphone"
+				(path "/32da647a-f6ed-4e38-a0a8-7831ce802102/86543db1-4653-4e80-86b2-941898ad2eb0"
+					(reference "R72")
+					(unit 1)
+				)
+			)
+		)
+	
+		(property "DigiKey" "311-10.0KLRCT-ND"
 			(at 359.41 379.73 0)
 			(hide yes)
 			(effects
@@ -6425,7 +6579,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.murata.com/en-global/products/productdetail?partno=GRM155R71C104KA88%23"
 			(at 384.81 379.73 0)
 			(hide yes)
 			(effects
@@ -6443,15 +6597,6 @@
 				)
 			)
 		)
-		(instances
-			(project "piphone"
-				(path "/32da647a-f6ed-4e38-a0a8-7831ce802102/86543db1-4653-4e80-86b2-941898ad2eb0"
-					(reference "C102")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "MPN" "GRM155R71C104KA88J"
 			(at 384.81 379.73 0)
 			(hide yes)
@@ -6462,6 +6607,24 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
+			(at 384.81 379.73 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "piphone"
+				(path "/32da647a-f6ed-4e38-a0a8-7831ce802102/86543db1-4653-4e80-86b2-941898ad2eb0"
+					(reference "C102")
+					(unit 1)
+				)
+			)
+		)
+	
+		(property "DigiKey" "490-6328-1-ND"
 			(at 384.81 379.73 0)
 			(hide yes)
 			(effects
@@ -6505,7 +6668,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
 			(at 609.6 379.73 0)
 			(hide yes)
 			(effects
@@ -6523,15 +6686,6 @@
 				)
 			)
 		)
-		(instances
-			(project "piphone"
-				(path "/32da647a-f6ed-4e38-a0a8-7831ce802102/86543db1-4653-4e80-86b2-941898ad2eb0"
-					(reference "R73")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "MPN" "RC0402FR-0710KL"
 			(at 609.6 379.73 0)
 			(hide yes)
@@ -6542,6 +6696,24 @@
 			)
 		)
 		(property "Manufacturer" "YAGEO"
+			(at 609.6 379.73 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "piphone"
+				(path "/32da647a-f6ed-4e38-a0a8-7831ce802102/86543db1-4653-4e80-86b2-941898ad2eb0"
+					(reference "R73")
+					(unit 1)
+				)
+			)
+		)
+	
+		(property "DigiKey" "311-10.0KLRCT-ND"
 			(at 609.6 379.73 0)
 			(hide yes)
 			(effects
@@ -6585,7 +6757,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
 			(at 549.91 420.37 0)
 			(hide yes)
 			(effects
@@ -6603,15 +6775,6 @@
 				)
 			)
 		)
-		(instances
-			(project "piphone"
-				(path "/32da647a-f6ed-4e38-a0a8-7831ce802102/86543db1-4653-4e80-86b2-941898ad2eb0"
-					(reference "R74")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "MPN" "RC0402FR-0712KL"
 			(at 549.91 420.37 0)
 			(hide yes)
@@ -6622,6 +6785,24 @@
 			)
 		)
 		(property "Manufacturer" "YAGEO"
+			(at 549.91 420.37 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "piphone"
+				(path "/32da647a-f6ed-4e38-a0a8-7831ce802102/86543db1-4653-4e80-86b2-941898ad2eb0"
+					(reference "R74")
+					(unit 1)
+				)
+			)
+		)
+	
+		(property "DigiKey" "311-12.0KLRCT-ND"
 			(at 549.91 420.37 0)
 			(hide yes)
 			(effects
@@ -6665,7 +6846,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
 			(at 444.5 449.58 0)
 			(hide yes)
 			(effects
@@ -6683,15 +6864,6 @@
 				)
 			)
 		)
-		(instances
-			(project "piphone"
-				(path "/32da647a-f6ed-4e38-a0a8-7831ce802102/86543db1-4653-4e80-86b2-941898ad2eb0"
-					(reference "R75")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "MPN" "RC0402FR-071ML"
 			(at 444.5 449.58 0)
 			(hide yes)
@@ -6702,6 +6874,24 @@
 			)
 		)
 		(property "Manufacturer" "YAGEO"
+			(at 444.5 449.58 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "piphone"
+				(path "/32da647a-f6ed-4e38-a0a8-7831ce802102/86543db1-4653-4e80-86b2-941898ad2eb0"
+					(reference "R75")
+					(unit 1)
+				)
+			)
+		)
+	
+		(property "DigiKey" "311-1.00MLRCT-ND"
 			(at 444.5 449.58 0)
 			(hide yes)
 			(effects
@@ -6747,7 +6937,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/KEM_C1002_C0G_SMD"
 			(at 469.9 449.58 0)
 			(hide yes)
 			(effects
@@ -6765,15 +6955,6 @@
 				)
 			)
 		)
-		(instances
-			(project "piphone"
-				(path "/32da647a-f6ed-4e38-a0a8-7831ce802102/86543db1-4653-4e80-86b2-941898ad2eb0"
-					(reference "C112")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "MPN" "C0402C300J5GACTU"
 			(at 469.9 449.58 0)
 			(hide yes)
@@ -6784,6 +6965,24 @@
 			)
 		)
 		(property "Manufacturer" "KEMET"
+			(at 469.9 449.58 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "piphone"
+				(path "/32da647a-f6ed-4e38-a0a8-7831ce802102/86543db1-4653-4e80-86b2-941898ad2eb0"
+					(reference "C112")
+					(unit 1)
+				)
+			)
+		)
+	
+		(property "DigiKey" "399-C0402C300J5GACTUTR-ND"
 			(at 469.9 449.58 0)
 			(hide yes)
 			(effects
@@ -6829,7 +7028,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/KEM_C1002_C0G_SMD"
 			(at 495.3 449.58 0)
 			(hide yes)
 			(effects
@@ -6847,15 +7046,6 @@
 				)
 			)
 		)
-		(instances
-			(project "piphone"
-				(path "/32da647a-f6ed-4e38-a0a8-7831ce802102/86543db1-4653-4e80-86b2-941898ad2eb0"
-					(reference "C113")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "MPN" "C0402C300J5GACTU"
 			(at 495.3 449.58 0)
 			(hide yes)
@@ -6866,6 +7056,24 @@
 			)
 		)
 		(property "Manufacturer" "KEMET"
+			(at 495.3 449.58 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "piphone"
+				(path "/32da647a-f6ed-4e38-a0a8-7831ce802102/86543db1-4653-4e80-86b2-941898ad2eb0"
+					(reference "C113")
+					(unit 1)
+				)
+			)
+		)
+	
+		(property "DigiKey" "399-C0402C300J5GACTUTR-ND"
 			(at 495.3 449.58 0)
 			(hide yes)
 			(effects
@@ -6911,7 +7119,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/KEM_C1006_X5R_SMD"
 			(at 229.87 359.41 0)
 			(hide yes)
 			(effects
@@ -6929,15 +7137,6 @@
 				)
 			)
 		)
-		(instances
-			(project "piphone"
-				(path "/32da647a-f6ed-4e38-a0a8-7831ce802102/86543db1-4653-4e80-86b2-941898ad2eb0"
-					(reference "C99")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "MPN" "C1210C226K3PACTU"
 			(at 229.87 359.41 0)
 			(hide yes)
@@ -6948,6 +7147,24 @@
 			)
 		)
 		(property "Manufacturer" "KEMET"
+			(at 229.87 359.41 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "piphone"
+				(path "/32da647a-f6ed-4e38-a0a8-7831ce802102/86543db1-4653-4e80-86b2-941898ad2eb0"
+					(reference "C99")
+					(unit 1)
+				)
+			)
+		)
+	
+		(property "DigiKey" "399-C1210C226K3PACTUTR-ND"
 			(at 229.87 359.41 0)
 			(hide yes)
 			(effects
@@ -6993,7 +7210,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.murata.com/en-global/products/productdetail?partno=GRM155R71C104KA88%23"
 			(at 255.27 359.41 0)
 			(hide yes)
 			(effects
@@ -7011,15 +7228,6 @@
 				)
 			)
 		)
-		(instances
-			(project "piphone"
-				(path "/32da647a-f6ed-4e38-a0a8-7831ce802102/86543db1-4653-4e80-86b2-941898ad2eb0"
-					(reference "C100")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "MPN" "GRM155R71C104KA88J"
 			(at 255.27 359.41 0)
 			(hide yes)
@@ -7030,6 +7238,24 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
+			(at 255.27 359.41 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "piphone"
+				(path "/32da647a-f6ed-4e38-a0a8-7831ce802102/86543db1-4653-4e80-86b2-941898ad2eb0"
+					(reference "C100")
+					(unit 1)
+				)
+			)
+		)
+	
+		(property "DigiKey" "490-6328-1-ND"
 			(at 255.27 359.41 0)
 			(hide yes)
 			(effects
@@ -7075,7 +7301,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/KEM_C1006_X5R_SMD"
 			(at 410.21 340.36 0)
 			(hide yes)
 			(effects
@@ -7093,15 +7319,6 @@
 				)
 			)
 		)
-		(instances
-			(project "piphone"
-				(path "/32da647a-f6ed-4e38-a0a8-7831ce802102/86543db1-4653-4e80-86b2-941898ad2eb0"
-					(reference "C101")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "MPN" "C0402C105K4PAC7411"
 			(at 410.21 340.36 0)
 			(hide yes)
@@ -7112,6 +7329,24 @@
 			)
 		)
 		(property "Manufacturer" "KEMET"
+			(at 410.21 340.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "piphone"
+				(path "/32da647a-f6ed-4e38-a0a8-7831ce802102/86543db1-4653-4e80-86b2-941898ad2eb0"
+					(reference "C101")
+					(unit 1)
+				)
+			)
+		)
+	
+		(property "DigiKey" "399-C0402C105K4PAC7411TR-ND"
 			(at 410.21 340.36 0)
 			(hide yes)
 			(effects
@@ -7157,7 +7392,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/KEM_C1006_X5R_SMD"
 			(at 435.61 340.36 0)
 			(hide yes)
 			(effects
@@ -7175,15 +7410,6 @@
 				)
 			)
 		)
-		(instances
-			(project "piphone"
-				(path "/32da647a-f6ed-4e38-a0a8-7831ce802102/86543db1-4653-4e80-86b2-941898ad2eb0"
-					(reference "C105")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "MPN" "C0402C105K4PAC7411"
 			(at 435.61 340.36 0)
 			(hide yes)
@@ -7194,6 +7420,24 @@
 			)
 		)
 		(property "Manufacturer" "KEMET"
+			(at 435.61 340.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "piphone"
+				(path "/32da647a-f6ed-4e38-a0a8-7831ce802102/86543db1-4653-4e80-86b2-941898ad2eb0"
+					(reference "C105")
+					(unit 1)
+				)
+			)
+		)
+	
+		(property "DigiKey" "399-C0402C105K4PAC7411TR-ND"
 			(at 435.61 340.36 0)
 			(hide yes)
 			(effects
@@ -7239,7 +7483,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.murata.com/en-global/products/productdetail?partno=GRM155R71C104KA88%23"
 			(at 459.74 340.36 0)
 			(hide yes)
 			(effects
@@ -7257,15 +7501,6 @@
 				)
 			)
 		)
-		(instances
-			(project "piphone"
-				(path "/32da647a-f6ed-4e38-a0a8-7831ce802102/86543db1-4653-4e80-86b2-941898ad2eb0"
-					(reference "C106")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "MPN" "GRM155R71C104KA88J"
 			(at 459.74 340.36 0)
 			(hide yes)
@@ -7276,6 +7511,24 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
+			(at 459.74 340.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "piphone"
+				(path "/32da647a-f6ed-4e38-a0a8-7831ce802102/86543db1-4653-4e80-86b2-941898ad2eb0"
+					(reference "C106")
+					(unit 1)
+				)
+			)
+		)
+	
+		(property "DigiKey" "490-6328-1-ND"
 			(at 459.74 340.36 0)
 			(hide yes)
 			(effects
@@ -7321,7 +7574,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/KEM_C1006_X5R_SMD"
 			(at 485.14 340.36 0)
 			(hide yes)
 			(effects
@@ -7339,15 +7592,6 @@
 				)
 			)
 		)
-		(instances
-			(project "piphone"
-				(path "/32da647a-f6ed-4e38-a0a8-7831ce802102/86543db1-4653-4e80-86b2-941898ad2eb0"
-					(reference "C107")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "MPN" "C0402C105K4PAC7411"
 			(at 485.14 340.36 0)
 			(hide yes)
@@ -7358,6 +7602,24 @@
 			)
 		)
 		(property "Manufacturer" "KEMET"
+			(at 485.14 340.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "piphone"
+				(path "/32da647a-f6ed-4e38-a0a8-7831ce802102/86543db1-4653-4e80-86b2-941898ad2eb0"
+					(reference "C107")
+					(unit 1)
+				)
+			)
+		)
+	
+		(property "DigiKey" "399-C0402C105K4PAC7411TR-ND"
 			(at 485.14 340.36 0)
 			(hide yes)
 			(effects
@@ -7403,7 +7665,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.murata.com/en-global/products/productdetail?partno=GRM155R71C104KA88%23"
 			(at 510.54 340.36 0)
 			(hide yes)
 			(effects
@@ -7421,15 +7683,6 @@
 				)
 			)
 		)
-		(instances
-			(project "piphone"
-				(path "/32da647a-f6ed-4e38-a0a8-7831ce802102/86543db1-4653-4e80-86b2-941898ad2eb0"
-					(reference "C108")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "MPN" "GRM155R71C104KA88J"
 			(at 510.54 340.36 0)
 			(hide yes)
@@ -7440,6 +7693,24 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
+			(at 510.54 340.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "piphone"
+				(path "/32da647a-f6ed-4e38-a0a8-7831ce802102/86543db1-4653-4e80-86b2-941898ad2eb0"
+					(reference "C108")
+					(unit 1)
+				)
+			)
+		)
+	
+		(property "DigiKey" "490-6328-1-ND"
 			(at 510.54 340.36 0)
 			(hide yes)
 			(effects
@@ -7485,7 +7756,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.murata.com/en-global/products/productdetail?partno=GRM155R71C104KA88%23"
 			(at 534.67 340.36 0)
 			(hide yes)
 			(effects
@@ -7503,15 +7774,6 @@
 				)
 			)
 		)
-		(instances
-			(project "piphone"
-				(path "/32da647a-f6ed-4e38-a0a8-7831ce802102/86543db1-4653-4e80-86b2-941898ad2eb0"
-					(reference "C109")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "MPN" "GRM155R71C104KA88J"
 			(at 534.67 340.36 0)
 			(hide yes)
@@ -7522,6 +7784,24 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
+			(at 534.67 340.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "piphone"
+				(path "/32da647a-f6ed-4e38-a0a8-7831ce802102/86543db1-4653-4e80-86b2-941898ad2eb0"
+					(reference "C109")
+					(unit 1)
+				)
+			)
+		)
+	
+		(property "DigiKey" "490-6328-1-ND"
 			(at 534.67 340.36 0)
 			(hide yes)
 			(effects
@@ -7567,7 +7847,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.murata.com/en-global/products/productdetail?partno=GRM155R71C104KA88%23"
 			(at 560.07 340.36 0)
 			(hide yes)
 			(effects
@@ -7585,15 +7865,6 @@
 				)
 			)
 		)
-		(instances
-			(project "piphone"
-				(path "/32da647a-f6ed-4e38-a0a8-7831ce802102/86543db1-4653-4e80-86b2-941898ad2eb0"
-					(reference "C110")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "MPN" "GRM155R71C104KA88J"
 			(at 560.07 340.36 0)
 			(hide yes)
@@ -7604,6 +7875,24 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
+			(at 560.07 340.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "piphone"
+				(path "/32da647a-f6ed-4e38-a0a8-7831ce802102/86543db1-4653-4e80-86b2-941898ad2eb0"
+					(reference "C110")
+					(unit 1)
+				)
+			)
+		)
+	
+		(property "DigiKey" "490-6328-1-ND"
 			(at 560.07 340.36 0)
 			(hide yes)
 			(effects
@@ -7649,7 +7938,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/KEM_C1006_X5R_SMD"
 			(at 585.47 340.36 0)
 			(hide yes)
 			(effects
@@ -7667,15 +7956,6 @@
 				)
 			)
 		)
-		(instances
-			(project "piphone"
-				(path "/32da647a-f6ed-4e38-a0a8-7831ce802102/86543db1-4653-4e80-86b2-941898ad2eb0"
-					(reference "C111")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "MPN" "C0402C105K4PAC7411"
 			(at 585.47 340.36 0)
 			(hide yes)
@@ -7686,6 +7966,24 @@
 			)
 		)
 		(property "Manufacturer" "KEMET"
+			(at 585.47 340.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "piphone"
+				(path "/32da647a-f6ed-4e38-a0a8-7831ce802102/86543db1-4653-4e80-86b2-941898ad2eb0"
+					(reference "C111")
+					(unit 1)
+				)
+			)
+		)
+	
+		(property "DigiKey" "399-C0402C105K4PAC7411TR-ND"
 			(at 585.47 340.36 0)
 			(hide yes)
 			(effects
@@ -7731,7 +8029,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/KEM_C1006_X5R_SMD"
 			(at 640.08 279.4 0)
 			(hide yes)
 			(effects
@@ -7749,15 +8047,6 @@
 				)
 			)
 		)
-		(instances
-			(project "piphone"
-				(path "/32da647a-f6ed-4e38-a0a8-7831ce802102/86543db1-4653-4e80-86b2-941898ad2eb0"
-					(reference "C103")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "MPN" "C0402C105K4PAC7411"
 			(at 640.08 279.4 0)
 			(hide yes)
@@ -7768,6 +8057,24 @@
 			)
 		)
 		(property "Manufacturer" "KEMET"
+			(at 640.08 279.4 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "piphone"
+				(path "/32da647a-f6ed-4e38-a0a8-7831ce802102/86543db1-4653-4e80-86b2-941898ad2eb0"
+					(reference "C103")
+					(unit 1)
+				)
+			)
+		)
+	
+		(property "DigiKey" "399-C0402C105K4PAC7411TR-ND"
 			(at 640.08 279.4 0)
 			(hide yes)
 			(effects
@@ -7813,7 +8120,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.murata.com/en-global/products/productdetail?partno=GRM155R71C104KA88%23"
 			(at 665.48 279.4 0)
 			(hide yes)
 			(effects
@@ -7831,15 +8138,6 @@
 				)
 			)
 		)
-		(instances
-			(project "piphone"
-				(path "/32da647a-f6ed-4e38-a0a8-7831ce802102/86543db1-4653-4e80-86b2-941898ad2eb0"
-					(reference "C104")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "MPN" "GRM155R71C104KA88J"
 			(at 665.48 279.4 0)
 			(hide yes)
@@ -7850,6 +8148,24 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
+			(at 665.48 279.4 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "piphone"
+				(path "/32da647a-f6ed-4e38-a0a8-7831ce802102/86543db1-4653-4e80-86b2-941898ad2eb0"
+					(reference "C104")
+					(unit 1)
+				)
+			)
+		)
+	
+		(property "DigiKey" "490-6328-1-ND"
 			(at 665.48 279.4 0)
 			(hide yes)
 			(effects
@@ -7916,6 +8232,68 @@
 			(project "piphone"
 				(path "/32da647a-f6ed-4e38-a0a8-7831ce802102/86543db1-4653-4e80-86b2-941898ad2eb0"
 					(reference "#PWR0162")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 203.2 500.38 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "bf95b010-f44a-4956-aadb-40fd967e434b")
+		(property "Reference" "TP54"
+			(at 203.2 493.522 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TestPoint"
+			(at 203.2 495.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+			(at 203.2 500.38 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 203.2 500.38 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 203.2 500.38 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "piphone"
+				(path "/32da647a-f6ed-4e38-a0a8-7831ce802102/86543db1-4653-4e80-86b2-941898ad2eb0"
+					(reference "TP54")
 					(unit 1)
 				)
 			)
