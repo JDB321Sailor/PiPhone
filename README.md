@@ -156,6 +156,9 @@ PiPhone/
     ├── phase4/                       # Phase 4 ERC/BOM/netlist/review/readability evidence
     ├── phase5/                       # Phase 5 placement audit
     └── phase6/                       # Phase 6 mechanical/fit/test-point audit JSON
+└── piphone-software                  # PiPhone Software from original fork by David Hunt
+    ├── docs                          # Documents for software from fork by David Hunt
+    └── icons                         # Icons used in software from fork by David Hunt
 ```
 
 ### Folder-structure rules
