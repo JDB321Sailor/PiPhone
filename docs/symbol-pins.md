@@ -1,6 +1,6 @@
 # PiPhone — Custom Symbol/Footprint Pin-Map Acceptance Records
 
-Status: **Rev 0.18 — Phase 1 acceptance retained; Phase 2 POWER-sheet symbol additions/type edits accepted; Phase 3 remaining-sheet symbol use/type edit and new standard-part evidence accepted; Phase 4 review/export/freeze accepted at Rev 0.17; Phase 5 PCB creation added versioned footprint compatibility copies and the second mini-PCIe mechanical latch H9; G1–G4 satisfied, G5 satisfied; 2026-12-22.**
+Status: **Rev 0.20 — Phase 1 acceptance retained; Phase 2 POWER-sheet symbol additions/type edits accepted; Phase 3 remaining-sheet symbol use/type edit and new standard-part evidence accepted; Phase 4 review/export/freeze accepted at Rev 0.17; Phase 5 PCB creation added versioned footprint compatibility copies and the second mini-PCIe mechanical latch H9; Phase 6 added/verified U35 ADG1436YRUZ, modified M1 and BMP581 footprints, 56 standard test-point pads and R51 value; G1–G4 satisfied, G5 satisfied; G6 pending independent re-audit; 2026-12-23.**
 Per the Copperpour `kicad-library` skill's physical pin-map acceptance contract, this file records
 the acceptance evidence for every custom or package-sensitive part intended for the schematic.
 All commentary lives here (markdown), never in design files (spec §5/§6, `requirements.md` SEL-2/SEL-5).
@@ -239,6 +239,9 @@ their library IDs and were read back from `/usr/share/kicad/symbols` and `/usr/s
   at x = −1.225/0/+1.225 mm, y = −0.90 mm, widths 0.75/0.60/0.75 mm, length 1.80 mm; two
   mechanical pads x = ±1.85 mm, y = +1.05 mm, 1.30×0.90 mm; NPTH φ0.90 mm at (±2.125, 0);
   actuator length 3.40 mm, body height 3.3 mm; SPST-NO (3 schematic terminals, pins 1/2/3).
+  Right-angle side-actuated package: local -Y end is the actuator/plunger end; board placement
+  rotation -90° (270°) maps it to +X/right board edge (Phase 6 correction 2026-12-24, previously
+  rot90 pointed inward).
   DigiKey 141,508 stock, active.
 - Footprint: `piphone:E-Switch_TL3340AF160QG`; readback: pads 1/2/3 and two `MP` pads and two
   NPTH match drawing; plotted geometry matches. Symbol `piphone:E-Switch_TL3340AF160QG`: pins
@@ -652,7 +655,7 @@ All heights are recorded in `rough-layout.md` Rev 4.1.
   +25 µm per side, 0.075 mm body-edge offset, 0.5 mm side-pad spacing). F.Fab body 2.0×2.0 mm;
   courtyard covers pads/body; pin-1 marker at upper-left. Plotted geometry verified. **Accepted.**
 - Layout/application: CSB tied to VDDIO for I2C; SDO tied to GND (address 0x46); SDI/SDA and SCK
-  with pull-ups; VDD/VDDIO 1.71–3.6 V (use 3.3 V); no vias/traces/solder mask under the sensor per
+  with pull-ups; VDD/VDDIO 1.71–3.6 V (use 3.3 V); no vias/traces/copper pours under the body beyond pad landings/radial fanouts and central 1.16 × 1.16 mm mask opening per Phase 6 §11.3 (original Phase 1 wording superseded); original datasheet intent:
   datasheet §8.2; pressure port/vent open to ambient (BAR-1).
 
 ### 7.6 9-axis IMU — `BNO086`
@@ -730,7 +733,7 @@ All heights are recorded in `rough-layout.md` Rev 4.1.
   §8.1/§9.2.
 - All new parts' final heights are recorded in `rough-layout.md` §4.2; the tallest new part is the
   SMBJ12A at 2.21 mm (3.81 mm stack) and the vibrator motor body is 2.8 mm max (3.55 mm reference
-  over spring contacts, 5.15 mm conservative stack). All remain below the 10 mm hard limit.
+  over spring contacts, 5.15 mm original conservative stack; Phase 6 adopted worst-case 5.30 mm (nominal 4.50 mm)). All remain below the 10 mm hard limit.
 
 ### 7.10 Final project-library audit (Rev 0.14)
 
@@ -961,3 +964,78 @@ not reference the temporary copy. Final embedded symbol caches for J1/J6/U31/U32
 through Copperpour from `schematics/piphone.kicad_sym`, and final ERC reports 0 errors / 9 benign
 rail-alias warnings with no `lib_symbol_mismatch` finding. **Phase 5 library/symbol audit
 complete at Rev 0.18.**
+
+
+---
+
+## 11. Phase 6 manufacturing-hardening additions and modified footprints (Rev 0.20)
+
+All Phase 6 library/schematic/board changes were made through Copperpour and verified by readback,
+netlist/board pad comparison, ERC and DRC. Test-point pads TP1–TP56 use KiCad standard
+`TestPoint` symbols/footprints (`TestPoint:TestPoint_Pad_D1.5mm` / `D1.0mm`, bare top-side pads)
+with no custom footprint geometry; they are excluded from BOM/placement and have no paste or mask
+features beyond the standard pad. The new/changed custom or package-sensitive parts are recorded
+below.
+
+### 11.1 USB-C host-mode CC switch U35 — `ADG1436YRUZ`
+
+- Reference: Analog Devices **ADG1436** data sheet Rev. B, Figure 3 **TSSOP top view**, Table 6
+  pin function descriptions and **Table 7 truth table**; ADG1436YRUZ is the 16-lead TSSOP package
+  (the LFCSP has an exposed pad; TSSOP does not). Pin functions read from the vendor drawing:
+  **1 IN1, 2 S1A, 3 D1, 4 S1B, 5 VSS, 6 GND, 7 NC, 8 NC, 9 IN2, 10 S2A, 11 D2, 12 S2B, 13 VDD,
+  14 NC, 15 NC, 16 NC**. ADG1436 truth table (Rev. B Table 7): **INx=0 → SxA off, SxB on;
+  INx=1 → SxA on, SxB off** (break-before-make; TSSOP has no EN pin). With S1A/S2A wired to
+  R99/R100 22 kΩ Rp and S1B/S2B unconnected, `HOST_GATE_DRV=1` (IN=1) connects Rp and 0
+  disconnects it. **STUSB4500 reset-state evidence:** DS12499 Rev 8 §2.2.1 states verbatim
+  “CC1 and CC2 are HiZ during reset”; the dead-battery CC1DB/CC2DB path during reset remains a
+  Phase 7 bench-verification item. Board/live netlist mapping and DRC verify the U35/Q14/U2/U3
+  connections against this polarity.
+- Symbol `piphone:ADG1436YRUZ` in `schematics/piphone.kicad_sym`: readback 16 pins with the exact
+  above numbers/names and pin types (IN1/IN2 input, S1A/D1/S1B/S2A/D2/S2B passive, VSS/GND/VDD
+  power_in, pins 7/8/14–16 no_connect); body rectangle 15.24 × 22.86 mm, one unit, no alternate
+  body. Symbol properties name MPN `ADG1436YRUZ`, Manufacturer `Analog Devices Inc.`, DigiKey
+  `505-ADG1436YRUZ-ND`, LCSC `C579027`, Datasheet ADI URL.
+- Footprint `Package_SO:TSSOP-16_4.4x5mm_P0.65mm` (standard KiCad footprint, no custom land
+  pattern): readback 16 SMD pads on F.Cu/F.Mask/F.Paste, pitch 0.65 mm, pad size 1.475 × 0.40 mm,
+  pin 1 top-left; board placement U35 at (8.0, 128.0) rot 0°, pad 1 (5.138, 125.725), pads 1–8
+  left column, pads 9–16 right column, no exposed pad. Rendered/plotted inspection: production
+  front/back renders and Fabrication drawing include U35 at the lower-left; pad/copper readback
+  confirms pads 3/11 on `USB_CC1`/`USB_CC2`, pads 2/10 on `/POWER/USB_CC1_HOST`/`USB_CC2_HOST`,
+  pads 1/9 on `HOST_GATE_DRV`, pad 13 `USB_VBUS`, pads 5/6 `GND`, pads 4/12 unconnected
+  (intentional S1B/S2B NC). **Accepted for Rev 0.20.**
+
+### 11.2 Haptic motor M1 — `piphone:Vybronics_VC1027B200N_contacts` (modified)
+
+- Reference: Vybronics `VC1027B200N` drawing No. 11/11 and pin/contact geometry (outer contact
+  pads at ±2.05 mm, center contact pad at 0; 3.0 mm height; 5.4 mm overall contact span).
+- Footprint readback: 3 SMD pads at board placement M1 (42.0, 180.0) rot 0° on F.Cu; two outer
+  pads both numbered `1` at x=39.95 and x=44.05 (1.3 × 3.0 mm, net `/CM5/HAPTIC_P`), one center pad
+  `2` at (42.0,180.0) (1.8 × 3.0 mm, net `/CM5/HAPTIC_N`); pad layer set is **F.Cu + F.Mask only
+  (no F.Paste)**; F.Fab circle/polygon package outline retained; no exposed pad. The duplicate
+  pad-1 numbers are intentional for the two symmetric spring-contact lands. Plotted/readback
+  inspection: production front/back renders show the three gold lands; Gerber F.Paste contains no
+  flashes at M1; board DRC/ERC clean; M1 excluded from POS and installed manually per
+  `m1-retainer-specification.md`. **Accepted for Rev 0.20.**
+
+### 11.3 Barometer U18 — `piphone:Bosch_LGA-10_2x2_BMP581_exact` (modified)
+
+- Reference: Bosch BMP581 data sheet LGA-10 2.0 × 2.0 mm package drawing and §8.2 land-pattern/
+  vent recommendations; top view, pin 1 index top-left of the package.
+- Footprint readback: 10 SMD pads with sizes 0.325 × 0.30 or 0.30 × 0.325 mm around the body
+  (pad positions 1–10 as previously accepted), all F.Cu/F.Mask/F.Paste; no exposed pad; board
+  placement U18 at (52.8, 3.0) rot 0°, F.Cu. Modified F.Mask central square is **1.16 × 1.16 mm
+  local (±0.58 mm)** (stroke 0.01 mm; board absolute x 52.22..53.38, y 2.42..3.58; 20 µm nominal
+  clearance to adjacent pad mask edges). Board copper check after revision: no filled copper pour
+  inside the 2.0 × 2.0 mm body on any copper layer; only the 10 pad landings plus radial fan-out
+  tracks remain, with the under-body via removed. Readback/plotted inspection: F.Mask Gerber shows
+  the single central opening; production render/board readback shows U18 at the top edge; central
+  vent path remains a Phase 7 enclosure item. **Accepted for Rev 0.20.**
+
+### 11.4 Passive value change R51 (not a library change)
+
+R51 uses the already-accepted standard `Device:R` / `Resistor_SMD:R_0402_1005Metric`; its value
+changed from 10 kΩ to **1 kΩ** (`RC0402FR-071KL`, YAGEO, DigiKey `311-1.00KLRCT-ND`) to provide
+strong pull-up on the hardware-gated host-enable node. BOM grouping updates automatically; no
+symbol/footprint acceptance change is required.
+
+**Phase 6 library/symbol audit complete at Rev 0.20; G6 remains pending fresh independent re-audit.**

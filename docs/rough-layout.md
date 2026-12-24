@@ -5,7 +5,10 @@ G2 SATISFIED at Rev 0.15 (2026-12-21); Phase 3 remaining sheets complete / G3 SA
 Rev 0.16 (2026-12-22); Phase 4 schematic review/export/freeze complete at Rev 0.17 (2026-12-22);
 Phase 5 carrier PCB layout/mechanical/DRC complete at Rev 0.18 (2026-12-22) — G5 SATISFIED;
 requirements.md Rev 1.4; final placement, MNT-1 mounting holes, cutout/battery/connector envelope,
-antenna keep-outs and complete installed stack recorded in §7 and `phase5-mechanical-audit.md`.**
+antenna keep-outs and complete installed stack recorded in §7 and `phase5-mechanical-audit.md`.
+**Historical Phase 5 snapshot: Phase 6 Rev 0.20 supersedes requirements to Rev 1.5 and the final
+outline with the two user-approved R3 antenna cable-relief edge notches; see
+`docs/phase6-mechanical-fit-audit.md` and `docs/phase6-manufacturing-review.md`.**
 Internal card arrangement and exact cutout dimensions are finalized from vendor drawings in §3/§7.
 Date: 2026-12-22 · Inputs: `requirements.md` Rev 1.4, `decisions.md` Rev 0.18, `symbol-pins.md`
 Rev 0.18, and user layout direction. The original build specification was fully consolidated into
@@ -22,7 +25,8 @@ the design files.
   `requirements.md` DIM-1; the outline and stackup below are current design choices, not hard
   requirements.
 - **Approved outline: 118 × 189 mm** (portrait rectangle) — "the rough outline does look
-  right" (user). The 99 mm-wide battery reference (MIKROE-4475) forces a board wider than
+  right" (user). **Phase 6 Rev 0.20 supersedes the bare rectangle with the same 118 × 189 mm
+  outline plus the two user-approved R3 cable-relief notches (`requirements.md` Rev 1.5 DIM-4).** The 99 mm-wide battery reference (MIKROE-4475) forces a board wider than
   typical Pixel-class phones; the display limit and battery reference outrank the style
   reference. Under `requirements.md` EXC-4, the selected stock factory pack governs the cutout
   and connector; MIKROE-4475 is reference-only.
@@ -125,10 +129,14 @@ card area ~86 = 189 ✓. Within the card area, the left column stacks LoRa (~35)
 this remains a preliminary zoning check, not a placement approval. §5.e may rotate/rebalance zones
 after the exact hardware revision and socket are confirmed.
 
+**Scope boundary (2026-12-24 user direction):** PiPhone **case design and fabrication are a
+separate function and separate project** from this carrier PCB project; rough-layout/Phase 6
+material records only carrier PCB and interface handoff coordinates/keepouts.
+
 **Added phone-function placement constraints (Rev 0.14):** the **VCNL4040M3OE** proximity/ALS goes
 at the top edge near the earpiece with a clear optical window (no opaque ink/cover over the LED and
 sensor apertures; OPT-1). The **BMP581** barometer requires an open vent path and **no vias/traces/
-solder mask directly under the sensor** per Bosch §8.2 (BAR-1). The **BNO086** 9-axis IMU mounts
+solder mask directly under the sensor** per Bosch §8.2 (BAR-1); **Phase 6 Rev 0.20 supersedes the Phase 5 1.8×1.8 mm keepout with the full-body all-layer pour keepout and central 1.16×1.16 mm mask opening in `docs/phase6-manufacturing-review.md` §3.2 and `exports/phase6/assembly/fabrication-notes.md` §4.** The **BNO086** 9-axis IMU mounts
 rigidly with documented axes and magnetic/ferrous keep-out (IMU-1). The **Vybronics VC1027B200N**
 coin motor is held in a chassis pocket/silicone boot pressing its spring contacts against gold-plated
 top-side PCB pads; it requires **no PCB cutout** (HAP-1). The **DRV2605LDGSR** driver, **MAX17048**
@@ -219,7 +227,7 @@ Phase 5/7 checks.
 | NTC thermistor | Murata `NCU18XH103F60RB` | 0.8 max | 2.40 | Murata NCU18 drawing |
 | 9-axis IMU | CEVA/Bosch `BNO086` | 1.18 max (nominal 1.1) | 2.78 | CEVA BNO08X datasheet Fig. 7-1 |
 | Haptic driver | TI `DRV2605LDGSR` | 1.1 max | 2.70 | TI DGS0010A package drawing |
-| Vibrator motor | Vybronics `VC1027B200N` | 2.7 ±0.1 body; 3.4 ±0.15 ref over spring contacts | 4.40 body max / **5.15** ref max | Vybronics drawing No. 11/11; spring compression in chassis pocket makes installed height lower; 5.15 conservative |
+| Vibrator motor | Vybronics `VC1027B200N` | 2.7 ±0.1 body; 3.4 ±0.15 ref over spring contacts | 4.40 body max / **5.15** ref max | Vybronics drawing No. 11/11; spring compression in chassis pocket makes installed height lower; Phase 6 adopted worst-case 5.30 mm (nominal installed 4.50 mm; earlier 5.15 target superseded) |
 | Battery fuel gauge | ADI/Maxim `MAX17048G+T10` | 0.8 max | 2.40 | Maxim 21-0168 T822-3 |
 | Proximity + ALS sensor | Vishay `VCNL4040M3OE` | 1.15 max (1.1 ±0.05) | 2.75 | Vishay Fig. 14 package dimensions |
 | I/O expander (Rev 0.16) | Microchip `MCP23017-E/SS` | 2.00 max | 3.60 | Microchip 28-lead SSOP package drawing |
@@ -236,7 +244,7 @@ All selected directly installed components and combined card/socket stacks are b
 hard limit on the 1.6 mm carrier PCB. The governing taller stacks are **RAK19713 at 9.80 mm**,
 **XT30 direct at 9.75 mm** (or 8.15 mm own when placed at the EXC-5 overhang/wire location), and
 **CM5 at 9.04 mm**. All added phone-function parts remain well below those: tallest are SMBJ12A at
-3.81 mm stack and the vibrator motor at 5.15 mm conservative stack over its spring contacts; BNO086
+3.81 mm stack and the vibrator motor at Phase 6 worst-case 5.30 mm (nominal 4.50 mm) over its spring contacts; BNO086
 2.78 mm, VCNL4040 2.75 mm, DRV2605 2.70 mm, MAX17048/BMP581 2.40 mm, TPD4E05 2.15 mm, MCP23017-E/SS
 3.60 mm. The battery
 body (9.5 mm thick) passes its separate ≤10 mm check and is not part of the carrier stack. The
@@ -252,7 +260,7 @@ The complete Phase 3 schematic adds the following placement requirements for the
 `MCP23017-E/SS` (U15) sits with the CM5 I2C/GPIO fanout near the CM5 connectors; `BNO086` (U16)
 keeps the magnetometer clear of ferrous/magnetic parts and motor/current paths (IMU-1); `VCNL4040M3OE`
 (U17) must sit at the top PCB edge with unobstructed optical apertures; `BMP581` (U18) requires an
-open pressure-vent path and no copper/solder mask/vias directly under the sensor (BAR-1); the
+open pressure-vent path and no copper/pours/vias under the body beyond pad landings/radial fanouts, with the Phase 6 central 1.16×1.16 mm mask opening (BAR-1; see `docs/phase6-mechanical-fit-audit.md`); the
 `DRV2605LDGSR` (U33) + `Vybronics VC1027B200N` spring-contact pads require gold-plated contacts with
 no PCB cutout and a chassis/housing pocket providing downward retention; the microSD and nano-SIM
 sockets remain on the left edge; the three TL3340 side buttons (power on POWER sheet, volume up/down
@@ -373,11 +381,21 @@ final layout decisions against the rough-layout plan.
   SSD J5 (105,48) rot180 + H1 (105,19) rot180, card shadow x 94..116, y 18..48. RAK19713 J9
   (55,69.5) rot270, card shadow x 4..55, y 54.5..84.5, **dual latches H3 (8.9,59.45) and H9
   (8.9,83.65)** rot180 (H9 added through Copperpour to complete the dual-latch mechanical support).
-- **Right edge above cutout:** four side buttons at x=115.9, rot90, y=60 (SW3 vol-up), 71 (SW4
-  vol-down), 82 (SW1 lock/power), 93 (SW2 boot/recovery).
+- **Right edge above cutout:** four right-angle side-actuated buttons at x=115.9, y=60 (SW3
+  vol-up), 71 (SW4 vol-down), 82 (SW1 lock/power), 93 (SW2 boot/recovery). **Phase 6 correction
+  (2026-12-24):** rotation corrected from 90° (actuator inward/left) to **-90° (270°)** so the
+  side actuators face the right edge (+X); signal pads at x=116.8.
 - **Top edge:** display FFC J10 (26,4.4) rot180, display power header J11 (41,2.1) rot180,
   VCNL4040 U17 (49.2,3.0), BMP581 U18 (52.8,3.0), BNO086 U16 (59.5,6.0), earpiece SPK1
   (100.5,3.3).
+
+**Phase 6 corrections (2026-12-24):** the off-board flat-antenna layout now places ANT0–ANT2 as
+vertical columns x38–58/60–80/82–102, y87–177 (top feeds), AANI ANT3 top row x0–119,y21–40,
+and LoRa x0–110,y59.9–80.9 (left feed at notch). Antennas may lie over the battery cutout region
+and avoid all five MNT-1 mounting holes (≥5 mm clearance; min 6 mm at H8/ANT2); residual LoRa
+overlap with two J7 socket locating-peg holes is recorded in the Phase 6 documents. Case
+design/fabrication is a separate project. See `docs/phase6-mechanical-fit-audit.md` §5 and
+`exports/phase6/assembly/antenna-and-case-installation.md`.
 
 ### 7.2 Antenna keep-outs and CM5 wireless antenna
 
@@ -393,8 +411,8 @@ final layout decisions against the rough-layout plan.
   6.5 × 11 mm, target 8 × 15 mm; actual keep-out in `phase5-layout-review.md` §3) with no ground
   or metal under the antenna; the left-edge location faces the enclosure edge. External CM5 U.FL
   is on the module itself (no carrier connector).
-- **BMP581 vent/copper:** `BMP581_UNDER_SENSOR` all-copper-layer rule area x 51.9..53.7,
-  y 2.1..3.9 under U18; no traces/vias/pours beneath the sensor, open vent path.
+- **BMP581 vent/copper (Phase 5 record; Phase 6 Rev 0.20 supersedes):** `BMP581_UNDER_SENSOR` all-copper-layer rule area x 51.9..53.7,
+  y 2.1..3.9; final Phase 6 pour keepout is x 51.78..53.82, y 1.98..4.02 with central 1.16 mm mask opening under U18; no pours/vias beneath the body—only pad landings/radial fan-out tracks remain; open vent path.
 - **microSD keepouts:** embedded standard-footprint keepouts converted to board rule areas
   `MICROSD_KEEPOUT_1..5` on F.Cu at J6 (same coordinates transformed by J6's 270° rotation).
 - **IMU/magnetic:** BNO086 U16 at (59.5,6.0), clear of motor M1, inductors L1–L4 and high-current

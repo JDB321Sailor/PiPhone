@@ -5,9 +5,11 @@
 	(uuid "6203639f-1cba-46bd-bb3a-36a7f27d022c")
 	(paper "A1")
 	(title_block
-		(title "PiPhone Carrier - USB_DATA")
-		(date "2026-12-22")
-		(rev "Rev 0.16")
+		(title "PiPhone carrier PCB")
+		(date "2026-12-23")
+		(rev "0.20")
+		(company "PiPhone open hardware")
+		(comment 1 "Requirements Rev 1.5")
 	)
 	(lib_symbols
 		(symbol "piphone:TS3USB221ARSER"
@@ -1863,7 +1865,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
 			(at 500.38 330.2 0)
 			(hide yes)
 			(effects
@@ -1907,6 +1909,15 @@
 					(size 1.27 1.27)
 				)
 			)
+		)
+		(property "DigiKey" "311-10.0KLRCT-ND"
+			(at 500.38 330.2 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		))
 	(symbol
 		(lib_id "Device:R")
@@ -1943,7 +1954,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
 			(at 299.72 350.52 0)
 			(hide yes)
 			(effects
@@ -1980,6 +1991,15 @@
 			)
 		)
 		(property "Manufacturer" "YAGEO"
+			(at 299.72 350.52 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "311-100KLRCT-ND"
 			(at 299.72 350.52 0)
 			(hide yes)
 			(effects
@@ -2025,7 +2045,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.murata.com/en-global/products/productdetail?partno=GRM155R71C104KA88%23"
 			(at 400.05 350.52 0)
 			(hide yes)
 			(effects
@@ -2062,6 +2082,15 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
+			(at 400.05 350.52 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "490-6328-1-ND"
 			(at 400.05 350.52 0)
 			(hide yes)
 			(effects

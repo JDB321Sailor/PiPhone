@@ -897,7 +897,7 @@ required per SEL-4.
 | 9-axis IMU | **CEVA/Bosch BNO086** | 28-TFLGA 5.2×3.8×1.1 mm (max 1.18 mm); `piphone:Bosch_LGA-28_3.8x5.2_BNO086_exact` | **5,650 in stock**, active; `1888-BNO086CT-ND` | SiP integrates 3-axis accel + gyro + magnetometer + ARM Cortex-M0+ SH-2 fusion (quaternion/rotation vector, Android-compatible). I2C selected (PS1/PS0 low, SA0 strap, H_INTN to GPIO); internal oscillator with CLKSEL0 high; 3.3 V VDD/VDDIO, 100 nF CAP decoupling, 10 kΩ BOOTN pull-up, I2C/ENV pull-ups. Rejected LSM9DS1TR (obsolete), BNO055 (Not For New Designs), ICM-20948 (EOL, LTB Apr-2026/LTS Oct-2026); BNO085 is active but older/higher idle power and BNO086 is its drop-in successor. |
 | Battery fuel gauge / charge feedback | **Analog Devices MAX17048G+T10** | 8-TDFN-EP T822+3, 2.0×2.0×0.8 mm max; `piphone:Maxim_TDFN-8_T822-3_MAX17048_exact` | **21,637 in stock**, active; `MAX17048G+T10CT-ND` | 3 µA 1-cell Li-ion ModelGauge fuel gauge; 7-bit I2C address 0x36; programmable active-low open-drain ALRT (pin 5) for low-battery/voltage alerts to CM5 GPIO; VDD/CELL to cell positive, CTG/QSTRT to GND, 0.1 µF decoupling; independent of pack PCM. Uses ModelGauge voltage-based SoC (no coulomb sense resistor); charge current/voltage telemetry also available from BQ25890 ADC/registers. |
 | Proximity + ambient light sensor | **Vishay VCNL4040M3OE** | 8-SMD 2.0×4.0×1.1 mm nominal (1.15 max); `piphone:Vishay_VCNL4040M3OE_exact` | **69,953 in stock**, active; `VCNL4040M3OECT-ND` | Combined 0–200 mm IR proximity + 16-bit ALS (0.0125–6553 lx), I2C address 0x60, active-low open-drain INT, 2.5–3.6 V; datasheet Fig. 18 application circuit uses 22 Ω series resistor + 0.1 µF at pin 3 VDD, 2.2 µF anode reservoir on pin 4, 2.2 kΩ I2C pull-ups, 8.2 kΩ INT pull-up, and ties cathode sensor/LED pins 2 and 5 externally to GND. Place at top PCB edge near earpiece with unobstructed optical apertures. |
-| Barometer | **Bosch BMP581** | 10-WFLGA 2.0×2.0×0.8 mm max; `piphone:Bosch_LGA-10_2x2_BMP581_exact` | **231,515 in stock**, active; `828-BMP581CT-ND` | 24-bit absolute pressure 30–125 kPa, ±0.05 kPa, I2C/SPI/I3C, 1.71–3.6 V; I2C selected with CSB tied to VDDIO, SDO tied to GND (address 0x46), SDI/SDA on I2C; no vias/traces/solder mask under sensor and open vent per datasheet. Rejected BMP390 (0 stock), LPS22HH (0 stock), BMP384 (139 stock, lower stock), LPS25HB (18,816 active but larger/older). |
+| Barometer | **Bosch BMP581** | 10-WFLGA 2.0×2.0×0.8 mm max; `piphone:Bosch_LGA-10_2x2_BMP581_exact` | **231,515 in stock**, active; `828-BMP581CT-ND` | 24-bit absolute pressure 30–125 kPa, ±0.05 kPa, I2C/SPI/I3C, 1.71–3.6 V; I2C selected with CSB tied to VDDIO, SDO tied to GND (address 0x46), SDI/SDA on I2C; Phase 6 final condition: no vias/traces/copper pours under body beyond pad landings/radial fanouts, central 1.16 × 1.16 mm mask opening, open vent (see §14); open vent to ambient remains Phase 7. Rejected BMP390 (0 stock), LPS22HH (0 stock), BMP384 (139 stock, lower stock), LPS25HB (18,816 active but larger/older). |
 | USB-C low-voltage ESD protection | **TI TPD4E05U06DQAR** | 10-USON DQA0010A, 1.0×2.5×0.55 mm max; `piphone:Texas_DQA0010A_USON-10_TPD4E05_exact` | **200,999 in stock**, active; `296-35765-1-ND` | 4-channel 5.5 V standoff, 0.42–0.5 pF ESD array; D1+/D1− protect D+/D− (A6/B6, A7/B7), D2+/D2− protect CC1/CC2 (A5/B5), GND pins 3/8. Supersedes USBLC6-2SC6 on the USB-C port because USBLC6's VBUS pin is only rated to 5.25 V and cannot be tied to 9 V PD VBUS; SBU1/SBU2 remain NC for USB 2.0-only v1. |
 | USB-C VBUS TVS | **Diodes Incorporated SMBJ12A-13-F** | SMB (DO-214AA); `Diode_SMD:D_SMB` | **105,997 in stock**, active; `SMBJ12A-FDICT-ND` | 12 V reverse standoff (>9 V PD VBUS), 13.3 V breakdown, 19.9 V clamp, 600 W; unidirectional, cathode to raw USB-C VBUS and anode to GND; protects connector VBUS before STUSB4500/BQ25890. |
 | 2.2 µF 0603 capacitor (VCNL4040 anode reservoir) | **KEMET C0603C225K4PACTU** | 0603 X5R 16 V, 0.87 mm max; `Capacitor_SMD:C_0603_1608Metric` | **642,301 in stock**, active (alternate listing count 527,095); `399-C0603C225K4PACTUCT-ND` | Added to the existing passive selection for the VCNL4040 IRED anode reservoir per datasheet Fig. 18 application circuit. |
@@ -1098,7 +1098,7 @@ Library changes (recorded in `symbol-pins.md` Rev 0.15): two new project symbols
   attach, preventing host-mode contention/backfeed even if CM5 software asserts `USB_HOST_EN`
   incorrectly. Host switching is verified for 5 V peripheral power up to the ~2.4 A guaranteed limit;
   host VBUS must be included in the PWR-6 12.5 W carrier budget.
-- **Residual USB-C role limitation (Phase 3/4/7):** STUSB4500 is a sink-only controller and keeps
+- **Residual USB-C role limitation (Phase 3/4/7; superseded by Phase 6 §14 hardware CC role switch with hardware source-attach interlock — see §14):** STUSB4500 is a sink-only controller and keeps
   its Rd terminations on CC1/CC2; the carrier therefore does not present DFP Rp pull-ups for direct
   USB-C peripheral host operation. Host mode is intended for USB-C-to-USB-A adapters/peripherals
   (which work with the GPIO-switched VBUS) and legacy USB 2.0 data; direct USB-C peripheral host
@@ -1416,7 +1416,7 @@ LED pins are intentionally no-connect flagged. All no-connects are explicitly ma
 | I2S0 SCLK/WS/SDI/SDO | pins 49 GPIO18 / 26 GPIO19 / 27 GPIO20 / 25 GPIO21 | `CM5_I2S0_SCLK/WS/SDI/SDO` to audio muxes; codec is I2S slave |
 | Codec MCLK | pin 54 GPIO4 (GPCLK0) | `AUDIO_MCLK_CM5` to MCLK mux throw 1 |
 | Power latch hold | pin 34 GPIO5 | `PWR_HOLD` → Q10/R46 on POWER; firmware must assert early after boot |
-| Host VBUS enable + OTG role | pin 44 GPIO10 | `USB_HOST_EN` → POWER AP22653/lockout and Q14 open-drain inverter pulling `USB_OTG_ID` low in host mode |
+| Host VBUS enable + OTG role | pin 44 GPIO10 | `USB_HOST_EN` raw request → POWER AP22653/Q12/Q13 lockout; hardware-gated `HOST_GATE_DRV` drives Q4/U3/U35/U2/Q14 (`USB_OTG_ID` inverter) — see §14 |
 | USB mux select | pin 38 GPIO11 | `USB_MUX_SEL`, 100 kΩ pulldown default selects USB-C |
 | Audio route select | pin 55 GPIO14 | `AUDIO_ROUTE_SEL`, 100 kΩ pulldown default selects CM5 I2S/MCLK |
 | Sensor/haptic interrupts | pins 51 GPIO15, 29 GPIO16, 47 GPIO23 | `BNO_INT`, `VCNL_INT`, `BMP_INT` (10 kΩ pull-ups) |
@@ -1427,7 +1427,7 @@ LED pins are intentionally no-connect flagged. All no-connects are explicitly ma
 | Volume buttons | pin 58 GPIO2 / pin 56 GPIO3 | `VOL_UP_N` / `VOL_DOWN_N` (10 kΩ pull-ups + 0.1 µF debounce) |
 | Power button | pin 92 `PWR_Button` | `PWR_BUTTON_N` from POWER D2/R45; short press wake/shutdown, long press forced shutdown |
 | Recovery boot | pin 93 `nRPIBOOT` | `BOOT_N` with 10 kΩ pull-up and dedicated SW2 TL3340 recovery button to GND; hold during power-up for USB boot |
-| USB OTG ID | pin 101 `USB_OTG_ID` | Q14 AO3400A open-drain inverter from `USB_HOST_EN` + 10 kΩ pull-up to `CM5_3V3`; host-mode high asserts ID low |
+| USB OTG ID | pin 101 `USB_OTG_ID` | Q14 AO3400A open-drain inverter from `HOST_GATE_DRV` (Phase 6 §14; originally raw `USB_HOST_EN`) + 10 kΩ pull-up to `CM5_3V3`; gated host-mode high asserts ID low |
 | USB-C CC1/CC2 | pins 94/96 | Explicitly no-connect: STUSB4500QTR exclusively controls `USB_CC1/2` and its Rd terminations; parallel CM5 CC termination would corrupt PD negotiation |
 | Spare/ID pins | pins 35/36 ID_SC/ID_SD | No-connect (avoid HAT EEPROM boot probing); GPIO0/1 unused |
 
@@ -1479,12 +1479,12 @@ DSEL returns high (normal USB), Q15 turns on and the mux is enabled. This resolv
 dead-battery/D+/D− sharing caveat at hardware level for normal sources (MaxCharge HVDCP keeps DSEL
 low; it is unused in this USB-C PD design and AUTO_DPDM should be disabled by firmware once booted).
 
-**Role/recovery:** `USB_HOST_EN` drives both the POWER-sheet host VBUS switch/lockout and Q14 on
-the CM5 sheet, which pulls `USB_OTG_ID` low (host) whenever host mode is requested; deasserted, a
-10 kΩ pull-up holds OTG_ID high (device). Host mode also requires software driver selection and is
-still constrained by the STUSB4500 sink-only CC/Rd hardware (no DFP Rp advertisements); direct
-USB-C peripheral host attach and CC behavior remain Phase 3/4/7 carry-forward items as recorded in
-§10.3.1. Recovery flashing uses CM5 pin 93 `nRPIBOOT` held low at power-up by SW2 (`BOOT_N`) and
+**Role/recovery:** Phase 6 §14 supersedes this historical paragraph: raw `USB_HOST_EN` is only a request; the
+hardware source-attach lockout produces `HOST_GATE_DRV`, which drives the POWER-sheet host VBUS
+switch/lockout and Q14 on the CM5 sheet to pull `USB_OTG_ID` low in gated host mode; deasserted, a
+10 kΩ pull-up holds OTG_ID high (device). Host mode also requires software driver selection and
+remains constrained by STUSB4500 sink-only CC/Rd hardware for sink mode, with U35 Rp role switch
+for host mode; Phase 7 verification remains required (see §14). Recovery flashing uses CM5 pin 93 `nRPIBOOT` held low at power-up by SW2 (`BOOT_N`) and
 USB-C data via mux throw 1; host mode is not a recovery substitute. CM5 CC1/CC2 pins 94/96 are
 explicitly no-connect; STUSB4500 owns CC and PD. USB-C ESD (TPD4E05U06DQAR) and VBUS TVS
 (SMBJ12A-13-F) remain on the POWER sheet at the connector; no duplicate ESD is placed here. Host
@@ -1656,9 +1656,10 @@ Final B05 modem call-audio behavior remains Phase 7 (AUD-3).
 4. **Modem audio / CM5 audio:** AUDIO_ROUTE_SEL=0 selects CM5 I2S0 master + CM5 GPCLK0 MCLK;
    AUDIO_ROUTE_SEL=1 selects modem I2S master + modem I2S_MCLK. Do not switch while active without
    muting/resetting codec. Final B05 VoLTE/audio validation remains Phase 7.
-5. **USB:** USB_MUX_SEL=0 selects USB-C (default), 1 selects RAK19713 USB. USB_HOST_EN asserts
-   host VBUS and pulls OTG_ID low; STUSB4500 sink-only CC/Rd limitation remains (external
-   USB-C-to-A adapter/host use case; Phase 7 verification). Recovery: hold SW2 while applying
+5. **USB (historical; Phase 6 §14 supersedes):** USB_MUX_SEL=0 selects USB-C (default), 1 selects
+   RAK19713 USB. Raw `USB_HOST_EN` requests host mode; hardware-gated `HOST_GATE_DRV` asserts host
+   VBUS, U3/U35/Q4 and pulls OTG_ID low via Q14. STUSB4500 sink mode remains, with U35 Rp role
+   switch for host; Phase 7 verification remains required (see §14). Recovery: hold SW2 while applying
    power/USB. Charger `CHG_DSEL` hardware mux blanking is transparent; firmware should disable
    BQ25890 AUTO_DPDM once booted and use I2C IINLIM configuration per §10.
 6. **Storage:** USB2244 CRD_PWR internal FET default 200 mA; microSD enumerates as USB mass
@@ -1881,3 +1882,201 @@ IPC-2221 first-order calculations, and export verification are recorded in
 `phase5-layout-review.md` and `phase5-mechanical-audit.md`; **G5 SATISFIED at Rev 0.18
 (2026-12-22)**. No ordering, fabrication, Phase 6 independent audit, or Phase 7 hardware testing
 was started; residual Phase 6/7 items are explicitly listed in `phase5-layout-review.md` §6–§8.
+
+## 14. Phase 6 manufacturing hardening, antenna notches, test points, USB-C role switch, and antennas — Rev 0.20 (2026-12-23 post-audit/second/third re-audit corrections; 2026-12-24 user antenna/switch/render/scope corrections)
+
+Phase 6 added manufacturing hardening and bring-up provisions without changing the electrical
+requirements baseline except the user-approved DIM-4 exception for two antenna cable-relief edge
+notches (`requirements.md` Rev 1.5). After the initial independent audit returned REJECTED with
+critical C1–C4 and major M1–M10 findings, the design owner applied the design/file corrections
+below through Copperpour and regenerated the checks/package. A second fresh independent read-only
+re-audit of that corrected package also returned REJECTED; its residual C3/M2/SEL-2/DIM/MOD-5
+findings were then corrected as recorded below. Subsequent audits/corrections led to the
+2026-12-23 snapshot (superseded); on 2026-12-24 the user directed antenna/switch/render/scope
+corrections and the current saved board SHA-256 is
+`69378b487b6cfe0deeeb993fa6f1f8f5ca701cc3e6a2d552f02dc944c04a29de`. A fresh independent re-audit is required before G6 acceptance; external sourcing, fabricator impedance, M6 skew and Phase 7 evidence remain unavailable.
+
+**2026-12-24 user direction (antenna placement, switch orientation, renders, case scope):**
+- **Antennas may lie over the battery cutout area.** The prior "no antenna over battery cutout /
+  battery body" restriction was not intended and is removed. Mandatory placement constraint: all
+  antenna bodies must avoid the **five MNT-1 mounting screw holes H4–H8**; achieved with ≥5.0 mm
+  centre-to-body clearance (min 6.0 mm at H8/ANT2). Current layout (case recess, board-mm):
+  ANT0 vertical x38..58,y87..177 top feed (48,87); ANT1 x60..80,y87..177 top feed (70,87);
+  ANT2 x82..102,y87..177 top feed (92,87); ANT3 AANI-FB-0179-4 horizontal x0..119,y21..40 right
+  feed assumed (118.5,30.5); LoRa horizontal x0..110,y59.9..80.9 left feed (0,70.4) aligned at
+  left R3 notch. All within 120 × 189.5 display footprint; ANT0–ANT2 and LoRa overlap the battery
+  cutout/battery body projection (permitted); residual LoRa overlap with two J7 NPTH socket
+  locating-peg holes documented (case recess ≥1.2 mm/insulation; physical fit Phase 7); all
+  J1/J2/J12 through-hole connector bodies clear. Worst cellular cable route now ~115.1 mm with
+  ≥34.9 mm margin (ANT0); ANT3 ~75.6 mm; LoRa ~11 mm with ~239 mm excess. The earlier 2026-12-23
+  horizontal-row layout (x28..118 rows, ANT3 y84.5..103.5, LoRa y0..21, no-battery-overlap) is
+  superseded.
+- **Switch orientation correction:** E-Switch `TL3340AF160QG` is a right-angle side-actuated
+  switch; SW1–SW4 had been left at rotation 90° with actuators facing -X/inward (and renders
+  showed top-facing buttons). Rotated through Copperpour to **-90° (270°)** at x=115.9,
+  y=60/71/82/93 so the side actuators/plungers face **+X/right board edge** (front face
+  x≈117.7, 0.3 mm inside edge x=118) for the separate case side buttons. Signal pad 2 at
+  x=116.8; four F.Cu signal stubs extended; GND zones refilled; DRC 0 errors/0 unconnected/418
+  warnings. Renders updated to show sideways switches.
+- **Renders corrected:** `installed-back.png` now shows four cellular antenna cables routed from
+  the front side through the top R3 notch to the antenna feeds; `antennas-flat-beside-board.png`
+  now shows each cable originating at the actual modem ANT0–ANT3 MHF4 connector / RAK19713 LoRa
+  U.FL connector on the assembled carrier before passing through the notch to the antenna, not
+  originating at the notch. All five production/installed/antenna renders regenerated.
+- **Case scope separated:** the **PiPhone case design and fabrication plan is a separate function
+  and separate project** from this carrier PCB project. This package records only antenna/cable/
+  keepout interface coordinates and requirements for handoff; it does not design or fabricate
+  the case. Case recess ≥1.2 mm depth, ≥0.1 mm film/air gap, non-conductive RF-transparent case
+  surface and side-button interface remain requirements of that separate project; DIM-6/case
+  physical checks remain Phase 7/external.
+
+- **Outline notches (DIM-4 Rev 1.5 exception):** top-edge R3 semicircular notch centered
+  (77.0, 0.0), 6.0 mm mouth x 74.0..80.0, 3.0 mm deep; left-edge R3 semicircular notch centered
+  (0.0, 69.5), 6.0 mm mouth y 66.5..72.5, 3.0 mm deep. Both are inside the existing
+  `MODEM_ANT_CABLE_EXIT` and `RAK_ANT_CABLE_EXIT` all-copper keep-out corridors, with zero
+  tracks/vias/pads in the notch regions; outline remains 118 × 189 mm.
+- **Bring-up test points (56):** 56 top-side exposed SMD pads (TP1–TP56; TestPoint_Pad_D1.5mm/
+  D1.0mm) added as schematic symbols on the relevant sheets and PCB footprints, connected to the
+  required battery/PD rails, CM5 operation signals, device status/output/control nets, and the
+  isolated CM5 CC1/CC2 diagnostics TP55/TP56. Test-point symbols/footprints are excluded from BOM
+  and placement files as bare PCB pads and have no paste apertures. All 56 pads are assigned to
+  target nets and connected (final DRC 0 errors/0 unconnected). See `docs/testpoint-map.md`,
+  `exports/phase6/assembly/piphone-testpoint-map.*` and `evidence/phase6/phase6-fit-audit.json`.
+- **USB-C host-mode CC role switch (C3; user selected “Implement hardware CC role switch”):**
+  Added **U35 `ADG1436YRUZ`** dual SPDT analog switch (TSSOP-16, powered from `USB_VBUS`, local
+  C160 100 nF decouple), **R99/R100 22 kΩ 1%** Rp pull-ups to `USB_VBUS` (YAGEO
+  `AC0402FR-0722KL`, DigiKey `YAG3458CT-ND`; C160 Murata `GRM155R71C104KA88J`, `490-6328-1-ND`).
+  Accurate topology: U35 D1/D2 are the connector `USB_CC1/2` bus, S1A/S2A connect R99/R100 Rp to
+  `USB_VBUS` (host DFP 1.5 A advertisement), and S1B/S2B are intentionally **no-connect**. The
+  STUSB4500 **U2** `CC1/CC2` + dead-battery `CC1DB/CC2DB` remain directly on the connector CC bus
+  for sink/dead-battery/PD; STUSB4500 datasheet DS12499 Rev 8 §2.2.1 states CC1/CC2 are Hi-Z
+  during active-high reset (dead-battery CC1DB/CC2DB path during reset requires Phase 7 bench verification). CM5 CC1/CC2 pins 94/96 are isolated from the USB-C CC bus and brought
+  to **TP55/TP56** (`/CM5/{slash}CM5{slash}CC1` and `...CC2`) for diagnostics.
+  **Second-audit hardware-interlock correction:** raw `USB_HOST_EN` from CM5 (TP30/J3.44/R12/R51
+  pin 1) is only a request. Q12/Q13 form the source-attach lockout from `PD_ATTACH_N`; when a source is
+  attached (`PD_ATTACH_N` low), Q12/Q13 pull **`HOST_GATE_DRV`** low. `HOST_GATE_DRV` drives Q4
+  gate (host back-to-back P-FETs), U3 EN, U35 IN1/IN2, **Q14 gate (`USB_OTG_ID` inverter)** and U2
+  `RESET` together; R51 was changed from 10 kΩ to **1 kΩ** (`RC0402FR-071KL`) to give ≈2.97 V high
+  against R5 10 kΩ + R52 100 kΩ pulldowns. HOST_GATE_DRV is now a global schematic net matched
+  board-wide (10 pads, 59 segments, 8 vias; raw `USB_HOST_EN` remains only J3 pin44/R12/R51.1/
+  TP30). ADG1436 Rev B truth table: INx=0 → SxA off/SxB on, INx=1 → SxA on/SxB off; with
+  S1A/S2A=Rp and S1B/S2B=NC, HOST_GATE_DRV=1 selects Rp. STUSB4500 DS12499 Rev 8 §2.2.1 states
+  “CC1 and CC2 are HiZ during reset”; CC1DB/CC2DB path during reset requires Phase 7 bench check.
+  **Limitation:** hardware lockout detects a source attached before host mode; it cannot detect a
+  source plugged in after host mode is active because U2 CC is HiZ and only Rp is presented.
+  Firmware must deassert `USB_HOST_EN` and return to sink before connecting a charger/source; a
+  compliant source seeing Rp should not assert VBUS, but backfeed/contention with an always-on
+  legacy 5 V source requires Phase 7 bench verification. The former PD_RESET/USB_HOST_EN bridge
+  was replaced by this gated routing (F.Cu/B.Cu/In1.Cu/In2.Cu, DRC 0 errors/0 unconnected). Host/device
+  role, CC Hi-Z, power-up sequencing and backfeed protection still require Phase 7 bench
+  verification; no hardware pass is claimed.
+- **STUSB4500 NVM provisioning gate (C4):** `exports/phase6/assembly/stusb4500-nvm-provisioning.md`
+  defines the mandatory controlled 5 V-only fixture, target PDO1 5 V/3 A + PDO2 9 V/3 A + PDO3
+  unused/disabled, NVM write/readback, traveler label/gate, and failure handling so no board is
+  ever connected to a >5 V-capable PD source before provisioning. This is a manufacturing
+  procedure/requirement (no physical board verified yet; no fabrication ordered).
+- **BMP581 under-sensor correction (M2):** removed the under-body GND via (52.864,2.221) and all
+  interior 3V3/SCL routing under U18; signals fan out radially; changed the U18 footprint
+  `piphone:Bosch_LGA-10_2x2_BMP581_exact` F.Mask opening to a **1.16 × 1.16 mm central square
+  (local ±0.58 mm, 20 µm clearance to U18 pad inner edges)**; board updated from library. The
+  rest of the package body remains solder-masked. **Second-audit correction:** enlarged the
+  all-copper-layer `BMP581_UNDER_SENSOR_POUR` rule area to the full body envelope x51.78..53.82,
+  y1.98..4.02 and refilled zones; filled-polygon readback shows zero copper pour inside the
+  2.0 × 2.0 mm body on all four copper layers—only pad landings and radial fan-out tracks remain.
+  Two GND stitching vias at (31.867,68.808) and (30.669,73.196) restore F.Cu GND islands separated
+  by the new host-gating route; enclosure vent path remains Phase 7.
+- **M1 haptics correction (M1):** removed F.Paste from the three spring-contact pads in
+  `piphone:Vybronics_VC1027B200N_contacts`, updated board footprint; ENIG finish configured in
+  stackup and Gerber job file; M1 excluded from automatic position file (manual/chassis-pocket
+  install; still in BOM as supplied part); `exports/phase6/assembly/m1-retainer-specification.md`
+  specifies the non-conductive case pocket/retainer (10.4 mm ID, 0.50 ±0.15 mm spring compression,
+  ≥0.5 N preload, non-magnetic/no solder). Arithmetic reconciled: uncompressed contact reference
+  3.4 ±0.15 mm above PCB → 1.6 + 3.4 = 5.00 mm nominal carrier stack; compression 0.50 ±0.15 mm →
+  nominal installed motor/contact height 2.90 mm above PCB / 4.50 mm from PCB bottom (independent
+  worst-case 3.20 mm above PCB / 4.80 mm from PCB bottom). Case pocket bridge is case-side hardware
+  above the motor (not part of carrier PCB stack; must be included in DIM-6 case envelope); if a
+  PCB-bonded film retainer is used its ≤0.15 mm thickness plus tolerance gives **5.30 mm worst-case
+  envelope** (adopted; earlier 5.15 mm target superseded), still far below 10.00 mm DIM-2. The
+  carrier PCB has no BOM-owned retainer; user acceptance of the external case-retainer interface
+  is not recorded, so HAP-1 physical retention remains partial/open Phase 7.
+- **Antenna selection and case-recess layout (C2/M9):** superseded the initial Taoglas
+  FXP14.24.0100B (low-band efficiency 36.9%/2300–2690 MHz 29.5%, avg gain below SIMCom V1.11
+  Table 59, 0.2 mm mechanical table vs 0.1 mm feature inconsistency, 100 mm cable insufficient for
+  revised layout) and Molex 211140-0100 (standard 2.5 mm 1.13 mm-cable U.FL plug → 10.30 mm stack
+  >10.00 mm). Selected:
+  - **3× TE Connectivity Linx `L000848-09`** HDP 5G/LTE FPC (ANT0–ANT2), 90 × 20 × 0.15 mm,
+    MHF4L plug, 150 mm Ø1.13 mm cable, 617–5000 MHz; efficiency 50.0–74.1%, avg gain -3.0 to
+    -1.31 dBi, VSWR max 1.9–2.9 (DigiKey active listing; Mouser observed 1,998 in stock).
+  - **1× Abracon `AANI-FB-0179-4`** 5G/4G + GNSS combo FPC (ANT3 shared cellular/GNSS),
+    119 × 19 × 0.2 mm, MHF4/IPEX-4 plug, 150 mm Ø1.13 mm cable; cellular
+    698–960/1710–2690/3300–5925 MHz, GNSS L1/G1 1565–1612 MHz; VSWR max 3.2/1.5/2.5/2.5/3.3; peak
+    gain 2.6/0.9/4.6/5.7/3.7 dBi; max efficiency 73/30/70/71/56%; average 56/28.5/60/56/41%;
+    50Ω/5 W. Abracon listing showed in-stock-soon; public distributor stock not established;
+    selected under EXC-11 with mandatory order-time stock/plug confirmation.
+  - **1× Siretta `ECHO36B/0.25M/IPEX/S/S/26`** FPC, 110 × 21 × 0.2 mm, Ø0.81 mm 250 mm cable,
+    U.FL/MHF1 low-profile 2.0 mm-max class plug required, 863–870/902–928 MHz, average efficiency
+    75.51%/68.45%, max VSWR 1.72/2.12, peak gain up to 7.03/7.19 dBi (Siretta direct/authorized
+    source under EXC-11 rationale; public stock unavailable; incoming inspection must verify
+    low-profile plug).
+  **Direct user direction (2026-12-23, placement updated 2026-12-24):** antenna thickness is a
+  negative datum below the carrier PCB bottom face and does not impact the 10.00 mm carrier
+  stack; antennas are mounted in the **non-conductive case recess beneath the PCB**; the PCB must
+  account for a thin **0.1 mm film material or air gap** insulating antennas from the PCB; the
+  PCB is **not** altered for antenna thickness. Current 2026-12-24 layout within 120 × 189.5 mm
+  display footprint: ANT0 x38..58,y87..177 top feed (48,87); ANT1 x60..80,y87..177 top feed
+  (70,87); ANT2 x82..102,y87..177 top feed (92,87); ANT3 AANI-FB-0179-4 x0..119,y21..40 right
+  feed assumed (118.5,30.5); LoRa Echo 36B x0..110,y59.9..80.9 left feed (0,70.4); antennas may
+  lie over battery cutout/battery body (permitted), all five MNT-1 holes clear (min 6.0 mm at
+  H8/ANT2), residual LoRa overlap with J7 locating-peg holes documented. Case recess depth
+  ≥1.2 mm over bottom-side leads/locating pegs/screws. Cable reach: worst cellular route (ANT0)
+  ~115.1 mm, ≥34.9 mm margin; ANT3 ~75.6 mm; LoRa ~11 mm with ~239 mm excess; bend radius
+  ≥9 mm; bundle/notch clearance Phase 7. **GNSS mapping:** SIMCom V1.11 Table
+  55/56 maps SIM8260G-M2 V1.03/V2.01 GNSS L1 (1565–1610 MHz) onto shared ANT3 (no separate GNSS
+  connector); ANT3 now uses GNSS-capable AANI-FB-0179-4 covering 1565–1612 MHz. Installed GNSS/RF
+  performance and Abracon stock/plug confirmation remain unavailable/Phase 7.
+  Height derivation: RAK19713 4.2 mm =1.2 card PCB +3.0 RAK4630 (1.0 PCB+2.0 shield); low-profile
+  2.0 mm U.FL plug on module PCB top gives 1.2+1.0+2.0=4.2 mm = card top, preserving 9.80 mm
+  governing stack; standard 2.5 mm plug would be 10.30 mm and is prohibited. Modem MHF4L plug
+  1.7 mm max → 8.60 mm stack. No installed RF/VSWR/efficiency/plug-height verification is
+  claimed; Phase 7 RF and incoming plug-height confirmation remain unavailable/open.
+- **Mechanical fit:** device envelopes CM5/modem/SSD/RAK/battery/XT30 all inside board/cutout with
+  zero overlaps; under-device check by actual footprint courtyard-bbox overlap passes (CM5 70
+  footprints max 2.00 ≤2.50; modem 45, 1.45 ≤2.50; SSD 1, 0.00 ≤2.50; RAK 59, 2.80 ≤3.20);
+  governing installed stack RAK19713 9.80 mm including low-profile U.FL plug; XT30 9.75 including factory XT30U-F mating plug envelope (12.4 × 10.2 × 5.6 mm high, mated pair length 20.1 ±0.5 mm, within J2 8.15 mm vertical envelope/left cutout corridor; physical fit Phase 7 unavailable); CM5
+  9.04; modem 8.60 including MHF4L plug; display headers 3.60/4.10 with conservative housing
+  bounds (DSP-5 exact unavailable); M1 worst-case 5.30 (nominal 4.50); battery 9.50 separate; display 14.92 separate case
+  check (DIM-6 unavailable); antennas in negative case recess. Evidence:
+  `docs/phase6-mechanical-fit-audit.md`, `evidence/phase6/phase6-fit-audit.json`.
+- **Manufacturing package / manufacturing hardening (M5):** added F.Paste/B.Paste Gerbers
+  (B.Paste empty; no paste M1/TP), ENIG finish and impedance-controlled metadata in Gerber job,
+  `assembly/fabrication-notes.md` + `piphone-fabrication-drawing.pdf/.png`, `assembly-notes.md`,
+  `stusb4500-nvm-provisioning.md`, `power-firmware-requirements.md`,
+  `m1-retainer-specification.md`, `antenna-and-case-installation.md`. BOM now **93 grouped rows**
+  (all have MPN/Manufacturer/Footprint/Datasheet/Quantity; 92/93 DigiKey, only J2 LCSC under
+  EXC-11; new U35/R99/R100/C160 included); POS **341 fitted rows** (M1 manual excluded); test map
+  **56 TPs**; R51 in 1 kΩ BOM group; saved board **403 footprints, 470 named nets, 5,840 track
+  segments, 942 vias, 21 zones**, title-block revision 0.20 on board/all schematic sheets; DRC
+  0 errors/0 unconnected/418 warnings (413 board +5 board-only parity); ERC 0 errors/9 benign;
+  34/56 inclusive card-shadow TP count (25 strictly interior). Rewrote `docs/phase6-manufacturing-review.md`, mechanical/sourcing/README/
+  roadmap/changelog; expanded SOURCE/MANIFEST hash scope.
+- **High-speed/controlled impedance (M6) remaining limitation:** saved board declares
+  impedance-controlled stackup/ENIG; target impedances (USB/SS 90 Ω, PCIe 85 Ω, DSI 100 Ω) in
+  fabrication notes, but fabricator field-solver confirmation is not in package and measured
+  saved-board skews remain (`PCIE_CLK_N/P` 89.58/75.80 mm; `CM5_USB3_RX_N/P` 34.12/41.25 mm;
+  `CM5_USB3_TX_N/P` 62.41/64.53 mm; branch-containing USB/SD totals; DSI D0 41.51/44.77 mm).
+  No signal-integrity compliance pass is claimed; pre-production/Phase 7 action. The second audit
+kept M6 open; routing was not reworked in this correction pass.
+- **Unavailable evidence:** full 93-row live stock/price/lifecycle check (SEL-4); battery pack
+  safety/certification evidence; SIM8260G-M2 exact hardware revision/B05 written audio
+  confirmation and call-audio test; RAK exact stock/revision/connector confirmation; Siretta
+  public stock/low-profile plug written confirmation; Abracon AANI-FB-0179-4 stock/plug confirmation;
+  installed GNSS/RF performance;
+  fabricator field-solver/controlled-impedance
+  confirmation; PLT-4 through-hole lead trim measurement; DSP-5 supplied-cable fit/mated height;
+  DIM-6 case/display envelope; all Phase 7 hardware tests (boot/display/call/cellular data/LoRa,
+  power/thermal/PD/host-mode, RF, mechanical mating, sensors/audio/haptics). SEL-2 acceptance records for U35/M1/U18 are in `docs/symbol-pins.md` §11 (including ADG1436
+  truth table/polarity and STUSB4500 reset quote); HAP-1 case retainer acceptance remains
+  external/Phase 7; M6 skew/impedance remains open; title-block revision 0.20 set on all sheets/board
+  and Gerber job; minor D101→D1, stale NVM/firmware net refs, ODB++ populate note/H3-H9 note and
+  rough-layout pointer corrected. No parts ordered, no fabrication performed; G6 not
+  claimed complete pending fresh independent re-audit and user release approval.

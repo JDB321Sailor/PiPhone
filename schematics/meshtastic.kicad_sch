@@ -5,9 +5,11 @@
 	(uuid "af40c9d2-ea78-42d8-b2d3-e4cda54abb18")
 	(paper "A1")
 	(title_block
-		(title "PiPhone Carrier - MESHTASTIC")
-		(date "2026-12-22")
-		(rev "Rev 0.16")
+		(title "PiPhone carrier PCB")
+		(date "2026-12-23")
+		(rev "0.20")
+		(company "PiPhone open hardware")
+		(comment 1 "Requirements Rev 1.5")
 	)
 	(lib_symbols
 		(symbol "piphone:ATTEND_119A-40A00-R02"
@@ -1594,6 +1596,129 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Connector:TestPoint"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.762)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "TP"
+				(at 0 6.858 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TestPoint"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "test point"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "test point tp"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Pin* Test*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TestPoint_0_1"
+				(circle
+					(center 0 3.302)
+					(radius 0.762)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "TestPoint_1_1"
+				(pin passive line
+					(at 0 0 90)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(junction
 		(at 379.73 243.84)
@@ -2022,6 +2147,36 @@
 		)
 		(uuid "db7f74fe-c41c-4e38-8a0e-a482db741cf4")
 	)
+	(wire
+		(pts
+			(xy 203.2 400.05) (xy 205.74 400.05)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "278dea35-7847-4cbd-b87e-a15c5af7aa2c")
+	)
+	(wire
+		(pts
+			(xy 243.84 400.05) (xy 246.38 400.05)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "94a78549-1833-4868-b29c-970c8937fd34")
+	)
+	(wire
+		(pts
+			(xy 284.48 400.05) (xy 287.02 400.05)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "feb5a406-e6a6-44bc-aac3-91faa11d629a")
+	)
 	(label "GND_S"
 		(at 405.13 246.38 0)
 		(effects
@@ -2346,6 +2501,39 @@
 		)
 		(uuid "913a737e-f1f0-4339-a430-7a6d59a6c8a1")
 	)
+	(global_label "RAK_RESET_N"
+		(shape input)
+		(at 205.74 400.05 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "613c40a5-e722-4dcb-9428-def8baa31fd9")
+	)
+	(global_label "RAK_UART_RX"
+		(shape input)
+		(at 246.38 400.05 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "47930b10-4d7d-463c-b519-13f21d934648")
+	)
+	(global_label "RAK_UART_TX"
+		(shape input)
+		(at 287.02 400.05 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "d35a776d-61d4-4faa-a18a-2bf027240aa9")
+	)
 	(symbol
 		(lib_id "piphone:ATTEND_119A-40A00-R02")
 		(at 199.39 219.71 0)
@@ -2561,7 +2749,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/KEM_C1006_X5R_SMD"
 			(at 379.73 240.03 0)
 			(hide yes)
 			(effects
@@ -2605,7 +2793,16 @@
 				)
 			)
 		)
-	)
+	
+		(property "DigiKey" "399-C1210C226K3PACTUTR-ND"
+			(at 379.73 240.03 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:C")
 		(at 405.13 240.03 0)
@@ -2643,7 +2840,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.murata.com/en-global/products/productdetail?partno=GRM155R71C104KA88%23"
 			(at 405.13 240.03 0)
 			(hide yes)
 			(effects
@@ -2687,7 +2884,16 @@
 				)
 			)
 		)
-	)
+	
+		(property "DigiKey" "490-6328-1-ND"
+			(at 405.13 240.03 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:R")
 		(at 430.53 240.03 0)
@@ -2723,7 +2929,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
 			(at 430.53 240.03 0)
 			(hide yes)
 			(effects
@@ -2767,7 +2973,16 @@
 				)
 			)
 		)
-	)
+	
+		(property "DigiKey" "311-10.0KLRCT-ND"
+			(at 430.53 240.03 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "power:GND")
 		(at 379.73 243.84 0)
@@ -2915,6 +3130,192 @@
 			(project "piphone"
 				(path "/32da647a-f6ed-4e38-a0a8-7831ce802102/de4cb3f8-4447-4652-bb3a-304fcdf37682"
 					(reference "H9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 203.2 400.05 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "f83d3dbc-75db-45be-b8e7-289e9aedfe41")
+		(property "Reference" "TP51"
+			(at 203.2 393.192 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TestPoint"
+			(at 203.2 394.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+			(at 203.2 400.05 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 203.2 400.05 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 203.2 400.05 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "piphone"
+				(path "/32da647a-f6ed-4e38-a0a8-7831ce802102/de4cb3f8-4447-4652-bb3a-304fcdf37682"
+					(reference "TP51")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 243.84 400.05 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "db009fa2-eafa-496a-928f-f12b49a26089")
+		(property "Reference" "TP52"
+			(at 243.84 393.192 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TestPoint"
+			(at 243.84 394.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+			(at 243.84 400.05 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 243.84 400.05 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 243.84 400.05 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "piphone"
+				(path "/32da647a-f6ed-4e38-a0a8-7831ce802102/de4cb3f8-4447-4652-bb3a-304fcdf37682"
+					(reference "TP52")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 284.48 400.05 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "99635f1a-e0f1-4dbe-81d1-3aa54ff33bff")
+		(property "Reference" "TP53"
+			(at 284.48 393.192 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TestPoint"
+			(at 284.48 394.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+			(at 284.48 400.05 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 284.48 400.05 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 284.48 400.05 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "piphone"
+				(path "/32da647a-f6ed-4e38-a0a8-7831ce802102/de4cb3f8-4447-4652-bb3a-304fcdf37682"
+					(reference "TP53")
 					(unit 1)
 				)
 			)

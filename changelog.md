@@ -7,6 +7,134 @@ begins with a brief summary, followed by the list of changes from the previous r
 
 ---
 
+## Rev 0.20 — Phase 6 manufacturing hardening, bring-up test points, antenna cable-relief notches, USB-C role switch, and manufacturing package — 2026-12-23 (2026-12-24 user antenna/switch/render/scope correction)
+
+Summary: Phase 6 manufacturing-hardening work on the carrier PCB, including the user-approved
+DIM-4 exception for two rounded antenna cable-relief edge notches, bring-up test points, the
+user-selected hardware USB-C host-mode CC role switch, corrected BMP581 under-sensor condition,
+M1 haptics finish/manual-install treatment, revised flat-antenna selection/case-recess layout,
+installed-device/mechanical fit verification, updated production/installed renders, complete
+manufacturing/assembly/provisioning package, independent audit history, and three post-audit
+correction passes. On **2026-12-24** the user directed antenna/switch/render/scope corrections:
+antennas may lie over the battery cutout and must clear all five MNT-1 mounting holes; right-angle
+side-actuated switches were rotated to face the right PCB edge; renders were corrected for
+sideways switches, cellular cables through the top notch, and cable origins at the device
+connectors; and case design/fabrication was separated as its own project. No parts were ordered
+or fabricated; the fresh independent read-only audit of this revised snapshot returned ACCEPTED
+for design/package readiness (no Critical/Major findings; minor doc/evidence clarifications
+applied). Explicit user release approval and Phase 7 hardware testing remain required.
+
+Changes from previous revision:
+- **2026-12-24 user correction (antenna placement, side switches, renders, case scope):**
+  - **Antennas:** removed unintended "no antenna over battery cutout" restriction; antennas may
+    lie over battery cutout/battery region. New layout clears all five MNT-1 mounting screw holes
+    H4–H8 with ≥5 mm centre-to-body clearance (min 6.0 mm at H8/ANT2): ANT0–ANT2 vertical
+    columns x38–58/60–80/82–102, y87–177 with top feeds (48,87)/(70,87)/(92,87); AANI ANT3
+    horizontal top row x0–119,y21–40 right feed assumed (118.5,30.5); LoRa x0–110,y59.9–80.9
+    left feed (0,70.4) aligned at left R3 notch. All within 120×189.5 display footprint; no
+    antenna-antenna overlap; residual LoRa overlap with two J7 NPTH socket locating-peg holes
+    documented; J1/J2/J12 through-hole connector bodies clear. Worst cellular cable path now
+    ~115.1 mm with ≥34.9 mm margin; LoRa ~11 mm with ~239 mm excess. PCB unchanged for antennas.
+  - **Switches:** verified E-Switch TL3340AF160QG is right-angle side-actuated; prior board
+    rotation 90° pointed actuators inward/left. SW1–SW4 rotated through Copperpour to -90° (270°)
+    at same origins x=115.9, y=60/71/82/93 so side actuators/plungers face +X/right board edge
+    (x≈117.7; 0.3 mm inside edge x118) for separate case side buttons. Signal pad 2 at x=116.8;
+    four F.Cu signal stubs extended; GND zones refilled; DRC 0 errors/0 unconnected/418 warnings.
+  - **Renders:** regenerated production/installed/antenna images and testpoint map: SW1–SW4 drawn
+    as sideways actuators facing right edge; installed-back shows four cellular cables routed
+    through top R3 notch to new feeds; antennas-flat-beside-board cables originate at actual
+    modem ANT0–ANT3 MHF4 connectors and RAK19713 LoRa U.FL connector, pass through the notch, and
+    end at antenna feeds (no longer originating at the notch).
+  - **Scope:** PiPhone case design and fabrication plan is a **separate function and separate
+    project** from the carrier PCB project; package documents record interface handoff only.
+  - **Status:** fresh independent read-only audit of this revised snapshot returned **ACCEPTED**
+    for design/package readiness (no Critical/Major findings; three minor doc/evidence
+    clarifications applied). G6 still requires explicit user release approval; M6/HAP-1/
+    MOD-3/5/6/AUD-3, full sourcing/order-time checks and all Phase 7 tests remain open/unavailable.
+- **`requirements.md` Rev 1.5 (user-approved 2026-12-23):** updated DIM-4 with the approved
+  exception for two rounded antenna cable-relief edge notches (top edge centered x = 77.0 mm,
+  6.0 mm wide × 3.0 mm deep; left edge centered y = 69.5 mm, 6.0 mm wide × 3.0 mm deep), inside
+  the existing modem and RAK antenna cable-exit corridors; all other requirements unchanged. A
+  direct user direction (not a requirements revision) clarified antennas are mounted in the
+  non-conductive case recess beneath the PCB at a negative datum (thickness does not count toward
+  carrier DIM-2; ≥0.1 mm film/air gap to PCB; PCB not altered for antenna thickness).
+- **Board hardening:** updated board to 403 footprints, 470 named nets, 5,840 track segments,
+  942 vias, 21 zones; final saved board SHA-256
+  `69378b487b6cfe0deeeb993fa6f1f8f5ca701cc3e6a2d552f02dc944c04a29de`; DRC 0 errors/0
+  unconnected/418 warnings (413 board silkscreen + 5 board-only mounting-hole parity warnings),
+  ERC 0 errors/9 benign rail-alias warnings; dangling stubs/duplicate vias cleaned; title-block
+  revision 0.20 applied to board and all schematic sheets (Gerber job revision now 0.20).
+- **USB-C host CC role switch (user chose “Implement hardware CC role switch”):** added U35
+  `ADG1436YRUZ` dual SPDT (TSSOP-16, `USB_VBUS`-powered with C160 100 nF), R99/R100 22 kΩ 1%
+  Rp pull-ups (YAGEO `AC0402FR-0722KL`). D1/D2 are connector `USB_CC1/2`; S1A/S2A are Rp;
+  S1B/S2B are NC; U2 CC/CCDB remains on connector CC and CC1/CC2 are Hi-Z during U2 reset
+  (STUSB4500 DS12499 Rev 8 §2.2.1). Second/third-audit corrections: raw `USB_HOST_EN` is
+  hardware-gated by the Q12/Q13 source-attach lockout into `HOST_GATE_DRV`, which drives Q4 gate,
+  U3 EN, U35 IN1/IN2, Q14 (`USB_OTG_ID`) and U2 RESET together; R51 changed to 1 kΩ;
+  HOST_GATE_DRV global net matched board-wide (10 pads); ADG1436 truth table recorded
+  (INx=1 selects SxA/Rp); source-after-host limitation and firmware deassert policy documented;
+  isolated CM5 CC diagnostics at TP55/TP56; DRC 0 errors/0 unconnected. Phase 7 host/device/
+  backfeed/power-up sequencing bench verification remains required.
+- **Bring-up test points:** 56 top-side exposed SMD test pads (TP1–TP56; categories power/PD
+  rails, CM5/display/audio/USB control, modem, Meshtastic/LoRa, storage, CM5 CC diagnostics)
+  added as schematic symbols/footprints, excluded from BOM/position files and paste; map in
+  `docs/testpoint-map.md` and `exports/phase6/assembly/piphone-testpoint-map.*`.
+- **BMP581 correction:** removed under-body GND via and interior 3V3/SCL routing; added central
+  1.16 × 1.16 mm F.Mask opening under U18 (20 µm clearance to pads; remainder of body masked) in
+  the project footprint and board. Second-audit correction: enlarged the all-copper-layer pour
+  keepout to the full 2.0 × 2.0 mm body (x 51.78..53.82, y 1.98..4.02) and refilled; filled
+  copper readback is zero inside the body—only pad landings/radial fanouts; two GND stitching
+  vias restore F.Cu islands; enclosure vent path remains Phase 7.
+- **M1 haptics correction:** removed F.Paste from M1 spring-contact pads; ENIG finish configured;
+  M1 excluded from automatic placement file; added manual-install/chassis-pocket retainer
+  specification (`exports/phase6/assembly/m1-retainer-specification.md`); conservative installed
+  height 5.15 mm; third-audit arithmetic correction: nominal installed motor height 2.90 mm above
+  PCB / 4.50 mm from PCB bottom; independent worst-case envelope 5.30 mm adopted (earlier 5.15
+  target superseded); case bridge is case-side above motor, not carrier stack;
+  external case-retainer user acceptance remains open.
+- **Antennas revised (2026-12-23 text superseded by 2026-12-24 layout above):** 3× TE Linx `L000848-09` for ANT0–ANT2 (90×20×0.15 mm, MHF4L, 150 mm
+  Ø1.13 mm, 617–5000 MHz, efficiency 50.0–74.1%, avg gain -3.0 to -1.31 dBi, VSWR max 1.9–2.9),
+  1× Abracon `AANI-FB-0179-4` 5G/4G+GNSS L1 combo for shared ANT3 (119×19×0.2 mm, MHF4, 150 mm
+  Ø1.13, cellular 698–960/1710–2690/3300–5925 MHz + GNSS 1565–1612 MHz; VSWR 3.2/1.5/2.5/2.5/3.3;
+  max efficiency 73/30/70/71/56%; stock unavailable/order check), and 1× Siretta
+  `ECHO36B/0.25M/IPEX/S/S/26` LoRa (110×21×0.2 mm, Ø0.81 mm 250 mm, low-profile 2.0 mm-max
+  U.FL/MHF1 class required, 75.51/68.45% efficiency, VSWR 1.72/2.12); layout updated within
+  120×189.5 mm display footprint in case recess beneath PCB (negative Z, ≥0.1 mm film/air gap,
+  case recess ≥1.2 mm; no PCB alteration; earlier horizontal-row/no-battery-overlap placement
+  superseded by 2026-12-24 layout); AANI feed right end assumed (confirm drawing); RAK low-profile
+  plug derivation documented; rejected prior FXP14/Molex and L000848 ANT3-only GNSS gap
+  documented. Installed RF/GNSS/plug-height confirmation unavailable.
+- **STUSB4500 NVM provisioning gate:** added mandatory 5 V-only controlled provisioning
+  procedure/fixture (5 V/3 A + 9 V/3 A, PDO3 disabled, readback/traveler) and power/firmware
+  sequencing notes (`exports/phase6/assembly/stusb4500-nvm-provisioning.md`,
+  `power-firmware-requirements.md`).
+- **Manufacturing package:** added F.Paste/B.Paste Gerbers (`.gbr` names), ENIG/impedance job
+  metadata, fabrication drawing/notes, assembly notes (corrected U35/U2 topology and U18 mask
+  wording), M1 retainer and antenna case-installation docs; BOM 93 rows (all
+  MPN/Manufacturer/Footprint/Datasheet; 92/93 DigiKey, J2 LCSC EXC-11; R51 moved to 1 kΩ group),
+  POS 341 rows (M1 manual excluded), netlists, CAD/2D/STEP, renders/testpoint map; added SEL-2
+  acceptance records for U35/M1/U18 (`docs/symbol-pins.md` §11, including ADG1436 truth table),
+  XT30U-F mating-plug envelope, 34/56 inclusive (25 strictly interior) card-shadow TP count,
+  ODB++ populate-filter note, H3/H9 latch handling, title-block revision 0.20, D101→D1 and stale
+  NVM/firmware net-name fixes, and expanded SOURCE/MANIFEST hash scope. Updated
+  `docs/phase6-mechanical-fit-audit.md`, `phase6-sourcing.md`, `phase6-manufacturing-review.md`,
+  `docs/decisions.md`, `README.md`, roadmap, and evidence JSON.
+- **Independent audit:** initial fresh-context audit returned REJECTED (C1–C4, M1–M10); first
+  correction pass applied. Second fresh independent read-only audit returned REJECTED with
+  residual C3 host-gating/docs, M2 pour ring, M6 skew/impedance, SEL-2 records, DIM/XT30/cable
+  reach, HAP-1 external retainer, MOD-5 GNSS mapping/B05 audio, M7 and minor docs; second
+  correction pass applied. Third fresh independent read-only audit returned REJECTED with residual
+  C3 source-after-host limitation/Q14 raw OTG_ID/ADG1436 polarity evidence, M6 skew/impedance,
+  HAP-1 retainer arithmetic/acceptance, GNSS L1 antenna coverage, unavailable external evidence,
+  and minors (stale net refs, D101, revision metadata, ODB populate/H3-H9, rough-layout pointer);
+  third correction pass applied as above. **Fresh independent re-audit required before G6.**
+  Unavailable evidence (SEL-4 full stock check, battery cert, modem B05 written confirmation,
+  RAK/Siretta/Abracon stock/connectors, GNSS installed RF, field-solver impedance confirmation,
+  M6 length validation, HAP-1 physical retention, M7 power governor, Phase 7 hardware/RF/
+  mechanical tests) is reported unavailable, not passed.
+
+---
+
 ## Rev 0.19 — Repository cleanup, README, and build-specification consolidation verification — 2026-12-23
 
 Summary: Reorganized the project into a GitHub-style repository root while preserving the final

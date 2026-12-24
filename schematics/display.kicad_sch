@@ -5,9 +5,11 @@
 	(uuid "947d0001-2ffa-4214-8151-d20274c0dd7b")
 	(paper "A1")
 	(title_block
-		(title "PiPhone Carrier - DISPLAY")
-		(date "2026-12-22")
-		(rev "Rev 0.16")
+		(title "PiPhone carrier PCB")
+		(date "2026-12-23")
+		(rev "0.20")
+		(company "PiPhone open hardware")
+		(comment 1 "Requirements Rev 1.5")
 	)
 	(lib_symbols
 		(symbol "piphone:Hirose_FH12-22S-0.5SH_55"
@@ -2051,7 +2053,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.murata.com/en-global/products/productdetail?partno=GRM21BR61E106KA73L"
 			(at 480.06 270.51 0)
 			(hide yes)
 			(effects
@@ -2095,7 +2097,16 @@
 				)
 			)
 		)
-	)
+	
+		(property "DigiKey" "490-5523-1-ND"
+			(at 480.06 270.51 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:C")
 		(at 505.46 270.51 0)
@@ -2133,7 +2144,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.murata.com/en-global/products/productdetail?partno=GRM155R71C104KA88%23"
 			(at 505.46 270.51 0)
 			(hide yes)
 			(effects
@@ -2177,7 +2188,16 @@
 				)
 			)
 		)
-	)
+	
+		(property "DigiKey" "490-6328-1-ND"
+			(at 505.46 270.51 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:C")
 		(at 299.72 299.72 0)
@@ -2215,7 +2235,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.murata.com/en-global/products/productdetail?partno=GRM155R71C104KA88%23"
 			(at 299.72 299.72 0)
 			(hide yes)
 			(effects
@@ -2259,7 +2279,16 @@
 				)
 			)
 		)
-	)
+	
+		(property "DigiKey" "490-6328-1-ND"
+			(at 299.72 299.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "power:GND")
 		(at 480.06 274.32 0)
@@ -2358,7 +2387,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
 			(at 400.05 379.73 0)
 			(hide yes)
 			(effects
@@ -2402,7 +2431,16 @@
 				)
 			)
 		)
-	)
+	
+		(property "DigiKey" "13-RC0402FR-7W4K7LCT-ND"
+			(at 400.05 379.73 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "Device:R")
 		(at 425.45 379.73 0)
@@ -2438,7 +2476,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
 			(at 425.45 379.73 0)
 			(hide yes)
 			(effects
@@ -2482,5 +2520,14 @@
 				)
 			)
 		)
-	)
+	
+		(property "DigiKey" "13-RC0402FR-7W4K7LCT-ND"
+			(at 425.45 379.73 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 )
